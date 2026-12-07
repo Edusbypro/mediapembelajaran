@@ -870,19 +870,209 @@
     }
     .toast.tampil { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Daftar Mitra di Modal Pengaturan */
-    .list-mitra-item {
+    /* Daftar Mitra & Kelola Hapus Media di Modal Pengaturan */
+    .list-mitra-item, .item-kelola-media {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 14px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 0.84rem;
       font-weight: 800;
     }
+    .item-kelola-media { background: #fff5f5; border-color: #fecdd3; }
+    .item-kelola-info { flex: 1; min-width: 0; }
+    .item-kelola-judul { color: #0f172a; font-size: 0.9rem; line-height: 1.25; }
+    .item-kelola-meta { color: #64748b; font-size: 0.76rem; margin-top: 2px; }
+    .btn-hapus-mini {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      color: #ffffff;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #9f1239;
+      flex-shrink: 0;
+    }
+    .btn-hapus-mini:active { transform: translateY(2px); }
+
+    /* Bar Profil & Progres Siswa / Guru (Mirip Bar Progres Kipi & Popo) */
+    .bar-progres-user {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(8px);
+      border: 4px solid #ffffff;
+      border-radius: 24px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.11);
+    }
+    .progres-atas {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pill-user-aktif {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      border: 2px solid #93c5fd;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .progres-angka {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1.5px solid #86efac;
+    }
+    .progres-track {
+      width: 100%;
+      height: 13px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progres-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ec4899, #facc15, #22c55e);
+      transition: width 0.35s ease;
+    }
+    .bar-status-progres {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-status-prog {
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chip-status-prog.aktif {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    /* Tanda Sudah Dikerjakan pada Kartu Media */
+    .kartu-media.sudah-dikerjakan {
+      border-color: #22c55e !important;
+      box-shadow: 0 8px 0 #15803d, 0 14px 24px rgba(22, 163, 74, 0.2) !important;
+    }
+    .badge-selesai {
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 900;
+      font-size: 0.76rem;
+      border: 1.5px solid #4ade80;
+    }
+
+    /* Tab Peran pada Modal Login */
+    .tab-peran-login {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-peran-login {
+      padding: 11px 10px;
+      border-radius: 16px;
+      border: 3px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-peran-login.aktif-siswa {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+    .btn-peran-login.aktif-guru {
+      background: linear-gradient(180deg, #fb923c, #ea580c);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 0 #c2410c;
+    }
+
+    /* Dashboard Pantau Progres Guru */
+    .grid-ringkasan-guru {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kartu-stat-guru {
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .kartu-stat-guru .angka { font-family: 'Baloo 2', sans-serif; font-size: 1.7rem; line-height: 1.1; }
+    .kartu-stat-guru .ket { font-size: 0.78rem; opacity: 0.95; }
+    .daftar-progres-guru {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 50vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .kartu-siswa-rekap {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 13px;
+    }
+    .rekap-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rekap-riwayat {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px dashed #cbd5e1;
+      display: none;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+    .rekap-riwayat.buka { display: block; }
 
     /* Responsif HP & Tablet */
     @media (max-width: 680px) {
@@ -1084,9 +1274,12 @@
       </div>
 
       <div class="aksi-header">
-        <button type="button" class="btn-3d btn-hijau" onclick="bukaModalUpload()">📤 Unggah Media</button>
+        <button type="button" class="btn-3d btn-biru" id="btn-login-header" onclick="bukaModalLogin()">🔐 Login Siswa / Guru</button>
+        <a class="btn-3d btn-pink" href="https://median-edu.vercel.app/" target="_blank" rel="noopener noreferrer">🪄 Generator Media</a>
+        <button type="button" class="btn-3d btn-hijau" id="btn-unggah-header" onclick="bukaModalUpload()">📤 Unggah Media</button>
+        <button type="button" class="btn-3d btn-oranye" id="btn-pantau-guru" onclick="bukaModalPantauGuru()" style="display:none;">📊 Pantau Siswa</button>
         <button type="button" class="btn-3d btn-ungu" id="btn-lihat-lain" onclick="toggleModeSekolahLain()">🌍 Media Sekolah Lain</button>
-        <button type="button" class="btn-3d btn-oranye" onclick="bukaModalPengaturan()">⚙️ Sekolah &amp; Logo</button>
+        <button type="button" class="btn-3d btn-oranye" id="btn-pengaturan-header" onclick="bukaModalPengaturan()">⚙️ Sekolah &amp; Logo</button>
         <button type="button" class="btn-3d btn-putih" id="btn-animasi-bg" onclick="toggleAnimasiLatar()" title="Matikan/Nyalakan Animasi Latar">✨</button>
       </div>
     </div>
@@ -1094,6 +1287,32 @@
 
   <!-- ================= 3. KONTEN UTAMA & FILTER ================= -->
   <main class="container">
+    <!-- BAR PROGRES PENGGUNA (SISWA & GURU) -->
+    <section class="bar-progres-user" id="bar-progres-user">
+      <div class="progres-atas">
+        <div class="pill-user-aktif" onclick="bukaModalLogin()" title="Klik untuk ganti akun">
+          <span id="teks-user-aktif">👤 Belum Login — Klik untuk Masuk (Siswa / Guru)</span>
+        </div>
+        <span class="progres-angka" id="teks-progres-angka">✅ 0 / 0 Media (0%)</span>
+      </div>
+
+      <div class="progres-track">
+        <div class="progres-fill" id="progres-fill"></div>
+      </div>
+
+      <div class="bar-status-progres">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="chip-status-prog aktif" data-sp="semua" onclick="setFilterStatusProgres('semua', this)">📚 Semua (<span id="sp-semua">0</span>)</button>
+          <button type="button" class="chip-status-prog" data-sp="belum" onclick="setFilterStatusProgres('belum', this)">⏳ Belum Dikerjakan (<span id="sp-belum">0</span>)</button>
+          <button type="button" class="chip-status-prog" data-sp="sudah" onclick="setFilterStatusProgres('sudah', this)">✅ Sudah Dikerjakan (<span id="sp-sudah">0</span>)</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-oranye" id="btn-pantau-bar" style="padding:5px 12px; font-size:0.8rem; display:none;" onclick="bukaModalPantauGuru()">📊 Rekap Progres Siswa</button>
+          <button type="button" class="btn-3d btn-putih" id="btn-keluar-user" style="padding:5px 12px; font-size:0.8rem; display:none;" onclick="logoutUser()">🚪 Ganti Akun</button>
+        </div>
+      </div>
+    </section>
+
     <section class="panel-kontrol">
       <!-- Bar Sumber Sekolah + Pencarian + Urutan -->
       <div class="bar-sumber-wrap">
@@ -1298,9 +1517,126 @@
           </div>
           <div id="daftar-mitra-setting" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
         </div>
+
+        <hr style="border:0; border-top:2px dashed #cbd5e1; margin:6px 0;">
+
+        <!-- KELOLA & HAPUS MEDIA YANG SUDAH DIUNGGAH -->
+        <div>
+          <h3 style="margin:0 0 6px; color:#be123c; font-size:1.05rem;">🗑️ Kelola &amp; Hapus Media yang Sudah Diunggah</h3>
+          <p style="margin:0 0 8px; font-size:0.8rem; color:#475569; font-weight:700;">
+            Hapus media yang salah unggah dari Spreadsheet sekaligus dari repository GitHub.
+          </p>
+          <input id="cari-hapus-media" type="search" placeholder="🔍 Cari judul / mapel / kelas yang ingin dihapus..."
+            oninput="renderDaftarHapusMedia()"
+            style="width:100%; padding:8px 12px; border-radius:12px; border:2px solid #fecdd3; font-weight:800; font-size:0.85rem; margin-bottom:8px; outline:none;">
+          <div id="daftar-hapus-media" style="display:flex; flex-direction:column; gap:7px; max-height:240px; overflow-y:auto;"></div>
+        </div>
       </div>
 
       <div class="status-form" id="status-pengaturan"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= 5B. MODAL LOGIN SISWA & GURU ================= -->
+  <div class="modal" id="modal-login" onclick="if(event.target===this)tutupModal('modal-login')">
+    <div class="modal-isi" style="max-width:460px;">
+      <div class="modal-header">
+        <h2>🔐 Masuk Rumah Media</h2>
+        <button type="button" class="btn-3d btn-putih" style="padding:4px 11px;" onclick="tutupModal('modal-login')">✖</button>
+      </div>
+
+      <div class="tab-peran-login">
+        <button type="button" class="btn-peran-login aktif-siswa" id="tab-peran-siswa" onclick="pilihPeranLogin('Siswa')">🎒 Login Siswa</button>
+        <button type="button" class="btn-peran-login" id="tab-peran-guru" onclick="pilihPeranLogin('Guru')">👩‍🏫 Login Guru</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="login-nama" id="label-login-nama">👤 Nama Lengkap Siswa *</label>
+          <input id="login-nama" type="text" placeholder="Ketik namamu di sini..." onkeydown="if(event.key==='Enter')prosesLoginUser()">
+        </div>
+
+        <div class="field">
+          <label for="login-kelas" id="label-login-kelas">🎓 Pilih Kelas *</label>
+          <select id="login-kelas">
+            <option value="TK A">TK A</option>
+            <option value="TK B">TK B</option>
+            <option value="1 SD">1 SD</option>
+            <option value="2 SD">2 SD</option>
+            <option value="3 SD">3 SD</option>
+            <option value="4 SD">4 SD</option>
+            <option value="5 SD" selected>5 SD</option>
+            <option value="6 SD">6 SD</option>
+            <option value="Semua Kelas">Semua Kelas</option>
+          </select>
+        </div>
+
+        <div class="field" id="wrap-login-pin" style="display:none;">
+          <label for="login-pin">🔑 PIN Guru (Opsional jika dikunci)</label>
+          <input id="login-pin" type="password" inputmode="numeric" placeholder="Masukkan PIN Guru" onkeydown="if(event.key==='Enter')prosesLoginUser()">
+        </div>
+      </div>
+
+      <div class="status-form" id="status-login"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-3d btn-putih" onclick="tutupModal('modal-login')">Nanti Saja</button>
+        <button type="button" class="btn-3d btn-biru" id="btn-submit-login" onclick="prosesLoginUser()">🚀 Masuk &amp; Catat Progres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5C. MODAL PANTAU PROGRES SISWA (KHUSUS GURU) ================= -->
+  <div class="modal" id="modal-pantau-guru" onclick="if(event.target===this)tutupModal('modal-pantau-guru')">
+    <div class="modal-isi" style="max-width:740px;">
+      <div class="modal-header">
+        <h2>📊 Pantau Login &amp; Progres Belajar</h2>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-3d btn-biru" style="padding:5px 12px; font-size:0.82rem;" onclick="muatRekapProgresGuru()">🔄 Segarkan</button>
+          <button type="button" class="btn-3d btn-putih" style="padding:4px 11px;" onclick="tutupModal('modal-pantau-guru')">✖</button>
+        </div>
+      </div>
+
+      <div class="grid-ringkasan-guru">
+        <div class="kartu-stat-guru" style="background:linear-gradient(135deg,#38bdf8,#2563eb);">
+          <div class="angka" id="stat-jml-siswa">0</div>
+          <div class="ket">🎒 Siswa Login</div>
+        </div>
+        <div class="kartu-stat-guru" style="background:linear-gradient(135deg,#fb923c,#ea580c);">
+          <div class="angka" id="stat-jml-guru">0</div>
+          <div class="ket">👩‍🏫 Guru Login</div>
+        </div>
+        <div class="kartu-stat-guru" style="background:linear-gradient(135deg,#4ade80,#16a34a);">
+          <div class="angka" id="stat-jml-media-rekap">0</div>
+          <div class="ket">📚 Total Media</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <select id="rekap-filter-peran" class="select-urut" onchange="renderRekapProgresGuru()">
+          <option value="Siswa">🎒 Hanya Siswa</option>
+          <option value="Guru">👩‍🏫 Hanya Guru</option>
+          <option value="Semua">👥 Semua (Siswa &amp; Guru)</option>
+        </select>
+        <select id="rekap-filter-kelas" class="select-urut" onchange="renderRekapProgresGuru()">
+          <option value="Semua">🎓 Semua Kelas</option>
+          <option value="TK A">TK A</option>
+          <option value="TK B">TK B</option>
+          <option value="1 SD">1 SD</option>
+          <option value="2 SD">2 SD</option>
+          <option value="3 SD">3 SD</option>
+          <option value="4 SD">4 SD</option>
+          <option value="5 SD">5 SD</option>
+          <option value="6 SD">6 SD</option>
+          <option value="Semua Kelas">Semua Kelas</option>
+        </select>
+        <input id="rekap-cari-nama" class="input-cari" style="min-width:160px; flex:1;" type="search" placeholder="🔍 Cari nama siswa/guru..." oninput="renderRekapProgresGuru()">
+      </div>
+
+      <div class="daftar-progres-guru" id="daftar-progres-guru">
+        <div style="text-align:center; padding:24px; color:#64748b; font-weight:800;">⏳ Memuat data pantauan progres...</div>
+      </div>
     </div>
   </div>
 
@@ -1325,7 +1661,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <<!-- ================= 7. LOGIKA JAVASCRIPT LENGKAP (TAHAP 3) ================= -->
+  <!-- ================= 7. LOGIKA JAVASCRIPT LENGKAP ================= -->
   <script>
     const URL_SPREADSHEET = "https://script.google.com/macros/s/AKfycbxJawpqhuEiUunJPpXDcZEtmXqrcxgFrnKFaMUnBD5_2blnt-_0ofOMnMXqAcdGP2Lv/exec";
 
@@ -1341,6 +1677,10 @@
         webUrl: "",
         butuhPin: false
       },
+      userAktif: null, // { kunci, peran: "Siswa"|"Guru", nama, kelas, jumlahLogin, daftarIdMedia: [], riwayat: [] }
+      peranLoginDipilih: "Siswa",
+      filterStatusProgres: "semua", // "semua" | "belum" | "sudah"
+      rekapProgresGuru: { totalMediaSekolah: 0, totalSiswaLogin: 0, totalGuruLogin: 0, pengguna: [] },
       modeSumber: "sendiri", // "sendiri" | "lain"
       mediaSendiri: [],
       mediaLain: [],
@@ -1354,7 +1694,7 @@
       fileTerpilih: null,
       htmlTerpilih: "",
       viewerUrlAktif: "",
-      cachePreviewBaru: {} // Agar file yang baru saja diunggah bisa langsung diuji tanpa menunggu rebuild GitHub Pages
+      cachePreviewBaru: {}
     };
 
     let _svgUid = 1;
@@ -1683,9 +2023,10 @@
             STATE.mediaSendiri = cache.media || [];
             STATE.sekolahMitra = cache.sekolahMitra || [];
             terapkanIdentitasSekolah();
-            perbaruiStatHeader();
-            renderFilterMapel();
-            renderGridMedia();
+        perbaruiStatHeader(res.jumlahMediaSekolahLainLokal || 0);
+        renderBarProgresUser();
+        renderFilterMapel();
+        renderGridMedia();
           }
         } catch (e) {}
       }
@@ -1894,6 +2235,14 @@
         );
       }
 
+      // Filter status progres per user (Semua / Belum / Sudah Dikerjakan)
+      const setSelesai = new Set((STATE.userAktif && STATE.userAktif.daftarIdMedia) || []);
+      if (STATE.filterStatusProgres === "sudah") {
+        list = list.filter(m => setSelesai.has(m.id));
+      } else if (STATE.filterStatusProgres === "belum") {
+        list = list.filter(m => !setSelesai.has(m.id));
+      }
+
       // Pengurutan
       if (STATE.urutan === "populer") list.sort((a, b) => (b.akses || 0) - (a.akses || 0));
       else if (STATE.urutan === "az") list.sort((a, b) => (a.materi || "").localeCompare(b.materi || ""));
@@ -1922,14 +2271,16 @@
       }
 
       const ikonTerpakai = new Set();
+      const adalahSiswa = STATE.userAktif && STATE.userAktif.peran === "Siswa";
       grid.innerHTML = list.map((item, idx) => {
         const sampul = buatSampulMediaSVG(item.materi, item.mapel, item.kelas, idx, ikonTerpakai);
-        const bolehHapus = STATE.modeSumber === "sendiri";
+        const bolehHapus = STATE.modeSumber === "sendiri" && !adalahSiswa;
+        const sudahSelesai = setSelesai.has(item.id);
         const tagSekolah = STATE.modeSumber === "lain" && item.sekolah
           ? `<span class="tag-sekolah-floating">🏫 ${escHtml(item.sekolah)}</span>` : "";
 
         return `
-          <article class="kartu-media" onclick="bukaMedia('${escHtml(item.id).replace(/'/g, "\\'")}')">
+          <article class="kartu-media ${sudahSelesai ? "sudah-dikerjakan" : ""}" onclick="bukaMedia('${escHtml(item.id).replace(/'/g, "\\'")}')">
             ${bolehHapus ? `<button type="button" class="btn-hapus-kartu" title="Hapus Media" onclick="event.stopPropagation();konfirmasiHapusMedia('${escHtml(item.id).replace(/'/g, "\\'")}', '${escHtml(item.materi).replace(/'/g, "\\'")}')">🗑️</button>` : ""}
             <div class="wadah-sampul">
               ${sampul.svg}
@@ -1941,7 +2292,9 @@
               <div class="meta-pembuat">✍️ ${escHtml(item.pembuat || "Guru")}</div>
               <div class="bar-bawah-kartu">
                 <span class="pill-akses">🔥 ${Number(item.akses || 0)}x diakses</span>
-                <span class="btn-buka-mini">▶ Buka Media</span>
+                ${sudahSelesai
+                  ? `<span class="badge-selesai">✅ Selesai</span>`
+                  : `<span class="btn-buka-mini">▶ Buka Media</span>`}
               </div>
             </div>
           </article>`;
@@ -1980,6 +2333,9 @@
       }
 
       frame.onload = () => loader.classList.add("hilang");
+
+      // Catat progres per siswa/guru jika sudah login
+      catatProgresPengguna(item);
 
       // Catat jumlah akses di Spreadsheet (khusus media milik sekolah ini)
       if (STATE.modeSumber === "sendiri") {
@@ -2172,8 +2528,10 @@
 
         STATE.mediaSendiri = STATE.mediaSendiri.filter(m => m.id !== id);
         perbaruiStatHeader();
+        renderBarProgresUser();
         renderFilterMapel();
         renderGridMedia();
+        renderDaftarHapusMedia();
         tampilToast("🗑️ Media berhasil dihapus.");
       } catch (err) {
         tampilToast("❌ " + err.message);
@@ -2181,7 +2539,7 @@
     }
 
     /* =====================================================================
-       7. PENGATURAN NAMA SEKOLAH, LOGO & SEKOLAH MITRA
+       7. PENGATURAN NAMA SEKOLAH, LOGO, MITRA & HAPUS MEDIA
     ===================================================================== */
     function bukaModalPengaturan() {
       const cfg = STATE.pengaturan;
@@ -2190,8 +2548,37 @@
       document.getElementById("set-logo-url").value = cfg.logoRaw || cfg.logoUrl || "";
       document.getElementById("set-web-url").value = cfg.webUrl || deteksiBaseUrlPublik();
       document.getElementById("status-pengaturan").textContent = "";
+      const inpCariHapus = document.getElementById("cari-hapus-media");
+      if (inpCariHapus) inpCariHapus.value = "";
       renderDaftarMitraSetting();
+      renderDaftarHapusMedia();
       bukaModal("modal-pengaturan");
+    }
+
+    function renderDaftarHapusMedia() {
+      const box = document.getElementById("daftar-hapus-media");
+      if (!box) return;
+      const q = (document.getElementById("cari-hapus-media")?.value || "").trim().toLowerCase();
+      const list = STATE.mediaSendiri.filter(m =>
+        !q || `${m.materi} ${m.mapel} ${m.kelas} ${m.pembuat}`.toLowerCase().includes(q)
+      );
+
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:#64748b; font-weight:700; padding:6px 0;">Tidak ada media yang cocok untuk dihapus.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(m => `
+        <div class="item-kelola-media">
+          <div class="item-kelola-info">
+            <div class="item-kelola-judul">${escHtml(m.materi)}</div>
+            <div class="item-kelola-meta">${escHtml(m.kelas)} • ${escHtml(m.mapel)} • ✍️ ${escHtml(m.pembuat || "Guru")}</div>
+          </div>
+          <button type="button" class="btn-hapus-mini"
+            onclick="konfirmasiHapusMedia('${escHtml(m.id).replace(/'/g, "\\'")}', '${escHtml(m.materi).replace(/'/g, "\\'")}')">
+            🗑️ Hapus
+          </button>
+        </div>`).join("");
     }
 
     function renderDaftarMitraSetting() {
@@ -2303,14 +2690,278 @@
     }
 
     /* =====================================================================
-       8. INISIALISASI SAAT HALAMAN DIBUKA
+       8. LOGIN SISWA / GURU, PROGRES PER USER & PANTAUAN GURU
+    ===================================================================== */
+    function bukaModalLogin() {
+      document.getElementById("status-login").textContent = "";
+      const u = STATE.userAktif;
+      pilihPeranLogin(u ? u.peran : "Siswa");
+      if (u) {
+        document.getElementById("login-nama").value = u.nama || "";
+        document.getElementById("login-kelas").value = u.kelas || "5 SD";
+      }
+      bukaModal("modal-login");
+      setTimeout(() => document.getElementById("login-nama").focus(), 60);
+    }
+
+    function pilihPeranLogin(peran) {
+      STATE.peranLoginDipilih = peran === "Guru" ? "Guru" : "Siswa";
+      const btnSiswa = document.getElementById("tab-peran-siswa");
+      const btnGuru = document.getElementById("tab-peran-guru");
+      const lblNama = document.getElementById("label-login-nama");
+      const lblKelas = document.getElementById("label-login-kelas");
+      const selKelas = document.getElementById("login-kelas");
+      const wrapPin = document.getElementById("wrap-login-pin");
+
+      btnSiswa.classList.remove("aktif-siswa");
+      btnGuru.classList.remove("aktif-guru");
+
+      if (STATE.peranLoginDipilih === "Guru") {
+        btnGuru.classList.add("aktif-guru");
+        lblNama.textContent = "👩‍🏫 Nama Lengkap Guru *";
+        lblKelas.textContent = "🏫 Kelas yang Diampu";
+        selKelas.value = "Semua Kelas";
+        wrapPin.style.display = STATE.pengaturan.butuhPin ? "block" : "none";
+      } else {
+        btnSiswa.classList.add("aktif-siswa");
+        lblNama.textContent = "🎒 Nama Lengkap Siswa *";
+        lblKelas.textContent = "🎓 Pilih Kelas *";
+        if (selKelas.value === "Semua Kelas") selKelas.value = "5 SD";
+        wrapPin.style.display = "none";
+      }
+    }
+
+    async function prosesLoginUser() {
+      const peran = STATE.peranLoginDipilih;
+      const nama = document.getElementById("login-nama").value.trim();
+      const kelas = document.getElementById("login-kelas").value.trim();
+      const pin = (document.getElementById("login-pin").value || "").trim();
+      const status = document.getElementById("status-login");
+      const btn = document.getElementById("btn-submit-login");
+
+      if (!nama) {
+        status.style.color = "#dc2626";
+        status.textContent = "⚠️ Silakan ketik nama terlebih dahulu.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Masuk...";
+      status.style.color = "#0369a1";
+      status.textContent = "⏳ Memuat progres akun dari Google Spreadsheet...";
+
+      try {
+        const res = await fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "login_user", peran, nama, kelas, pin })
+        }).then(r => r.json());
+
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal login.");
+
+        STATE.userAktif = res.user;
+        localStorage.setItem("RMPI_USER_AKTIF", JSON.stringify(STATE.userAktif));
+
+        terapkanTampilanPeran();
+        renderBarProgresUser();
+
+        // Otomatis arahkan filter kelas sesuai kelas siswa saat login (jika ada medianya)
+        if (STATE.userAktif.peran === "Siswa" && STATE.userAktif.kelas && STATE.userAktif.kelas !== "Semua Kelas") {
+          const btnKelas = document.querySelector(`#filter-kelas .chip[data-kelas="${STATE.userAktif.kelas}"]`);
+          if (btnKelas) setFilterKelas(STATE.userAktif.kelas, btnKelas);
+          else renderGridMedia();
+        } else {
+          renderGridMedia();
+        }
+
+        tutupModal("modal-login");
+        tampilToast(`🎉 Selamat datang, ${STATE.userAktif.nama}!`);
+      } catch (err) {
+        status.style.color = "#dc2626";
+        status.textContent = "❌ " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Masuk & Catat Progres";
+      }
+    }
+
+    function logoutUser() {
+      STATE.userAktif = null;
+      STATE.filterStatusProgres = "semua";
+      localStorage.removeItem("RMPI_USER_AKTIF");
+      terapkanTampilanPeran();
+      renderBarProgresUser();
+      renderGridMedia();
+      bukaModalLogin();
+    }
+
+    function terapkanTampilanPeran() {
+      const u = STATE.userAktif;
+      const isGuru = u && u.peran === "Guru";
+      const isSiswa = u && u.peran === "Siswa";
+
+      document.getElementById("btn-login-header").textContent = u
+        ? (isGuru ? `👩‍🏫 ${u.nama}` : `🎒 ${u.nama} (${u.kelas})`)
+        : "🔐 Login Siswa / Guru";
+
+      document.getElementById("btn-pantau-guru").style.display = isGuru ? "inline-flex" : "none";
+      document.getElementById("btn-pantau-bar").style.display = isGuru ? "inline-flex" : "none";
+      document.getElementById("btn-keluar-user").style.display = u ? "inline-flex" : "none";
+
+      // Siswa tidak perlu melihat tombol Unggah & Pengaturan Sekolah agar aman dari salah hapus
+      document.getElementById("btn-unggah-header").style.display = isSiswa ? "none" : "inline-flex";
+      document.getElementById("btn-pengaturan-header").style.display = isSiswa ? "none" : "inline-flex";
+    }
+
+    function setFilterStatusProgres(status, btnEl) {
+      STATE.filterStatusProgres = status;
+      document.querySelectorAll(".chip-status-prog").forEach(b => b.classList.remove("aktif"));
+      if (btnEl) btnEl.classList.add("aktif");
+      renderGridMedia();
+    }
+
+    function renderBarProgresUser() {
+      const u = STATE.userAktif;
+      const totalMedia = STATE.mediaSendiri.length;
+      const setSelesai = new Set((u && u.daftarIdMedia) || []);
+      const jmlSelesai = STATE.mediaSendiri.filter(m => setSelesai.has(m.id)).length;
+      const jmlBelum = Math.max(0, totalMedia - jmlSelesai);
+      const persen = totalMedia > 0 ? Math.round((jmlSelesai / totalMedia) * 100) : 0;
+
+      document.getElementById("teks-user-aktif").textContent = u
+        ? `${u.peran === "Guru" ? "👩‍🏫" : "🎒"} ${u.nama} • ${u.kelas} (Login ke-${u.jumlahLogin || 1})`
+        : "👤 Belum Login — Klik untuk Masuk (Siswa / Guru) agar progres tersimpan";
+
+      document.getElementById("teks-progres-angka").textContent =
+        `✅ ${jmlSelesai} / ${totalMedia} Media (${persen}%)`;
+      document.getElementById("progres-fill").style.width = `${persen}%`;
+
+      document.getElementById("sp-semua").textContent = totalMedia;
+      document.getElementById("sp-belum").textContent = jmlBelum;
+      document.getElementById("sp-sudah").textContent = jmlSelesai;
+    }
+
+    function catatProgresPengguna(item) {
+      const u = STATE.userAktif;
+      if (!u || !item || !item.id) return;
+
+      if (!Array.isArray(u.daftarIdMedia)) u.daftarIdMedia = [];
+      if (!u.daftarIdMedia.includes(item.id)) {
+        u.daftarIdMedia.push(item.id);
+      }
+      u.totalDikerjakan = u.daftarIdMedia.length;
+      localStorage.setItem("RMPI_USER_AKTIF", JSON.stringify(u));
+      renderBarProgresUser();
+
+      fetch(URL_SPREADSHEET, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          aksi: "simpan_progres",
+          kunci: u.kunci,
+          peran: u.peran,
+          nama: u.nama,
+          kelas: u.kelas,
+          idMedia: item.id,
+          materi: item.materi,
+          mapel: item.mapel,
+          kelasMedia: item.kelas
+        })
+      }).catch(() => {});
+    }
+
+    async function bukaModalPantauGuru() {
+      bukaModal("modal-pantau-guru");
+      await muatRekapProgresGuru();
+    }
+
+    async function muatRekapProgresGuru() {
+      const box = document.getElementById("daftar-progres-guru");
+      box.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b; font-weight:800;">⏳ Mengambil rekap login &amp; progres dari Spreadsheet...</div>`;
+      try {
+        const res = await fetch(`${URL_SPREADSHEET}?aksi=rekap_progres&t=${Date.now()}`).then(r => r.json());
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal memuat rekap.");
+
+        STATE.rekapProgresGuru = res;
+        document.getElementById("stat-jml-siswa").textContent = res.totalSiswaLogin || 0;
+        document.getElementById("stat-jml-guru").textContent = res.totalGuruLogin || 0;
+        document.getElementById("stat-jml-media-rekap").textContent = res.totalMediaSekolah || 0;
+        renderRekapProgresGuru();
+      } catch (err) {
+        box.innerHTML = `<div style="text-align:center; padding:20px; color:#dc2626; font-weight:800;">❌ ${escHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderRekapProgresGuru() {
+      const box = document.getElementById("daftar-progres-guru");
+      const data = STATE.rekapProgresGuru || {};
+      const peranF = document.getElementById("rekap-filter-peran").value;
+      const kelasF = document.getElementById("rekap-filter-kelas").value;
+      const cari = (document.getElementById("rekap-cari-nama").value || "").trim().toLowerCase();
+      const totalMedia = Math.max(0, Number(data.totalMediaSekolah || STATE.mediaSendiri.length));
+
+      let list = Array.isArray(data.pengguna) ? [...data.pengguna] : [];
+      if (peranF !== "Semua") list = list.filter(u => u.peran === peranF);
+      if (kelasF !== "Semua") list = list.filter(u => u.kelas === kelasF);
+      if (cari) list = list.filter(u => `${u.nama} ${u.kelas}`.toLowerCase().includes(cari));
+
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b; font-weight:800;">Belum ada data pengguna pada filter ini.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map((u, idx) => {
+        const selesai = Number(u.totalDikerjakan || 0);
+        const persen = totalMedia > 0 ? Math.min(100, Math.round((selesai / totalMedia) * 100)) : 0;
+        const riwHtml = (u.riwayat && u.riwayat.length)
+          ? u.riwayat.map(r => `<div>• <b>${escHtml(r.materi)}</b> (${escHtml(r.kelas)} - ${escHtml(r.mapel)}) — ${escHtml(r.waktu)} (${r.kali || 1}x)</div>`).join("")
+          : `<div>Belum ada media yang dikerjakan.</div>`;
+
+        return `
+          <div class="kartu-siswa-rekap">
+            <div class="rekap-atas">
+              <div>
+                <b style="font-size:0.96rem; color:#0f172a;">${u.peran === "Guru" ? "👩‍🏫" : "🎒"} ${escHtml(u.nama)}</b>
+                <span style="font-size:0.78rem; font-weight:800; color:#2563eb; margin-left:6px;">(${escHtml(u.kelas)})</span>
+                <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Login: ${u.jumlahLogin || 1}x • Terakhir: ${escHtml(u.loginTerakhir)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="progres-angka" style="font-size:0.8rem;">✅ ${selesai}/${totalMedia} (${persen}%)</span>
+                <button type="button" class="chip-status-prog" onclick="document.getElementById('riw-${idx}').classList.toggle('buka')">📋 Detail</button>
+              </div>
+            </div>
+            <div class="progres-track" style="height:9px; margin:8px 0 0;">
+              <div class="progres-fill" style="width:${persen}%;"></div>
+            </div>
+            <div class="rekap-riwayat" id="riw-${idx}">${riwHtml}</div>
+          </div>`;
+      }).join("");
+    }
+
+    /* =====================================================================
+       9. INISIALISASI SAAT HALAMAN DIBUKA
     ===================================================================== */
     document.addEventListener("DOMContentLoaded", () => {
       if (localStorage.getItem("RMPI_LATAR_DIAM") === "1") {
         document.body.classList.add("latar-diam");
         document.getElementById("btn-animasi-bg").textContent = "⏸️";
       }
+
+      try {
+        const savedUser = JSON.parse(localStorage.getItem("RMPI_USER_AKTIF") || "null");
+        if (savedUser && savedUser.nama) {
+          STATE.userAktif = savedUser;
+        }
+      } catch (e) {}
+
+      terapkanTampilanPeran();
+      renderBarProgresUser();
       muatDataAwal(false);
+
+      // Jika pertama kali buka dan belum login, tampilkan pop-up Login Siswa/Guru
+      if (!STATE.userAktif) {
+        setTimeout(() => bukaModalLogin(), 450);
+      }
     });
   </script>
 </body>
