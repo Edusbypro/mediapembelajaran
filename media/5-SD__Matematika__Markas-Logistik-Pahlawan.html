@@ -1,0 +1,4242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Logistik Pahlawan: Volume Kubus & Balok | Kelas 5 SD</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & RESET DASAR (MARKAS TEKNOLOGI PAHLAWAN FUTURISTIK)
+       ========================================================================== */
+    :root {
+      --bg-dark: #070d1f;
+      --bg-panel: #0f1b38;
+      --bg-card: #14244b;
+      --bg-card-hover: #1b3166;
+      --hero-blue: #1e60ff;
+      --hero-cyan: #00e5ff;
+      --hero-red: #ff2a55;
+      --hero-gold: #ffbe0b;
+      --hero-green: #00e676;
+      --text-main: #f4f7ff;
+      --text-muted: #b8c7e8;
+      --border-glow: rgba(0, 229, 255, 0.35);
+      --border-gold: rgba(255, 190, 11, 0.5);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Latar belakang grid hologram halus & animasi partikel */
+    .hologram-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 15% 20%, rgba(30, 96, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 42, 85, 0.16), transparent 45%);
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
+      pointer-events: none;
+    }
+
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. HUD GAMIFIKASI PERMANEN (TOP BAR)
+       ========================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 20, 46, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border-glow);
+      padding: 12px 20px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .hud-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--hero-blue), var(--hero-cyan));
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #050b1a;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--hero-cyan);
+      font-weight: 600;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .student-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dashed var(--hero-cyan);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 130px;
+      outline: none;
+      padding: 2px 4px;
+    }
+
+    .student-input:focus {
+      border-bottom-style: solid;
+      border-bottom-color: var(--hero-gold);
+    }
+
+    .xp-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 135px;
+    }
+
+    .xp-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--hero-cyan);
+      font-weight: 800;
+    }
+
+    .xp-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--hero-cyan), var(--hero-gold));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-glow);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--hero-blue);
+      border-color: var(--hero-cyan);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active-tts {
+      background: var(--hero-red);
+      border-color: #ff8fa3;
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 42, 85, 0); }
+    }
+
+    /* ==========================================================================
+       3. KONTAINER UTAMA & NAVIGASI SPA
+       ========================================================================== */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .nav-breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #1b3166, #14244b);
+      color: var(--hero-cyan);
+      border: 1.5px solid var(--hero-cyan);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--hero-cyan);
+      color: #061029;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER & KARTU MISI MENU UTAMA
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(20, 36, 75, 0.95), rgba(11, 21, 48, 0.98));
+      border: 2px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 190, 11, 0.16);
+      color: var(--hero-gold);
+      border: 1px solid var(--hero-gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-banner h2 span {
+      color: var(--hero-cyan);
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--hero-red), #d91b42);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 42, 85, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 42, 85, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--hero-cyan);
+      border: 1.5px solid var(--hero-cyan);
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--hero-cyan);
+      color: #061029;
+    }
+
+    .hero-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Grid 6 Kartu Misi */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--hero-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .mission-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mission-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+      border-color: var(--hero-cyan);
+      box-shadow: 0 14px 32px rgba(0, 229, 255, 0.22);
+    }
+
+    .mission-card.completed {
+      border-color: var(--hero-green);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .mission-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1.5px solid var(--border-glow);
+    }
+
+    .status-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .status-belum {
+      background: rgba(255, 190, 11, 0.16);
+      color: var(--hero-gold);
+      border: 1px solid var(--hero-gold);
+    }
+
+    .status-selesai {
+      background: rgba(0, 230, 118, 0.18);
+      color: var(--hero-green);
+      border: 1px solid var(--hero-green);
+    }
+
+    .status-tahap {
+      background: rgba(184, 199, 232, 0.14);
+      color: var(--text-muted);
+      border: 1px solid rgba(184, 199, 232, 0.35);
+    }
+
+    .mission-card h4 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .mission-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--hero-cyan);
+    }
+
+    /* ==========================================================================
+       5. MODUL MATERI AJAR INTERAKTIF (TAB & SUB-BAB LENGKAP)
+       ========================================================================== */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .module-header h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--hero-cyan);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--hero-cyan);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--hero-blue), #1042bd);
+      color: #ffffff;
+      border-color: var(--hero-cyan);
+      box-shadow: 0 4px 14px rgba(30, 96, 255, 0.45);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .content-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .content-card h3 {
+      color: var(--hero-gold);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content-card p, .content-card li {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .formula-box {
+      background: rgba(7, 13, 31, 0.75);
+      border: 2px solid var(--hero-cyan);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .formula-box .f-title {
+      font-size: 0.88rem;
+      color: var(--hero-cyan);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .formula-box .f-math {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--hero-gold);
+      margin: 6px 0;
+    }
+
+    .formula-box .f-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .conversion-banner {
+      background: linear-gradient(135deg, rgba(255, 190, 11, 0.16), rgba(255, 42, 85, 0.16));
+      border: 2px solid var(--hero-gold);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 14px;
+    }
+
+    .conversion-banner h4 {
+      color: var(--hero-gold);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Simulator SVG Dinamis di Tab 2 */
+    .svg-lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .svg-stage {
+      background: #070e22;
+      border: 2px solid var(--hero-cyan);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      touch-action: none;
+    }
+
+    .slider-controls {
+      background: rgba(7, 13, 31, 0.7);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--hero-cyan);
+      cursor: pointer;
+      height: 8px;
+      touch-action: none;
+    }
+
+    .live-readout {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--hero-gold);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Step-by-step pembahasan */
+    .step-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 44px;
+      margin-bottom: 16px;
+      background: rgba(7, 13, 31, 0.55);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      padding-right: 14px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--hero-cyan);
+    }
+
+    .step-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      width: 24px;
+      height: 24px;
+      background: var(--hero-cyan);
+      color: #061029;
+      font-weight: 900;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .complete-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       6. PANDUAN & CARA MAIN
+       ========================================================================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .guide-step-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .guide-num {
+      display: inline-block;
+      background: var(--hero-gold);
+      color: #061029;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .reward-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .reward-table th, .reward-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.94rem;
+    }
+
+    .reward-table th {
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--hero-cyan);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       7. ARENA AKTIVITAS & LKPD INTERAKTIF (TAHAP 2)
+       ========================================================================== */
+    .lkpd-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .lkpd-mission-btn {
+      flex: 1 1 240px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lkpd-mission-btn:hover {
+      border-color: var(--hero-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .lkpd-mission-btn.active {
+      background: linear-gradient(135deg, rgba(30, 96, 255, 0.35), rgba(0, 229, 255, 0.18));
+      border-color: var(--hero-cyan);
+      box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
+    }
+
+    .lkpd-mission-btn.done {
+      border-color: var(--hero-green);
+    }
+
+    .lkpd-mission-btn .m-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--hero-gold);
+    }
+
+    .lkpd-mission-btn .m-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .lkpd-pane {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .lkpd-pane.active {
+      display: block;
+    }
+
+    .lkpd-instruction-box {
+      background: rgba(7, 13, 31, 0.72);
+      border-left: 4px solid var(--hero-cyan);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .lkpd-instruction-box h3 {
+      color: var(--hero-cyan);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .combo-pill {
+      background: rgba(255, 190, 11, 0.18);
+      color: var(--hero-gold);
+      border: 1px solid var(--hero-gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .lkpd-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: none;
+    }
+
+    .lkpd-feedback.show {
+      display: block;
+    }
+
+    .lkpd-feedback.success {
+      background: rgba(0, 230, 118, 0.16);
+      border: 1.5px solid var(--hero-green);
+      color: #a7ffcf;
+    }
+
+    .lkpd-feedback.error {
+      background: rgba(255, 42, 85, 0.18);
+      border: 1.5px solid var(--hero-red);
+      color: #ffc2cf;
+    }
+
+    .lkpd-feedback.info {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1.5px solid var(--hero-cyan);
+      color: #c7f8ff;
+    }
+
+    .lkpd-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* Aktivitas 1: Klasifikasi & Mencocokkan Kartu */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .match-column {
+      background: rgba(7, 13, 31, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .match-column h4 {
+      color: var(--hero-gold);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .match-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(0, 229, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      transition: all 0.2s ease;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #ffffff;
+    }
+
+    .match-card:hover:not(.matched) {
+      border-color: var(--hero-cyan);
+      background: var(--bg-card-hover);
+      transform: translateX(3px);
+    }
+
+    .match-card.selected {
+      border-color: var(--hero-gold);
+      background: rgba(255, 190, 11, 0.2);
+      box-shadow: 0 0 14px rgba(255, 190, 11, 0.35);
+    }
+
+    .match-card.matched {
+      border-color: var(--hero-green);
+      background: rgba(0, 230, 118, 0.16);
+      color: #b8ffda;
+      cursor: default;
+    }
+
+    .match-card.wrong-flash {
+      border-color: var(--hero-red);
+      background: rgba(255, 42, 85, 0.25);
+    }
+
+    /* Aktivitas 2: Tap & Hold Pengisi Tangki / Skala */
+    .hold-arena {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items: center;
+      background: rgba(7, 13, 31, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .tank-visual-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tank-gauge-frame {
+      width: 150px;
+      height: 240px;
+      background: #060d1f;
+      border: 3px solid var(--hero-cyan);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.18);
+    }
+
+    .tank-liquid-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(180deg, #00e5ff 0%, #1e60ff 100%);
+      transition: height 0.04s linear;
+    }
+
+    .tank-target-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed var(--hero-gold);
+      border-bottom: 2px dashed var(--hero-gold);
+      background: rgba(255, 190, 11, 0.22);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tank-scale-ticks {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .hold-control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hold-readout-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .btn-tap-hold {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--hero-gold);
+      background: linear-gradient(135deg, var(--hero-blue), #123899);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 8px 22px rgba(30, 96, 255, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-tap-hold.holding {
+      transform: scale(0.98);
+      background: linear-gradient(135deg, var(--hero-red), #b81436);
+      border-color: #ffffff;
+      box-shadow: 0 0 24px rgba(255, 42, 85, 0.65);
+    }
+
+    /* Aktivitas 3: Kanvas Menggambar / Menelusuri Jalur Titik */
+    .trace-arena {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .trace-canvas-wrap {
+      background: #060d1f;
+      border: 2px solid var(--hero-cyan);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #trace-canvas {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      background: #09132c;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .checkpoint-list {
+      background: rgba(7, 13, 31, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .checkpoint-list h4 {
+      color: var(--hero-gold);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .cp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cp-item.reached {
+      border-color: var(--hero-green);
+      background: rgba(0, 230, 118, 0.15);
+      color: #b7ffd9;
+    }
+
+    /* ==========================================================================
+       8. LATIHAN ADAPTIF, ASESMEN SUMATIF AKM & RUANG KOLEKSI (TAHAP 3)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--hero-cyan);
+      color: #061029;
+      border-color: var(--hero-cyan);
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--hero-gold);
+      font-size: 0.95rem;
+    }
+
+    .diff-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .diff-mudah {
+      background: rgba(0, 230, 118, 0.16);
+      color: var(--hero-green);
+      border: 1px solid var(--hero-green);
+    }
+
+    .diff-sedang {
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--hero-cyan);
+      border: 1px solid var(--hero-cyan);
+    }
+
+    .diff-hots {
+      background: rgba(255, 42, 85, 0.18);
+      color: #ff8fa3;
+      border: 1px solid var(--hero-red);
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: rgba(7, 13, 31, 0.65);
+      color: var(--text-main);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--hero-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .option-btn.selected {
+      border-color: var(--hero-gold);
+      background: rgba(255, 190, 11, 0.2);
+      color: #ffffff;
+    }
+
+    .option-btn.correct-ans {
+      border-color: var(--hero-green);
+      background: rgba(0, 230, 118, 0.2);
+      color: #b7ffd9;
+    }
+
+    .option-btn.wrong-ans {
+      border-color: var(--hero-red);
+      background: rgba(255, 42, 85, 0.22);
+      color: #ffc2cf;
+    }
+
+    .q-explanation {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 13, 31, 0.8);
+      border-left: 4px solid var(--hero-gold);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: none;
+    }
+
+    .q-explanation.show {
+      display: block;
+    }
+
+    /* Asesmen AKM Stimulus & Variasi */
+    .stimulus-box {
+      background: linear-gradient(135deg, rgba(20, 36, 75, 0.92), rgba(7, 13, 31, 0.92));
+      border: 2px solid var(--hero-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .stimulus-box h3 {
+      color: var(--hero-gold);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .stimulus-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: rgba(7, 13, 31, 0.65);
+    }
+
+    .stimulus-table th, .stimulus-table td {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .stimulus-table th {
+      color: var(--hero-cyan);
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    .num-input {
+      background: #060d1f;
+      border: 2px solid var(--hero-cyan);
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      width: 220px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--hero-gold);
+    }
+
+    .match-akm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+      align-items: center;
+      background: rgba(7, 13, 31, 0.55);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .akm-select {
+      background: var(--bg-panel);
+      color: #ffffff;
+      border: 1.5px solid var(--hero-cyan);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .akm-report-card {
+      background: linear-gradient(135deg, rgba(20, 36, 75, 0.98), rgba(10, 20, 46, 0.98));
+      border: 2px solid var(--hero-green);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .akm-report-card.show {
+      display: block;
+    }
+
+    /* Ruang Koleksi & Papan Peringkat */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-slot {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .badge-slot.unlocked {
+      border-color: var(--hero-gold);
+      background: linear-gradient(135deg, rgba(255, 190, 11, 0.14), rgba(20, 36, 75, 0.95));
+      box-shadow: 0 6px 18px rgba(255, 190, 11, 0.16);
+    }
+
+    .badge-slot.locked {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .summary-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--hero-cyan);
+    }
+
+    .kpi-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       9. TOAST NOTIFIKASI GAMIFIKASI
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: linear-gradient(135deg, #102554, #19377a);
+      color: #ffffff;
+      border: 2px solid var(--hero-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      animation: slideToast 0.35s ease;
+    }
+
+    @keyframes slideToast {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       10. RESPONSIF MOBILE & PROYEKTOR
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .hero-banner,
+      .svg-lab-grid,
+      .match-board,
+      .hold-arena,
+      .trace-arena,
+      .match-akm-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-emblem {
+        display: none;
+      }
+      .hero-banner h2 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Grid Hologram & Kanvas Partikel Ringan -->
+  <div class="hologram-grid"></div>
+  <canvas id="bg-particles"></canvas>
+
+  <!-- ========================================================================
+       HUD GAMIFIKASI PERMANEN
+       ======================================================================== -->
+  <header class="hud-header">
+    <div class="hud-container">
+      <div class="brand-badge">
+        <div class="brand-icon">M5</div>
+        <div class="brand-title">
+          <h1>MARKAS LOGISTIK PAHLAWAN</h1>
+          <span>Matematika Kelas 5 • Volume Kubus &amp; Balok</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <!-- Input Nama Siswa -->
+        <div class="hud-pill" title="Ketik namamu sebagai Insinyur Logistik">
+          <span>🧑‍🚀</span>
+          <input type="text" id="hud-student-name" class="student-input" placeholder="Nama Insinyur..." maxlength="24" />
+        </div>
+
+        <!-- Level & XP Bar -->
+        <div class="hud-pill">
+          <div class="xp-wrapper">
+            <div class="xp-top">
+              <span id="hud-level">LEVEL 1</span>
+              <span id="hud-xp-text">0 / 100 XP</span>
+            </div>
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill" id="hud-xp-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Koin Virtual -->
+        <div class="hud-pill" title="Koin Energi Markas">
+          <span>🪙</span>
+          <span id="hud-coins" style="color: var(--hero-gold);">0</span>
+        </div>
+
+        <!-- Progres Misi -->
+        <div class="hud-pill" title="Progres Misi Terselesaikan">
+          <span>🎯</span>
+          <span id="hud-progress" style="color: var(--hero-green);">0/6 Misi</span>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button type="button" class="icon-btn" id="btn-tts-toggle" title="Bacakan teks layar aktif (Bahasa Indonesia)">
+          🔊 <span id="tts-label">Baca Suara</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-mute-toggle" title="Matikan / Nyalakan Efek Suara">
+          🔔 <span id="mute-label">Suara Aktif</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       KONTAINER UTAMA SPA
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- Tombol Kembali ke Markas Utama (Muncul saat di dalam sub-menu) -->
+    <div class="nav-breadcrumb" id="nav-breadcrumb" style="display: none;">
+      <button type="button" class="btn-home" onclick="navigateTo('home')">
+        ⬅️ Kembali ke Markas Utama
+      </button>
+      <span id="active-route-badge" class="hero-tag" style="margin:0;">MODUL AKTIF</span>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 0: BERANDA / MARKAS UTAMA (6 KARTU MISI)
+         ====================================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">🚀 MISI DARURAT • FASE C (SD KELAS 5)</span>
+          <h2>Selamat Bertugas, <span id="hero-greeting-name">Insinyur Muda</span>!</h2>
+          <p>
+            Markas Teknologi Pahlawan membutuhkan keahlianmu menghitung kapasitas kontainer bantuan bencana. Kuasai konsep <strong>Volume Kubus, Balok, dan Konversi Satuan Liter</strong> agar seluruh paket logistik tiba tepat waktu tanpa ruang terbuang!
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="navigateTo('materi')">
+              📘 Mulai Belajar Materi
+            </button>
+            <button type="button" class="btn-secondary" onclick="navigateTo('panduan')">
+              🧭 Panduan &amp; Cara Main
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-emblem" aria-hidden="true">
+          <!-- Ilustrasi SVG Kontainer Hologram Markas -->
+          <svg width="210" height="185" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="holoGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#1e60ff" stop-opacity="0.15"/>
+              </linearGradient>
+              <linearGradient id="holoGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffbe0b"/>
+                <stop offset="100%" stop-color="#ff2a55"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="110" cy="168" rx="85" ry="14" fill="#00e5ff" fill-opacity="0.18"/>
+            <polygon points="110,25 185,62 110,98 35,62" fill="url(#holoGrad1)" stroke="#00e5ff" stroke-width="2.5"/>
+            <polygon points="35,62 110,98 110,158 35,122" fill="#14244b" fill-opacity="0.85" stroke="#00e5ff" stroke-width="2.5"/>
+            <polygon points="185,62 110,98 110,158 185,122" fill="#0f1b38" fill-opacity="0.9" stroke="#00e5ff" stroke-width="2.5"/>
+            <polygon points="110,68 140,83 110,98 80,83" fill="url(#holoGold)" opacity="0.9"/>
+            <polygon points="80,83 110,98 110,128 80,113" fill="#ffbe0b" opacity="0.75"/>
+            <polygon points="140,83 110,98 110,128 140,113" fill="#ff2a55" opacity="0.8"/>
+            <text x="110" y="183" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold" font-family="sans-serif">SISTEM KONTAINER V = p × l × t</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h3>🛰️ PILIH MODUL MISI LOGISTIK</h3>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Klik kartu untuk membuka modul</span>
+      </div>
+
+      <div class="mission-grid">
+        <!-- Kartu 1: Materi Ajar -->
+        <article class="mission-card" id="card-materi" onclick="navigateTo('materi')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">📘</div>
+              <span class="status-badge status-belum" id="badge-status-materi">Belum Selesai</span>
+            </div>
+            <h4>1. Materi Ajar Interaktif</h4>
+            <p>Pelajari rumus volume kubus &amp; balok, simulasi ukuran 3D interaktif, dan rahasia konversi liter ke cm³.</p>
+          </div>
+          <div class="card-footer">
+            <span>Hadiah: +50 XP &amp; +30 Koin</span>
+            <span>Buka Materi ➡️</span>
+          </div>
+        </article>
+
+        <!-- Kartu 2: Panduan & Cara Main -->
+        <article class="mission-card" id="card-panduan" onclick="navigateTo('panduan')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">🧭</div>
+              <span class="status-badge status-belum" id="badge-status-panduan">Wajib Baca</span>
+            </div>
+            <h4>2. Panduan &amp; Cara Main</h4>
+            <p>Pahami aturan main di Markas Logistik, cara mengumpulkan XP, koin energi, dan membuka lencana pahlawan.</p>
+          </div>
+          <div class="card-footer">
+            <span>Hadiah: +20 XP &amp; +10 Koin</span>
+            <span>Lihat Panduan ➡️</span>
+          </div>
+        </article>
+
+        <!-- Kartu 3: Arena Aktivitas LKPD -->
+        <article class="mission-card" id="card-aktivitas" onclick="navigateTo('aktivitas')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">📦</div>
+              <span class="status-badge status-belum" id="badge-status-aktivitas">0/3 Misi LKPD</span>
+            </div>
+            <h4>3. Arena Aktivitas LKPD</h4>
+            <p>Simulasi pengemasan paket bantuan bencana ke dalam kontainer markas secara interaktif dan presisi.</p>
+          </div>
+          <div class="card-footer">
+            <span>Hadiah: hingga +100 XP &amp; +60 Koin</span>
+            <span>Masuk Arena ➡️</span>
+          </div>
+        </article>
+
+        <!-- Kartu 4: Latihan Adaptif -->
+        <article class="mission-card" id="card-latihan" onclick="navigateTo('latihan')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">⚡</div>
+              <span class="status-badge status-belum" id="badge-status-latihan">10 Soal</span>
+            </div>
+            <h4>4. Latihan Adaptif</h4>
+            <p>Uji ketangkasan berhitung volume dan konversi satuan dengan 10 soal bertingkat (Mudah, Sedang, HOTS).</p>
+          </div>
+          <div class="card-footer">
+            <span>Hadiah: +15 XP / Soal Benar</span>
+            <span>Mulai Latihan ➡️</span>
+          </div>
+        </article>
+
+        <!-- Kartu 5: Asesmen Sumatif AKM -->
+        <article class="mission-card" id="card-asesmen" onclick="navigateTo('asesmen')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">🏆</div>
+              <span class="status-badge status-belum" id="badge-status-asesmen">5 Soal AKM</span>
+            </div>
+            <h4>5. Asesmen Sumatif AKM</h4>
+            <p>Evaluasi akhir literasi numerasi berbasis stimulus logistik dengan penilaian otomatis 0–100.</p>
+          </div>
+          <div class="card-footer">
+            <span>Hadiah: hingga +150 XP &amp; Lencana</span>
+            <span>Mulai Asesmen ➡️</span>
+          </div>
+        </article>
+
+        <!-- Kartu 6: Ruang Koleksi & Skor -->
+        <article class="mission-card" id="card-koleksi" onclick="navigateTo('koleksi')">
+          <div>
+            <div class="card-top">
+              <div class="mission-icon">🎖️</div>
+              <span class="status-badge status-belum" id="badge-status-koleksi">Galeri &amp; Skor</span>
+            </div>
+            <h4>6. Ruang Koleksi &amp; Skor</h4>
+            <p>Lihat koleksi lencana pahlawan yang sudah terbuka, rekap skor misi, dan papan peringkat lokal.</p>
+          </div>
+          <div class="card-footer">
+            <span>Rekap Prestasi Markas</span>
+            <span>Buka Koleksi ➡️</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 1: MATERI AJAR INTERAKTIF (TAHAP 1)
+         ====================================================================== -->
+    <section id="view-materi" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>📘 Modul Inti: Volume Kubus, Balok &amp; Konversi Satuan</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Pelajari kelima tab di bawah ini untuk menguasai teknologi pengemasan ruang di Markas Pahlawan!
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Dengarkan Penjelasan Tab Ini
+          </button>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-konsep" onclick="switchMateriTab('tab-konsep', this)">
+            1. Konsep Inti
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-svg" onclick="switchMateriTab('tab-svg', this)">
+            2. Ilustrasi SVG Dinamis
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-kasus" onclick="switchMateriTab('tab-kasus', this)">
+            3. Contoh Kasus Nyata
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-bahas" onclick="switchMateriTab('tab-bahas', this)">
+            4. Pembahasan Bertahap
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-fakta" onclick="switchMateriTab('tab-fakta', this)">
+            5. Fakta Unik
+          </button>
+        </div>
+
+        <div id="tab-konsep" class="tab-pane active">
+          <div class="content-card">
+            <h3>🧊 Apa Itu Volume Bangun Ruang?</h3>
+            <p>
+              Bayangkan kamu memiliki sebuah kotak kardus kosong di gudang Markas Pahlawan. Seberapa banyak kubus satuan kecil (berukuran 1 cm × 1 cm × 1 cm) atau air yang bisa diisikan hingga kotak tersebut penuh sesak tanpa meluap? Ukuran seberapa besar ruang di dalam wadah itulah yang disebut <strong>Volume</strong> (atau isi).
+            </p>
+            <p>
+              Dalam dunia teknik dan logistik bantuan bencana, menghitung volume sangat penting agar kita tahu persis berapa banyak kotak obat, selimut, atau tangki air bersih yang muat di dalam satu truk kontainer.
+            </p>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-box">
+              <div class="f-title">Rumus Volume Kubus</div>
+              <div class="f-math">V = s × s × s = s³</div>
+              <p class="f-desc">
+                Semua rusuk kubus sama panjang (<strong>s</strong>). Jika rusuknya 10 cm, maka volumenya 10 × 10 × 10 = <strong>1.000 cm³</strong>.
+              </p>
+            </div>
+            <div class="formula-box">
+              <div class="f-title">Rumus Volume Balok</div>
+              <div class="f-math">V = p × l × t</div>
+              <p class="f-desc">
+                <strong>p</strong> = panjang, <strong>l</strong> = lebar, <strong>t</strong> = tinggi. Luas alas (p × l) dikalikan dengan tingginya (t).
+              </p>
+            </div>
+          </div>
+
+          <div class="conversion-banner">
+            <h4>⚡ Kode Rahasia Insinyur: Konversi Satuan Liter &amp; cm³</h4>
+            <p style="margin-bottom: 6px;">
+              Di lapangan, paket padat diukur memakai <strong>cm³ (sentimeter kubik)</strong> atau <strong>m³</strong>, sedangkan cairan (air minum, bahan bakar generator) diukur memakai <strong>Liter (L)</strong> dan <strong>Mililiter (mL)</strong>. Hubungan keduanya adalah:
+            </p>
+            <ul style="margin-left: 20px; font-weight: 700; color: #ffffff;">
+              <li>1 dm³ (desimeter kubik) = <strong>1 Liter</strong></li>
+              <li>1 Liter = <strong>1.000 cm³</strong> = <strong>1.000 mL</strong> (artinya <strong>1 cm³ = 1 mL</strong>)</li>
+              <li>1 m³ (meter kubik) = <strong>1.000 dm³</strong> = <strong>1.000 Liter</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="tab-svg" class="tab-pane">
+          <div class="content-card">
+            <h3>🎛️ Laboratorium Hologram 3D Interaktif</h3>
+            <p>
+              Geser pengatur <strong>Panjang (p)</strong>, <strong>Lebar (l)</strong>, dan <strong>Tinggi (t)</strong> di bawah ini untuk melihat perubahan bentuk kontainer secara langsung. Coba atur agar p, l, dan t bernilai sama—bangun tersebut akan berubah menjadi <strong>Kubus Sempurna</strong>!
+            </p>
+
+            <div class="svg-lab-grid">
+              <div class="svg-stage">
+                <svg id="dynamic-box-svg" width="100%" height="270" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="30" y1="230" x2="330" y2="230" stroke="#1e60ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <polygon id="svg-face-back" fill="rgba(30,96,255,0.18)" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <polygon id="svg-face-left" fill="rgba(30,96,255,0.45)" stroke="#00e5ff" stroke-width="2"/>
+                  <polygon id="svg-face-right" fill="rgba(15,27,56,0.85)" stroke="#00e5ff" stroke-width="2"/>
+                  <polygon id="svg-face-top" fill="rgba(0,229,255,0.35)" stroke="#00e5ff" stroke-width="2"/>
+                  <text id="svg-lbl-p" fill="#ffbe0b" font-size="13" font-weight="bold" font-family="sans-serif"></text>
+                  <text id="svg-lbl-l" fill="#00e676" font-size="13" font-weight="bold" font-family="sans-serif"></text>
+                  <text id="svg-lbl-t" fill="#ff2a55" font-size="13" font-weight="bold" font-family="sans-serif"></text>
+                </svg>
+                <span id="svg-shape-badge" class="hero-tag" style="margin-top: 6px;">BENTUK: BALOK</span>
+              </div>
+
+              <div class="slider-controls">
+                <div class="control-group">
+                  <label><span>Panjang (p)</span> <span id="val-p" style="color: var(--hero-gold);">10 cm</span></label>
+                  <input type="range" id="range-p" min="4" max="20" value="10" oninput="updateInteractiveBox()" />
+                </div>
+                <div class="control-group">
+                  <label><span>Lebar (l)</span> <span id="val-l" style="color: var(--hero-green);">6 cm</span></label>
+                  <input type="range" id="range-l" min="4" max="16" value="6" oninput="updateInteractiveBox()" />
+                </div>
+                <div class="control-group">
+                  <label><span>Tinggi (t)</span> <span id="val-t" style="color: var(--hero-red);">8 cm</span></label>
+                  <input type="range" id="range-t" min="4" max="16" value="8" oninput="updateInteractiveBox()" />
+                </div>
+
+                <div class="live-readout">
+                  <div style="font-size: 0.85rem; color: var(--text-muted);">Perhitungan Real-Time:</div>
+                  <div id="live-formula" style="font-weight: 800; color: #ffffff; margin: 4px 0;">V = 10 × 6 × 8</div>
+                  <div id="live-result-cm" style="font-size: 1.15rem; font-weight: 900; color: var(--hero-cyan);">= 480 cm³</div>
+                  <div id="live-result-liter" style="font-size: 0.92rem; font-weight: 700; color: var(--hero-gold);">Setara dengan 0,48 Liter (480 mL)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-kasus" class="tab-pane">
+          <div class="content-card">
+            <h3>🚨 Kasus Logistik #1: Tangki Air Bersih Posko Pengungsian</h3>
+            <p>
+              Tim Pahlawan mendirikan posko darurat untuk warga terdampak banjir. Di posko tersedia sebuah tangki penampungan air berbentuk <strong>balok</strong> dengan ukuran bagian dalam: <strong>panjang 100 cm, lebar 50 cm, dan tinggi 80 cm</strong>.
+            </p>
+            <p>
+              Saat ini tangki tersebut baru terisi air sebanyak <strong>250 Liter</strong>. Komandan Markas bertanya: <em>"Berapa liter air lagi yang dibutuhkan agar tangki tersebut terisi penuh?"</em>
+            </p>
+          </div>
+
+          <div class="content-card">
+            <h3>📦 Kasus Logistik #2: Pengepakan Kotak Obat ke Dalam Peti Besar</h3>
+            <p>
+              Markas akan mengirim kotak obat darurat berbentuk <strong>kubus</strong> dengan panjang rusuk <strong>20 cm</strong>. Kotak-kotak obat ini akan disusun rapi ke dalam sebuah peti kontainer berbentuk <strong>balok</strong> berukuran <strong>panjang 100 cm, lebar 60 cm, dan tinggi 40 cm</strong>.
+            </p>
+            <p>
+              Pertanyaannya: <em>"Berapa maksimal kotak obat yang dapat dimuat ke dalam peti kontainer tersebut tanpa ada yang penyok?"</em>
+            </p>
+          </div>
+        </div>
+
+        <div id="tab-bahas" class="tab-pane">
+          <div class="content-card">
+            <h3>🛠️ Solusi Kasus #1: Menghitung Sisa Kapasitas Tangki Air</h3>
+            <ol class="step-list">
+              <li>
+                <strong>Identifikasi ukuran tangki:</strong><br/>
+                Panjang (p) = 100 cm, Lebar (l) = 50 cm, Tinggi (t) = 80 cm. Air yang sudah ada = 250 Liter.
+              </li>
+              <li>
+                <strong>Hitung Volume Total Tangki dalam cm³:</strong><br/>
+                V = p × l × t = 100 × 50 × 80 = <strong>400.000 cm³</strong>.
+              </li>
+              <li>
+                <strong>Konversi cm³ ke Satuan Liter (Ingat: 1 Liter = 1.000 cm³):</strong><br/>
+                Volume Total = 400.000 ÷ 1.000 = <strong>400 Liter</strong>.
+              </li>
+              <li>
+                <strong>Hitung Kekurangan Air:</strong><br/>
+                Kekurangan = 400 Liter − 250 Liter = <strong>150 Liter</strong>. Jadi, dibutuhkan 150 liter air lagi agar penuh!
+              </li>
+            </ol>
+          </div>
+
+          <div class="content-card">
+            <h3>🛠️ Solusi Kasus #2: Menyusun Kotak Obat di Peti Kontainer</h3>
+            <ol class="step-list">
+              <li>
+                <strong>Cek keterbagian setiap sisi (Cara Insinyur Presisi):</strong><br/>
+                Panjang muat: 100 cm ÷ 20 cm = 5 kotak.<br/>
+                Lebar muat: 60 cm ÷ 20 cm = 3 kotak.<br/>
+                Tinggi muat: 40 cm ÷ 20 cm = 2 tumpuk.
+              </li>
+              <li>
+                <strong>Kalikan jumlah susunan di setiap arah:</strong><br/>
+                Total Kotak = 5 × 3 × 2 = <strong>30 kotak obat</strong>.
+              </li>
+              <li>
+                <strong>Verifikasi dengan perbandingan volume:</strong><br/>
+                Volume peti = 100 × 60 × 40 = 240.000 cm³. Volume 1 kotak obat = 20 × 20 × 20 = 8.000 cm³.<br/>
+                240.000 ÷ 8.000 = <strong>30 kotak</strong> (Cocok 100% dan pas tanpa celah sisa!).
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="tab-fakta" class="tab-pane">
+          <div class="content-card">
+            <h3>🌍 Mengapa Kontainer Kapal &amp; Truk di Dunia Berbentuk Balok?</h3>
+            <p>
+              Pernahkah kamu melihat kontainer warna-warni di pelabuhan atau di atas truk besar? Bentuk balok dipilih bukan tanpa alasan! Dibandingkan tabung atau bola, <strong>balok dapat disusun berimpitan 100% tanpa menyisakan ruang kosong (celah udara)</strong> di antara kontainer. Ini membuat kapal kargo bisa membawa bantuan 30% lebih banyak dalam sekali jalan!
+            </p>
+          </div>
+
+          <div class="content-card">
+            <h3>🐝 Rahasia Alam: Kubus vs Segi Enam</h3>
+            <p>
+              Di dunia manusia, kotak pengiriman berbentuk kubus dan balok karena mudah ditumpuk di rak siku-siku. Namun di alam liar, lebah madu membangun sarangnya berbentuk <strong>prisma segi enam</strong> karena bentuk itu memakai lilin paling sedikit namun menghasilkan volume penyimpanan madu yang sangat besar!
+            </p>
+          </div>
+        </div>
+
+        <div class="complete-bar">
+          <div>
+            <strong style="color: var(--hero-gold); display: block;">Sudah paham semua materi di atas?</strong>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">Klaim hadiah XP &amp; Koin pertamamu sebelum masuk ke arena praktik!</span>
+          </div>
+          <button type="button" class="btn-primary" id="btn-complete-materi" onclick="completeMateriModule()">
+            ✅ Tandai Selesai Membaca (+50 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: PANDUAN & CARA MAIN (TAHAP 1)
+         ====================================================================== -->
+    <section id="view-panduan" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>🧭 Panduan Insinyur Markas Logistik</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Ikuti alur misi di bawah ini agar kamu bisa naik level dengan cepat dan membuka seluruh lencana pahlawan.
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Bacakan Panduan
+          </button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-step-card">
+            <span class="guide-num">LANGKAH 1</span>
+            <h4 style="margin-bottom: 6px; color: #fff;">Isi Nama &amp; Pelajari Materi</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Ketik namamu pada kolom <strong>Nama Insinyur</strong> di bilah atas. Buka menu <strong>Materi Ajar</strong>, eksplorasi simulator 3D, lalu klik tombol selesai membaca.
+            </p>
+          </div>
+
+          <div class="guide-step-card">
+            <span class="guide-num">LANGKAH 2</span>
+            <h4 style="margin-bottom: 6px; color: #fff;">Praktik di Arena LKPD</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Terapkan ilmumu untuk menata paket kubus dan balok ke dalam kontainer bantuan bencana secara tepat dan efisien.
+            </p>
+          </div>
+
+          <div class="guide-step-card">
+            <span class="guide-num">LANGKAH 3</span>
+            <h4 style="margin-bottom: 6px; color: #fff;">Latihan &amp; Asesmen AKM</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Selesaikan tantangan soal adaptif dan ujian akhir AKM untuk membuktikan ketelitianmu menghitung volume dan liter.
+            </p>
+          </div>
+
+          <div class="guide-step-card">
+            <span class="guide-num">LANGKAH 4</span>
+            <h4 style="margin-bottom: 6px; color: #fff;">Kumpulkan Lencana</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Setiap 100 XP akan menaikkan <strong>Level Insinyurmu</strong>. Semua progres otomatis tersimpan di perangkat ini!
+            </p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>🏅 Daftar Hadiah XP, Koin &amp; Lencana Markas</h3>
+          <table class="reward-table">
+            <thead>
+              <tr>
+                <th>Aktivitas Misi</th>
+                <th>Hadiah XP</th>
+                <th>Koin Energi</th>
+                <th>Lencana yang Dibuka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Menyelesaikan Materi Ajar Interaktif</td>
+                <td><strong style="color: var(--hero-cyan);">+50 XP</strong></td>
+                <td><strong style="color: var(--hero-gold);">+30 Koin</strong></td>
+                <td>📘 Kadet Logistik Cerdas</td>
+              </tr>
+              <tr>
+                <td>Membaca Panduan Markas</td>
+                <td><strong style="color: var(--hero-cyan);">+20 XP</strong></td>
+                <td><strong style="color: var(--hero-gold);">+10 Koin</strong></td>
+                <td>🧭 Navigator Markas</td>
+              </tr>
+              <tr>
+                <td>Menuntaskan Arena Aktivitas LKPD</td>
+                <td><strong style="color: var(--hero-cyan);">+100 XP</strong></td>
+                <td><strong style="color: var(--hero-gold);">+60 Koin</strong></td>
+                <td>📦 Master Tata Ruang</td>
+              </tr>
+              <tr>
+                <td>Menuntaskan Latihan Adaptif</td>
+                <td><strong style="color: var(--hero-cyan);">hingga +150 XP</strong></td>
+                <td><strong style="color: var(--hero-gold);">hingga +80 Koin</strong></td>
+                <td>⚡ Ahli Kalkulasi Ruang</td>
+              </tr>
+              <tr>
+                <td>Lulus Asesmen Sumatif AKM (≥ 70)</td>
+                <td><strong style="color: var(--hero-cyan);">+150 XP</strong></td>
+                <td><strong style="color: var(--hero-gold);">+100 Koin</strong></td>
+                <td>🏆 Insinyur Utama Pahlawan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="complete-bar">
+          <div>
+            <strong style="color: var(--hero-cyan); display: block;">Siap memulai petualangan numerasi?</strong>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">Klik tombol di samping untuk mencatat bahwa kamu sudah memahami aturan main.</span>
+          </div>
+          <button type="button" class="btn-primary" id="btn-complete-panduan" onclick="completePanduanModule()">
+            🚀 Siap Bertugas! (+20 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: ARENA AKTIVITAS & LKPD INTERAKTIF (TAHAP 2)
+         ====================================================================== -->
+    <section id="view-aktivitas" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>📦 Arena Aktivitas &amp; LKPD Logistik Pahlawan</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Selesaikan 3 misi praktik logistik di bawah ini untuk meraih XP, Koin Energi, dan lencana <strong>Master Tata Ruang</strong>!
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Bacakan Aktivitas Ini
+          </button>
+        </div>
+
+        <div class="lkpd-subbar" role="tablist">
+          <button type="button" class="lkpd-mission-btn active" id="btn-lkpd-1" onclick="switchLkpdMission('lkpd-match', this)">
+            <span class="m-kicker">Misi LKPD 1 • Mencocokkan</span>
+            <span class="m-title">🃏 Kartu Rumus &amp; Volume Kontainer</span>
+          </button>
+          <button type="button" class="lkpd-mission-btn" id="btn-lkpd-2" onclick="switchLkpdMission('lkpd-hold', this)">
+            <span class="m-kicker">Misi LKPD 2 • Tap &amp; Hold</span>
+            <span class="m-title">💧 Pengisian Tangki Air Presisi</span>
+          </button>
+          <button type="button" class="lkpd-mission-btn" id="btn-lkpd-3" onclick="switchLkpdMission('lkpd-trace', this)">
+            <span class="m-kicker">Misi LKPD 3 • Kanvas Titik</span>
+            <span class="m-title">✏️ Menelusuri Sketsa Balok Logistik</span>
+          </button>
+        </div>
+
+        <!-- MISI LKPD 1 -->
+        <div id="lkpd-match" class="lkpd-pane active">
+          <div class="lkpd-instruction-box">
+            <h3>🃏 Misi 1: Mencocokkan Kartu Konsep, Rumus &amp; Volume Paket</h3>
+            <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0;">
+              <strong>Cara Bermain:</strong> Ketuk/klik satu kartu di kolom <strong>Paket / Rumus</strong>, lalu ketuk/klik pasangannya di kolom <strong>Hasil Volume / Konversi</strong>. Cocokkan beruntun tanpa salah untuk membangun <strong>Skor Kombo</strong>!
+            </p>
+          </div>
+
+          <div class="lkpd-status-strip">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <span class="combo-pill" id="match-combo-badge">🔥 Kombo: 0x</span>
+              <span style="font-weight: 800; color: var(--hero-cyan);" id="match-score-text">Skor: 0 / 100</span>
+              <span style="font-weight: 700; color: var(--text-muted);" id="match-progress-text">Pasangan: 0 / 4</span>
+            </div>
+            <span id="match-done-tag" class="status-badge status-belum">Belum Selesai</span>
+          </div>
+
+          <div class="match-board">
+            <div class="match-column">
+              <h4>📦 Kolom A: Paket / Rumus</h4>
+              <div class="match-card-list" id="match-col-left"></div>
+            </div>
+            <div class="match-column">
+              <h4>🎯 Kolom B: Volume / Konversi</h4>
+              <div class="match-card-list" id="match-col-right"></div>
+            </div>
+          </div>
+
+          <div class="lkpd-feedback" id="match-feedback"></div>
+
+          <div class="lkpd-actions">
+            <button type="button" class="btn-primary" onclick="checkMatchActivity()">
+              ✔️ Cek Jawaban
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetMatchActivity()">
+              🔄 Reset Kartu
+            </button>
+          </div>
+        </div>
+
+        <!-- MISI LKPD 2 -->
+        <div id="lkpd-hold" class="lkpd-pane">
+          <div class="lkpd-instruction-box">
+            <h3>💧 Misi 2: Tap &amp; Hold Pengisian Tangki Air Bantuan</h3>
+            <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0;">
+              <strong>Cara Bermain:</strong> Sebuah tangki darurat berkapasitas <strong>100 Liter</strong> sudah terisi <strong>20 Liter</strong>. Tekan dan <strong>tahan</strong> tombol pengisi di bawah hingga skala mencapai zona target yang diminta, lalu <strong>lepaskan</strong> tepat pada waktunya!
+            </p>
+          </div>
+
+          <div class="lkpd-status-strip">
+            <span id="hold-round-label" style="font-weight: 800; color: var(--hero-gold);">Ronde 1 dari 2 • Target: Isi hingga 60 Liter</span>
+            <span id="hold-done-tag" class="status-badge status-belum">Belum Selesai</span>
+          </div>
+
+          <div class="hold-arena">
+            <div class="tank-visual-box">
+              <div class="tank-gauge-frame" id="tank-gauge-frame">
+                <div class="tank-target-band" id="tank-target-band"></div>
+                <div class="tank-liquid-fill" id="tank-liquid-fill"></div>
+                <div class="tank-scale-ticks">
+                  <span>100 L</span>
+                  <span>80 L</span>
+                  <span>60 L</span>
+                  <span>40 L</span>
+                  <span>20 L</span>
+                  <span>0 L</span>
+                </div>
+              </div>
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">Zona Emas = Target Tepat (±4 L)</span>
+            </div>
+
+            <div class="hold-control-panel">
+              <div class="hold-readout-card">
+                <div style="font-size: 0.84rem; color: var(--text-muted);">Kapasitas Air Saat Ini:</div>
+                <div id="hold-current-liter" style="font-size: 1.65rem; font-weight: 900; color: var(--hero-cyan);">20 Liter</div>
+                <div id="hold-current-cm3" style="font-size: 0.9rem; font-weight: 700; color: var(--hero-gold);">Setara 20.000 cm³</div>
+              </div>
+
+              <button type="button" class="btn-tap-hold" id="btn-tap-hold">
+                🖐️ TEKAN &amp; TAHAN UNTUK MENGISI AIR
+              </button>
+
+              <div class="lkpd-actions" style="margin-top: 4px;">
+                <button type="button" class="btn-primary" onclick="checkHoldActivity()">
+                  ✔️ Cek Hasil Pengukuran
+                </button>
+                <button type="button" class="btn-secondary" onclick="resetHoldActivity()">
+                  🔄 Reset Tangki
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lkpd-feedback" id="hold-feedback"></div>
+        </div>
+
+        <!-- MISI LKPD 3 -->
+        <div id="lkpd-trace" class="lkpd-pane">
+          <div class="lkpd-instruction-box">
+            <h3>✏️ Misi 3: Menelusuri Jalur Titik Sketsa Kontainer Logistik</h3>
+            <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0;">
+              <strong>Cara Bermain:</strong> Gunakan jari atau mouse untuk menggambar/menelusuri jalur melewati <strong>Titik 1 → Titik 2 → Titik 3 → Titik 4 → Titik 1</strong> membentuk rangka alas kontainer <strong>p = 6 satuan, l = 4 satuan</strong> (Luas alas = 24 satuan²).
+            </p>
+          </div>
+
+          <div class="trace-arena">
+            <div class="trace-canvas-wrap">
+              <canvas id="trace-canvas" width="520" height="390"></canvas>
+            </div>
+
+            <div class="checkpoint-list">
+              <h4>📍 Status Titik Jalur (Checkpoint)</h4>
+              <div class="cp-item" id="cp-item-0"><span>Titik 1 • Pojok Kiri Atas (0,0)</span><span id="cp-st-0">⏳ Belum</span></div>
+              <div class="cp-item" id="cp-item-1"><span>Titik 2 • Pojok Kanan Atas (p)</span><span id="cp-st-1">⏳ Belum</span></div>
+              <div class="cp-item" id="cp-item-2"><span>Titik 3 • Pojok Kanan Bawah (p,l)</span><span id="cp-st-2">⏳ Belum</span></div>
+              <div class="cp-item" id="cp-item-3"><span>Titik 4 • Pojok Kiri Bawah (l)</span><span id="cp-st-3">⏳ Belum</span></div>
+              <div style="margin-top: 10px; font-size: 0.88rem; color: var(--hero-cyan); font-weight: 800;" id="trace-cp-summary">
+                Titik terlewati: 0 / 4
+              </div>
+
+              <div class="lkpd-actions">
+                <button type="button" class="btn-primary" onclick="checkTraceActivity()">
+                  ✔️ Cek Hasil
+                </button>
+                <button type="button" class="btn-secondary" onclick="clearTraceCanvas()">
+                  🗑️ Hapus Kanvas
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lkpd-feedback" id="trace-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: LATIHAN ADAPTIF (10 SOAL BERTINGKAT — TAHAP 3)
+         ====================================================================== -->
+    <section id="view-latihan" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>⚡ Latihan Adaptif Logistik (10 Soal Bertingkat)</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Pilih tingkat kesulitan (<strong>Mudah</strong>, <strong>Sedang</strong>, <strong>HOTS</strong>) atau kerjakan semua 10 soal. Setiap jawaban benar memberi <strong>+15 XP &amp; +8 Koin</strong>!
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Bacakan Latihan
+          </button>
+        </div>
+
+        <div class="lkpd-status-strip">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <span style="font-weight: 800; color: var(--hero-gold);" id="latihan-score-summary">Benar: 0 / 10 Soal</span>
+            <span style="font-weight: 700; color: var(--hero-cyan);" id="latihan-xp-earned">XP Latihan: 0 XP</span>
+          </div>
+          <span id="latihan-done-tag" class="status-badge status-belum">Belum Selesai</span>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button type="button" class="filter-btn active" onclick="filterLatihan('ALL', this)">Semua (10 Soal)</button>
+          <button type="button" class="filter-btn" onclick="filterLatihan('MUDAH', this)">🟢 Mudah (1–4)</button>
+          <button type="button" class="filter-btn" onclick="filterLatihan('SEDANG', this)">🔵 Sedang (5–7)</button>
+          <button type="button" class="filter-btn" onclick="filterLatihan('HOTS', this)">🔴 HOTS (8–10)</button>
+        </div>
+
+        <div id="latihan-questions-container"></div>
+
+        <div class="lkpd-actions">
+          <button type="button" class="btn-secondary" onclick="resetLatihanAll()">
+            🔄 Ulangi Latihan dari Awal
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: ASESMEN SUMATIF MODEL AKM (5 SOAL — TAHAP 3)
+         ====================================================================== -->
+    <section id="view-asesmen" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>🏆 Asesmen Sumatif Model AKM: Operasi Logistik Posko</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Bacalah stimulus data logistik di bawah ini dengan teliti, lalu jawab 5 soal AKM dengan variasi bentuk soal berbeda.
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Bacakan Stimulus &amp; Soal
+          </button>
+        </div>
+
+        <!-- Stimulus Cerita & Tabel -->
+        <div class="stimulus-box">
+          <h3>📋 Stimulus: Pengiriman Bantuan Darurat ke Posko 5</h3>
+          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 10px;">
+            Gudang Markas Pahlawan menyiapkan dua jenis paket bantuan ke Posko 5: <strong>Paket Pangan (Kubus)</strong>, <strong>Paket Selimut &amp; Medis (Balok)</strong>, serta <strong>Jerigen Air Bersih (Liter)</strong>. Di gudang tersedia sebuah <strong>Kontainer Induk berbentuk balok</strong> berukuran bagian dalam <strong>panjang 120 cm, lebar 60 cm, dan tinggi 80 cm</strong>.
+          </p>
+          <table class="stimulus-table">
+            <thead>
+              <tr>
+                <th>Item Logistik</th>
+                <th>Bentuk / Satuan</th>
+                <th>Ukuran / Kapasitas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kotak Paket Pangan</td>
+                <td>Kubus</td>
+                <td>Rusuk (s) = 20 cm</td>
+              </tr>
+              <tr>
+                <td>Kotak Medis &amp; Selimut</td>
+                <td>Balok</td>
+                <td>p = 30 cm, l = 20 cm, t = 20 cm</td>
+              </tr>
+              <tr>
+                <td>Kontainer Induk Posko 5</td>
+                <td>Balok</td>
+                <td>p = 120 cm, l = 60 cm, t = 80 cm</td>
+              </tr>
+              <tr>
+                <td>Jerigen Air Minum</td>
+                <td>Satuan Liter</td>
+                <td>1 Jerigen = 5 Liter (= 5.000 cm³)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Soal AKM 1: Pilihan Ganda -->
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">SOAL AKM 1 • Pilihan Ganda</span>
+            <span class="diff-pill diff-mudah">Literasi Volume</span>
+          </div>
+          <p class="q-prompt">
+            Berapa volume ruang di dalam <strong>Kontainer Induk Posko 5</strong> jika diukur dalam satuan sentimeter kubik (cm³)?
+          </p>
+          <div class="options-grid" id="akm-q1-options">
+            <button type="button" class="option-btn" data-val="A" onclick="selectAkmSingle(1, 'A', this)">A. 72.000 cm³</button>
+            <button type="button" class="option-btn" data-val="B" onclick="selectAkmSingle(1, 'B', this)">B. 576.000 cm³</button>
+            <button type="button" class="option-btn" data-val="C" onclick="selectAkmSingle(1, 'C', this)">C. 960.000 cm³</button>
+            <button type="button" class="option-btn" data-val="D" onclick="selectAkmSingle(1, 'D', this)">D. 5.760 cm³</button>
+          </div>
+        </div>
+
+        <!-- Soal AKM 2: PG Kompleks (Pilih lebih dari satu) -->
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">SOAL AKM 2 • Pilihan Ganda Kompleks (Pilih 2 Pernyataan Benar)</span>
+            <span class="diff-pill diff-sedang">Analisis Kapasitas</span>
+          </div>
+          <p class="q-prompt">
+            Berdasarkan tabel stimulus, manakah <strong>2 pernyataan</strong> yang benar mengenai volume paket dan konversinya? (Klik 2 pilihan)
+          </p>
+          <div class="options-grid" id="akm-q2-options">
+            <button type="button" class="option-btn" data-val="A" onclick="toggleAkmMulti(2, 'A', this)">A. Volume 1 Kotak Paket Pangan (kubus s = 20 cm) adalah 8.000 cm³.</button>
+            <button type="button" class="option-btn" data-val="B" onclick="toggleAkmMulti(2, 'B', this)">B. Volume 1 Kotak Medis &amp; Selimut adalah 12.000 cm³.</button>
+            <button type="button" class="option-btn" data-val="C" onclick="toggleAkmMulti(2, 'C', this)">C. 1 Jerigen Air Minum (5 Liter) setara dengan 500 cm³.</button>
+            <button type="button" class="option-btn" data-val="D" onclick="toggleAkmMulti(2, 'D', this)">D. Volume Kontainer Induk setara dengan 57,6 Liter.</button>
+          </div>
+        </div>
+
+        <!-- Soal AKM 3: Menjodohkan -->
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">SOAL AKM 3 • Menjodohkan</span>
+            <span class="diff-pill diff-sedang">Konversi &amp; Volume</span>
+          </div>
+          <p class="q-prompt">
+            Pasangkan setiap pernyataan logistik di sebelah kiri dengan nilai yang tepat di sebelah kanan!
+          </p>
+          <div class="match-akm-row">
+            <span>1. Volume 1 Kotak Paket Pangan (s = 20 cm)</span>
+            <select class="akm-select" id="akm-m1">
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="8000">8.000 cm³</option>
+              <option value="12000">12.000 cm³</option>
+              <option value="576">576 Liter</option>
+            </select>
+          </div>
+          <div class="match-akm-row">
+            <span>2. Volume 1 Kotak Medis &amp; Selimut (30×20×20 cm)</span>
+            <select class="akm-select" id="akm-m2">
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="8000">8.000 cm³</option>
+              <option value="12000">12.000 cm³</option>
+              <option value="576">576 Liter</option>
+            </select>
+          </div>
+          <div class="match-akm-row">
+            <span>3. Kapasitas Kontainer Induk dalam Liter (576.000 cm³ ÷ 1.000)</span>
+            <select class="akm-select" id="akm-m3">
+              <option value="">-- Pilih Pasangan --</option>
+              <option value="8000">8.000 cm³</option>
+              <option value="12000">12.000 cm³</option>
+              <option value="576">576 Liter</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Soal AKM 4: Isian Singkat / Angka -->
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">SOAL AKM 4 • Isian Singkat / Angka</span>
+            <span class="diff-pill diff-sedang">Satuan Liter</span>
+          </div>
+          <p class="q-prompt">
+            Jika sebanyak <strong>40 Jerigen Air Minum</strong> (masing-masing 5 Liter) dimuat ke posko, berapa total volume air minum tersebut dalam satuan <strong>Liter</strong>? (Ketik angkanya saja)
+          </p>
+          <input type="number" id="akm-q4-input" class="num-input" placeholder="Contoh: 200" />
+        </div>
+
+        <!-- Soal AKM 5: Isian Singkat / Angka (HOTS Susunan Kotak) -->
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">SOAL AKM 5 • Isian Singkat / Angka (HOTS)</span>
+            <span class="diff-pill diff-hots">Penalaran Ruang</span>
+          </div>
+          <p class="q-prompt">
+            <strong>Kotak Paket Pangan</strong> berbentuk kubus (rusuk 20 cm) akan disusun penuh rapi ke dalam <strong>Kontainer Induk</strong> (p = 120 cm, l = 60 cm, t = 80 cm). Berapa <strong>jumlah maksimal kotak pangan</strong> yang muat di dalam kontainer tersebut? (Ketik angkanya saja)
+          </p>
+          <input type="number" id="akm-q5-input" class="num-input" placeholder="Ketik jumlah kotak..." />
+        </div>
+
+        <div class="lkpd-actions">
+          <button type="button" class="btn-primary" onclick="submitAkmAssessment()">
+            🏁 Kirim &amp; Nilai Asesmen AKM (0–100)
+          </button>
+          <button type="button" class="btn-secondary" onclick="resetAkmAssessment()">
+            🔄 Reset Jawaban Asesmen
+          </button>
+        </div>
+
+        <!-- Laporan Hasil Asesmen & Ketercapaian TP -->
+        <div class="akm-report-card" id="akm-report-card">
+          <h3 style="color: var(--hero-gold); font-size: 1.3rem; margin-bottom: 8px;" id="akm-score-title">
+            📊 Hasil Asesmen AKM: 0 / 100
+          </h3>
+          <p style="color: var(--text-main); margin-bottom: 14px;" id="akm-score-desc"></p>
+          <div class="content-card" style="margin-bottom: 0; background: rgba(7, 13, 31, 0.65);">
+            <h4 style="color: var(--hero-cyan); margin-bottom: 8px;">🎯 Ringkasan Ketercapaian Tujuan Pembelajaran (Fase C)</h4>
+            <ul id="akm-tp-list" style="margin-left: 18px;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: RUANG KOLEKSI & PAPAN PERINGKAT LOKAL (TAHAP 3)
+         ====================================================================== -->
+    <section id="view-koleksi" class="view-section">
+      <div class="panel-box">
+        <div class="module-header">
+          <div>
+            <h2>🎖️ Ruang Koleksi Lencana &amp; Papan Peringkat Markas</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Pantau lencana pahlawan yang sudah kamu buka, ketercapaian modul, dan peringkat skor lokal di perangkat ini.
+            </p>
+          </div>
+          <button type="button" class="icon-btn" onclick="speakCurrentView()">
+            🔊 Bacakan Ruang Koleksi
+          </button>
+        </div>
+
+        <!-- Ringkasan KPI -->
+        <div class="summary-kpi-grid" id="koleksi-kpi-grid"></div>
+
+        <!-- Galeri Lencana -->
+        <div class="content-card">
+          <h3>🏅 Galeri Lencana Insinyur Logistik</h3>
+          <div class="badge-grid" id="koleksi-badge-grid"></div>
+        </div>
+
+        <!-- Papan Peringkat Skor Lokal -->
+        <div class="content-card">
+          <h3>🏆 Papan Peringkat Lokal (Tersimpan di Perangkat)</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">
+            Skor dihitung dari akumulasi XP, Koin, dan nilai Asesmen AKM. Kamu juga bisa menyimpan catatan skor sesi ini ke papan peringkat lokal.
+          </p>
+          <table class="reward-table">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Nama Insinyur</th>
+                <th>Level</th>
+                <th>XP</th>
+                <th>Skor AKM</th>
+                <th>Total Poin</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+
+          <div class="lkpd-actions">
+            <button type="button" class="btn-primary" onclick="saveCurrentScoreToLeaderboard()">
+              💾 Simpan Skorku ke Papan Peringkat
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetAllProgressConfirm()">
+              🗑️ Reset Semua Data Lokal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Kontainer Toast Notifikasi -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT MODULAR (TAHAP 1 + TAHAP 2 + TAHAP 3 LENGKAP)
+       ======================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. STATE GLOBAL TERPUSAT & PENYIMPANAN LOCALSTORAGE AMAN
+       -------------------------------------------------------------------------- */
+    const STORAGE_KEY = 'mpi_logistik_pahlawan_v1';
+    const LEADERBOARD_KEY = 'mpi_logistik_pahlawan_lb_v1';
+
+    const AllBadgesCatalog = [
+      { id: 'kadet_logistik', label: '📘 Kadet Logistik Cerdas', desc: 'Menyelesaikan bacaan Materi Ajar Interaktif' },
+      { id: 'navigator_markas', label: '🧭 Navigator Markas', desc: 'Membaca Panduan & Cara Main Markas' },
+      { id: 'master_tata_ruang', label: '📦 Master Tata Ruang', desc: 'Menuntaskan 3 Misi Arena Aktivitas LKPD' },
+      { id: 'ahli_kalkulasi', label: '⚡ Ahli Kalkulasi Ruang', desc: 'Menjawab benar minimal 7 soal Latihan Adaptif' },
+      { id: 'insinyur_utama', label: '🏆 Insinyur Utama Pahlawan', desc: 'Lulus Asesmen Sumatif AKM dengan nilai ≥ 70' }
+    ];
+
+    const DefaultState = {
+      studentName: '',
+      xp: 0,
+      coins: 0,
+      level: 1,
+      muted: false,
+      currentView: 'home',
+      completedModules: {
+        materi: false,
+        panduan: false,
+        aktivitas: false,
+        latihan: false,
+        asesmen: false,
+        koleksi: false
+      },
+      lkpdProgress: {
+        match: false,
+        hold: false,
+        trace: false
+      },
+      latihanAnswered: {}, // { qId: { selected, correct } }
+      akmScore: null,
+      badges: [], // [{ id, label, unlockedAt }]
+      scores: {
+        aktivitas: 0,
+        latihan: 0,
+        asesmen: 0
+      }
+    };
+
+    let AppState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DefaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DefaultState,
+          ...parsed,
+          completedModules: { ...DefaultState.completedModules, ...(parsed.completedModules || {}) },
+          lkpdProgress: { ...DefaultState.lkpdProgress, ...(parsed.lkpdProgress || {}) },
+          latihanAnswered: parsed.latihanAnswered && typeof parsed.latihanAnswered === 'object' ? parsed.latihanAnswered : {},
+          scores: { ...DefaultState.scores, ...(parsed.scores || {}) },
+          badges: Array.isArray(parsed.badges) ? parsed.badges : []
+        };
+      } catch (err) {
+        console.warn('Gagal memuat localStorage, menggunakan state bawaan:', err);
+        return JSON.parse(JSON.stringify(DefaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(AppState));
+      } catch (err) {
+        console.warn('Gagal menyimpan state ke localStorage:', err);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       2. API GAMIFIKASI TERPUSAT
+       -------------------------------------------------------------------------- */
+    function addXP(amount) {
+      if (!amount || amount <= 0) return;
+      const oldLevel = AppState.level;
+      AppState.xp += amount;
+      AppState.level = Math.floor(AppState.xp / 100) + 1;
+      saveState();
+      updateHUD();
+      showToast(`✨ +${amount} XP Energi diperoleh!`);
+
+      if (AppState.level > oldLevel) {
+        playSound('levelup');
+        showToast(`🚀 NAIK LEVEL! Sekarang kamu Level ${AppState.level}!`);
+      }
+    }
+
+    function addCoins(amount) {
+      if (!amount || amount <= 0) return;
+      AppState.coins += amount;
+      saveState();
+      updateHUD();
+      showToast(`🪙 +${amount} Koin Markas ditambahkan!`);
+    }
+
+    function unlockBadge(id, label) {
+      const exists = AppState.badges.some(b => b.id === id);
+      if (exists) return false;
+      AppState.badges.push({
+        id,
+        label,
+        unlockedAt: new Date().toISOString()
+      });
+      saveState();
+      playSound('success');
+      showToast(`🎖️ Lencana Terbuka: ${label}`);
+      return true;
+    }
+
+    function markModuleComplete(moduleKey) {
+      if (!AppState.completedModules.hasOwnProperty(moduleKey)) return;
+      AppState.completedModules[moduleKey] = true;
+      saveState();
+      updateHUD();
+    }
+
+    function syncLkpdMasterCompletion() {
+      const doneCount = ['match', 'hold', 'trace'].filter(k => AppState.lkpdProgress[k]).length;
+      AppState.scores.aktivitas = Math.round((doneCount / 3) * 100);
+      if (doneCount === 3 && !AppState.completedModules.aktivitas) {
+        markModuleComplete('aktivitas');
+        addXP(40);
+        addCoins(20);
+        unlockBadge('master_tata_ruang', '📦 Master Tata Ruang');
+      } else {
+        saveState();
+        updateHUD();
+      }
+    }
+
+    function updateHUD() {
+      const nameInput = document.getElementById('hud-student-name');
+      const heroGreeting = document.getElementById('hero-greeting-name');
+      if (document.activeElement !== nameInput) {
+        nameInput.value = AppState.studentName;
+      }
+      heroGreeting.textContent = AppState.studentName.trim() ? AppState.studentName.trim() : 'Insinyur Muda';
+
+      const xpInLevel = AppState.xp % 100;
+      document.getElementById('hud-level').textContent = `LEVEL ${AppState.level}`;
+      document.getElementById('hud-xp-text').textContent = `${xpInLevel} / 100 XP`;
+      document.getElementById('hud-xp-fill').style.width = `${xpInLevel}%`;
+      document.getElementById('hud-coins').textContent = AppState.coins;
+
+      const totalModules = 6;
+      const doneCount = Object.values(AppState.completedModules).filter(Boolean).length;
+      document.getElementById('hud-progress').textContent = `${doneCount}/${totalModules} Misi`;
+
+      if (AppState.completedModules.materi) {
+        const bMat = document.getElementById('badge-status-materi');
+        bMat.textContent = 'Selesai ✓';
+        bMat.className = 'status-badge status-selesai';
+        document.getElementById('card-materi').classList.add('completed');
+
+        const btnMat = document.getElementById('btn-complete-materi');
+        if (btnMat) {
+          btnMat.textContent = '✅ Materi Sudah Diselesaikan';
+          btnMat.style.background = 'linear-gradient(135deg, #00b359, #008040)';
+        }
+      }
+
+      if (AppState.completedModules.panduan) {
+        const bPan = document.getElementById('badge-status-panduan');
+        bPan.textContent = 'Selesai ✓';
+        bPan.className = 'status-badge status-selesai';
+        document.getElementById('card-panduan').classList.add('completed');
+
+        const btnPan = document.getElementById('btn-complete-panduan');
+        if (btnPan) {
+          btnPan.textContent = '✅ Panduan Sudah Dibaca';
+          btnPan.style.background = 'linear-gradient(135deg, #00b359, #008040)';
+        }
+      }
+
+      const lkpdDoneCount = ['match', 'hold', 'trace'].filter(k => AppState.lkpdProgress[k]).length;
+      const bAkt = document.getElementById('badge-status-aktivitas');
+      if (bAkt) {
+        if (AppState.completedModules.aktivitas) {
+          bAkt.textContent = 'Selesai ✓';
+          bAkt.className = 'status-badge status-selesai';
+          document.getElementById('card-aktivitas').classList.add('completed');
+        } else {
+          bAkt.textContent = `${lkpdDoneCount}/3 Misi LKPD`;
+          bAkt.className = 'status-badge status-belum';
+        }
+      }
+
+      if (document.getElementById('btn-lkpd-1')) {
+        document.getElementById('btn-lkpd-1').classList.toggle('done', !!AppState.lkpdProgress.match);
+        document.getElementById('btn-lkpd-2').classList.toggle('done', !!AppState.lkpdProgress.hold);
+        document.getElementById('btn-lkpd-3').classList.toggle('done', !!AppState.lkpdProgress.trace);
+      }
+
+      const bLat = document.getElementById('badge-status-latihan');
+      if (bLat) {
+        const benarLat = Object.values(AppState.latihanAnswered).filter(x => x && x.correct).length;
+        if (AppState.completedModules.latihan) {
+          bLat.textContent = 'Selesai ✓';
+          bLat.className = 'status-badge status-selesai';
+          document.getElementById('card-latihan').classList.add('completed');
+        } else {
+          bLat.textContent = `${benarLat}/10 Benar`;
+        }
+      }
+
+      const bAsm = document.getElementById('badge-status-asesmen');
+      if (bAsm) {
+        if (AppState.akmScore !== null) {
+          bAsm.textContent = `Nilai ${AppState.akmScore}`;
+          bAsm.className = AppState.akmScore >= 70 ? 'status-badge status-selesai' : 'status-badge status-belum';
+          if (AppState.akmScore >= 70) document.getElementById('card-asesmen').classList.add('completed');
+        }
+      }
+
+      const bKol = document.getElementById('badge-status-koleksi');
+      if (bKol) {
+        bKol.textContent = `${AppState.badges.length}/${AllBadgesCatalog.length} Lencana`;
+      }
+
+      const muteLabel = document.getElementById('mute-label');
+      const muteBtn = document.getElementById('btn-mute-toggle');
+      if (AppState.muted) {
+        muteLabel.textContent = 'Suara Mati';
+        muteBtn.firstChild.textContent = '🔇 ';
+      } else {
+        muteLabel.textContent = 'Suara Aktif';
+        muteBtn.firstChild.textContent = '🔔 ';
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-msg';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(30px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 320);
+      }, 3200);
+    }
+
+    /* --------------------------------------------------------------------------
+       3. WEB AUDIO API
+       -------------------------------------------------------------------------- */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (AppState.muted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'success') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        osc.frequency.setValueAtTime(783.99, now + 0.18);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (type === 'error') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } else if (type === 'levelup') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(554.37, now + 0.1);
+        osc.frequency.setValueAtTime(659.25, now + 0.2);
+        osc.frequency.setValueAtTime(880, now + 0.3);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        osc.start(now);
+        osc.stop(now + 0.52);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       4. TEXT-TO-SPEECH BAHASA INDONESIA
+       -------------------------------------------------------------------------- */
+    let isSpeaking = false;
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const btn = document.getElementById('btn-tts-toggle');
+      const lbl = document.getElementById('tts-label');
+      if (btn && lbl) {
+        btn.classList.remove('active-tts');
+        lbl.textContent = 'Baca Suara';
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️ Browser ini belum mendukung fitur pembaca suara.');
+        return;
+      }
+      stopSpeech();
+      const cleanText = text.replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.05;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
+      if (idVoice) utterance.voice = idVoice;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('btn-tts-toggle').classList.add('active-tts');
+        document.getElementById('tts-label').textContent = 'Hentikan Suara';
+      };
+
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentView() {
+      playSound('click');
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const activeSection = document.querySelector('.view-section.active');
+      if (!activeSection) return;
+
+      if (activeSection.id === 'view-materi') {
+        const activeTab = activeSection.querySelector('.tab-pane.active');
+        if (activeTab) {
+          speakText(activeTab.innerText);
+          return;
+        }
+      }
+      if (activeSection.id === 'view-aktivitas') {
+        const activeLkpd = activeSection.querySelector('.lkpd-pane.active');
+        if (activeLkpd) {
+          speakText(activeLkpd.innerText);
+          return;
+        }
+      }
+      speakText(activeSection.innerText);
+    }
+
+    /* --------------------------------------------------------------------------
+       5. SISTEM NAVIGASI SPA & TAB
+       -------------------------------------------------------------------------- */
+    const RouteTitles = {
+      home: 'MARKAS UTAMA',
+      materi: 'MODUL 1: MATERI AJAR INTERAKTIF',
+      panduan: 'MODUL 2: PANDUAN & CARA MAIN',
+      aktivitas: 'MODUL 3: ARENA AKTIVITAS & LKPD',
+      latihan: 'MODUL 4: LATIHAN ADAPTIF',
+      asesmen: 'MODUL 5: ASESMEN SUMATIF AKM',
+      koleksi: 'MODUL 6: RUANG KOLEKSI & SKOR'
+    };
+
+    function navigateTo(viewId) {
+      playSound('click');
+      stopSpeech();
+      stopHoldLoop();
+
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.add('active');
+        AppState.currentView = viewId;
+        saveState();
+      }
+
+      const breadcrumb = document.getElementById('nav-breadcrumb');
+      const routeBadge = document.getElementById('active-route-badge');
+      if (viewId === 'home') {
+        breadcrumb.style.display = 'none';
+      } else {
+        breadcrumb.style.display = 'flex';
+        routeBadge.textContent = RouteTitles[viewId] || 'MODUL AKTIF';
+      }
+
+      if (viewId === 'aktivitas') {
+        renderTraceCanvas();
+      } else if (viewId === 'koleksi') {
+        if (!AppState.completedModules.koleksi) {
+          markModuleComplete('koleksi');
+        }
+        renderKoleksiView();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMateriTab(tabId, btnElement) {
+      playSound('click');
+      stopSpeech();
+
+      document.querySelectorAll('#view-materi .tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('#view-materi .tab-pane').forEach(pane => pane.classList.remove('active'));
+
+      if (btnElement) btnElement.classList.add('active');
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) targetPane.classList.add('active');
+    }
+
+    function switchLkpdMission(paneId, btnElement) {
+      playSound('click');
+      stopSpeech();
+      stopHoldLoop();
+
+      document.querySelectorAll('#view-aktivitas .lkpd-mission-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#view-aktivitas .lkpd-pane').forEach(p => p.classList.remove('active'));
+
+      if (btnElement) btnElement.classList.add('active');
+      const target = document.getElementById(paneId);
+      if (target) target.classList.add('active');
+
+      if (paneId === 'lkpd-hold') updateTankVisual();
+      if (paneId === 'lkpd-trace') renderTraceCanvas();
+    }
+
+    /* --------------------------------------------------------------------------
+       6. AKSI PENYELESAIAN MATERI & PANDUAN
+       -------------------------------------------------------------------------- */
+    function completeMateriModule() {
+      if (AppState.completedModules.materi) {
+        playSound('click');
+        showToast('ℹ️ Kamu sudah mengklaim hadiah Materi Ajar ini!');
+        return;
+      }
+      playSound('success');
+      markModuleComplete('materi');
+      addXP(50);
+      addCoins(30);
+      unlockBadge('kadet_logistik', '📘 Kadet Logistik Cerdas');
+    }
+
+    function completePanduanModule() {
+      if (AppState.completedModules.panduan) {
+        playSound('click');
+        showToast('ℹ️ Panduan sudah ditandai selesai!');
+        return;
+      }
+      playSound('success');
+      markModuleComplete('panduan');
+      addXP(20);
+      addCoins(10);
+      unlockBadge('navigator_markas', '🧭 Navigator Markas');
+    }
+
+    /* --------------------------------------------------------------------------
+       7. SIMULATOR SVG BALOK / KUBUS DINAMIS
+       -------------------------------------------------------------------------- */
+    function updateInteractiveBox() {
+      const p = parseInt(document.getElementById('range-p').value, 10);
+      const l = parseInt(document.getElementById('range-l').value, 10);
+      const t = parseInt(document.getElementById('range-t').value, 10);
+
+      document.getElementById('val-p').textContent = `${p} cm`;
+      document.getElementById('val-l').textContent = `${l} cm`;
+      document.getElementById('val-t').textContent = `${t} cm`;
+
+      const volumeCm = p * l * t;
+      const volumeLiter = (volumeCm / 1000).toLocaleString('id-ID', { maximumFractionDigits: 3 });
+      const isCube = (p === l && l === t);
+
+      document.getElementById('live-formula').textContent = isCube
+        ? `V = ${p} × ${p} × ${p} (Kubus)`
+        : `V = ${p} × ${l} × ${t} (Balok)`;
+      document.getElementById('live-result-cm').textContent = `= ${volumeCm.toLocaleString('id-ID')} cm³`;
+      document.getElementById('live-result-liter').textContent = `Setara dengan ${volumeLiter} Liter (${volumeCm.toLocaleString('id-ID')} mL)`;
+
+      const shapeBadge = document.getElementById('svg-shape-badge');
+      if (isCube) {
+        shapeBadge.textContent = '✨ BENTUK: KUBUS SEMPURNA (s³)';
+        shapeBadge.style.borderColor = '#00e676';
+        shapeBadge.style.color = '#00e676';
+      } else {
+        shapeBadge.textContent = 'BENTUK: BALOK (p × l × t)';
+        shapeBadge.style.borderColor = '#ffbe0b';
+        shapeBadge.style.color = '#ffbe0b';
+      }
+
+      const scale = 6.2;
+      const px = p * scale;
+      const lx = l * scale * 0.65;
+      const ly = l * scale * 0.38;
+      const ty = t * scale;
+
+      const originX = 155 - (px - lx) / 2;
+      const originY = 220;
+
+      const Ax = originX, Ay = originY;
+      const Bx = Ax + px, By = Ay;
+      const Cx = Bx + lx, Cy = By - ly;
+      const Dx = Ax + lx, Dy = Ay - ly;
+
+      const A2x = Ax, A2y = Ay - ty;
+      const B2x = Bx, B2y = By - ty;
+      const C2x = Cx, C2y = Cy - ty;
+      const D2x = Dx, D2y = Dy - ty;
+
+      document.getElementById('svg-face-back').setAttribute('points', `${Dx},${Dy} ${Cx},${Cy} ${C2x},${C2y} ${D2x},${D2y}`);
+      document.getElementById('svg-face-left').setAttribute('points', `${Ax},${Ay} ${Bx},${By} ${B2x},${B2y} ${A2x},${A2y}`);
+      document.getElementById('svg-face-right').setAttribute('points', `${Bx},${By} ${Cx},${Cy} ${C2x},${C2y} ${B2x},${B2y}`);
+      document.getElementById('svg-face-top').setAttribute('points', `${A2x},${A2y} ${B2x},${B2y} ${C2x},${C2y} ${D2x},${D2y}`);
+
+      const lblP = document.getElementById('svg-lbl-p');
+      lblP.setAttribute('x', (Ax + Bx) / 2 - 20);
+      lblP.setAttribute('y', Ay + 18);
+      lblP.textContent = `p = ${p} cm`;
+
+      const lblL = document.getElementById('svg-lbl-l');
+      lblL.setAttribute('x', (Bx + Cx) / 2 + 8);
+      lblL.setAttribute('y', (By + Cy) / 2 + 12);
+      lblL.textContent = `l = ${l} cm`;
+
+      const lblT = document.getElementById('svg-lbl-t');
+      lblT.setAttribute('x', Ax - 54);
+      lblT.setAttribute('y', (Ay + A2y) / 2 + 4);
+      lblT.textContent = `t = ${t} cm`;
+    }
+
+    /* --------------------------------------------------------------------------
+       8. AKTIVITAS LKPD 1: KLASIFIKASI & MENCOCOKKAN KARTU
+       -------------------------------------------------------------------------- */
+    const MatchPairsData = [
+      { id: 'p1', left: 'Kubus dengan rusuk s = 5 cm', right: '125 cm³ (5 × 5 × 5)' },
+      { id: 'p2', left: 'Balok p = 10 cm, l = 4 cm, t = 5 cm', right: '200 cm³ (0,2 Liter)' },
+      { id: 'p3', left: 'Konversi 3 Liter ke cm³', right: '3.000 cm³ (1 L = 1.000 cm³)' },
+      { id: 'p4', left: 'Rumus Volume Balok', right: 'V = p × l × t' }
+    ];
+
+    let matchState = {
+      selectedLeft: null,
+      selectedRight: null,
+      matchedIds: [],
+      combo: 0,
+      score: 0
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatchActivity() {
+      matchState = {
+        selectedLeft: null,
+        selectedRight: null,
+        matchedIds: [],
+        combo: 0,
+        score: 0
+      };
+      renderMatchBoard();
+      setFeedback('match-feedback', '', '');
+    }
+
+    function renderMatchBoard() {
+      const leftList = document.getElementById('match-col-left');
+      const rightList = document.getElementById('match-col-right');
+      if (!leftList || !rightList) return;
+
+      if (!leftList.dataset.shuffled) {
+        const leftOrder = shuffleArray(MatchPairsData);
+        const rightOrder = shuffleArray(MatchPairsData);
+        leftList.dataset.order = JSON.stringify(leftOrder.map(x => x.id));
+        rightList.dataset.order = JSON.stringify(rightOrder.map(x => x.id));
+        leftList.dataset.shuffled = '1';
+      }
+
+      const leftOrder = JSON.parse(leftList.dataset.order).map(id => MatchPairsData.find(x => x.id === id));
+      const rightOrder = JSON.parse(rightList.dataset.order).map(id => MatchPairsData.find(x => x.id === id));
+
+      leftList.innerHTML = '';
+      rightList.innerHTML = '';
+
+      leftOrder.forEach(item => {
+        const isMatched = matchState.matchedIds.includes(item.id);
+        const isSelected = matchState.selectedLeft === item.id;
+        const div = document.createElement('div');
+        div.className = `match-card ${isMatched ? 'matched' : ''} ${isSelected ? 'selected' : ''}`;
+        div.dataset.side = 'left';
+        div.dataset.id = item.id;
+        div.textContent = isMatched ? `✓ ${item.left}` : item.left;
+        div.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleSelectMatchCard('left', item.id, div);
+        });
+        leftList.appendChild(div);
+      });
+
+      rightOrder.forEach(item => {
+        const isMatched = matchState.matchedIds.includes(item.id);
+        const isSelected = matchState.selectedRight === item.id;
+        const div = document.createElement('div');
+        div.className = `match-card ${isMatched ? 'matched' : ''} ${isSelected ? 'selected' : ''}`;
+        div.dataset.side = 'right';
+        div.dataset.id = item.id;
+        div.textContent = isMatched ? `✓ ${item.right}` : item.right;
+        div.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleSelectMatchCard('right', item.id, div);
+        });
+        rightList.appendChild(div);
+      });
+
+      document.getElementById('match-combo-badge').textContent = `🔥 Kombo: ${matchState.combo}x`;
+      document.getElementById('match-score-text').textContent = `Skor: ${Math.min(100, matchState.score)} / 100`;
+      document.getElementById('match-progress-text').textContent = `Pasangan: ${matchState.matchedIds.length} / ${MatchPairsData.length}`;
+
+      const doneTag = document.getElementById('match-done-tag');
+      if (AppState.lkpdProgress.match || matchState.matchedIds.length === MatchPairsData.length) {
+        doneTag.textContent = 'Selesai ✓';
+        doneTag.className = 'status-badge status-selesai';
+      } else {
+        doneTag.textContent = 'Belum Selesai';
+        doneTag.className = 'status-badge status-belum';
+      }
+    }
+
+    function handleSelectMatchCard(side, id) {
+      if (matchState.matchedIds.includes(id)) return;
+      playSound('click');
+
+      if (side === 'left') {
+        matchState.selectedLeft = (matchState.selectedLeft === id) ? null : id;
+      } else {
+        matchState.selectedRight = (matchState.selectedRight === id) ? null : id;
+      }
+
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        if (matchState.selectedLeft === matchState.selectedRight) {
+          playSound('success');
+          matchState.combo += 1;
+          const gainedScore = 25 + (matchState.combo - 1) * 5;
+          matchState.score = Math.min(100, matchState.score + gainedScore);
+          matchState.matchedIds.push(matchState.selectedLeft);
+          matchState.selectedLeft = null;
+          matchState.selectedRight = null;
+          setFeedback(
+            'match-feedback',
+            `🎉 Cocok! Kombo ${matchState.combo}x aktif (+${gainedScore} poin). Lanjutkan pasangan berikutnya!`,
+            'success'
+          );
+          renderMatchBoard();
+
+          if (matchState.matchedIds.length === MatchPairsData.length) {
+            finishMatchMission();
+          }
+        } else {
+          playSound('error');
+          matchState.combo = 0;
+          const lId = matchState.selectedLeft;
+          const rId = matchState.selectedRight;
+          matchState.selectedLeft = null;
+          matchState.selectedRight = null;
+          renderMatchBoard();
+          const lCard = document.querySelector(`.match-card[data-side="left"][data-id="${lId}"]`);
+          const rCard = document.querySelector(`.match-card[data-side="right"][data-id="${rId}"]`);
+          if (lCard) lCard.classList.add('wrong-flash');
+          if (rCard) rCard.classList.add('wrong-flash');
+          setFeedback('match-feedback', '⚠️ Pasangan belum tepat! Kombo direset ke 0x. Coba perhatikan rumus dan konversinya.', 'error');
+        }
+      } else {
+        renderMatchBoard();
+      }
+    }
+
+    function finishMatchMission() {
+      if (!AppState.lkpdProgress.match) {
+        AppState.lkpdProgress.match = true;
+        saveState();
+        addXP(20);
+        addCoins(15);
+        syncLkpdMasterCompletion();
+      }
+      updateHUD();
+      setFeedback('match-feedback', '🏆 Hebat! Semua pasangan kartu volume & konversi berhasil dicocokkan!', 'success');
+    }
+
+    function checkMatchActivity() {
+      playSound('click');
+      if (matchState.matchedIds.length === MatchPairsData.length) {
+        finishMatchMission();
+      } else {
+        setFeedback(
+          'match-feedback',
+          `📊 Baru ${matchState.matchedIds.length} dari ${MatchPairsData.length} pasangan yang cocok. Lengkapi semua pasangan kartu!`,
+          'info'
+        );
+      }
+    }
+
+    function resetMatchActivity() {
+      playSound('click');
+      const leftList = document.getElementById('match-col-left');
+      if (leftList) delete leftList.dataset.shuffled;
+      initMatchActivity();
+    }
+
+    /* --------------------------------------------------------------------------
+       9. AKTIVITAS LKPD 2: TAP & HOLD
+       -------------------------------------------------------------------------- */
+    const HoldRounds = [
+      { targetLiter: 60, tolerance: 4, label: 'Ronde 1 dari 2 • Target: Isi hingga 60 Liter' },
+      { targetLiter: 85, tolerance: 4, label: 'Ronde 2 dari 2 • Target: Isi hingga 85 Liter' }
+    ];
+
+    let holdState = {
+      roundIndex: 0,
+      currentLiter: 20,
+      isHolding: false,
+      rafId: null,
+      lastTime: 0
+    };
+
+    function updateTankVisual() {
+      const round = HoldRounds[holdState.roundIndex] || HoldRounds[0];
+      const pct = Math.max(0, Math.min(100, holdState.currentLiter));
+      const fillEl = document.getElementById('tank-liquid-fill');
+      const targetBand = document.getElementById('tank-target-band');
+      const literTxt = document.getElementById('hold-current-liter');
+      const cm3Txt = document.getElementById('hold-current-cm3');
+      const roundLbl = document.getElementById('hold-round-label');
+      const doneTag = document.getElementById('hold-done-tag');
+
+      if (!fillEl || !targetBand) return;
+
+      fillEl.style.height = `${pct}%`;
+
+      const bandHeightPct = round.tolerance * 2;
+      const bandBottomPct = Math.max(0, Math.min(100 - bandHeightPct, round.targetLiter - round.tolerance));
+      targetBand.style.height = `${bandHeightPct}%`;
+      targetBand.style.bottom = `${bandBottomPct}%`;
+
+      const displayLiter = Math.round(holdState.currentLiter);
+      literTxt.textContent = `${displayLiter} Liter`;
+      cm3Txt.textContent = `Setara ${(displayLiter * 1000).toLocaleString('id-ID')} cm³`;
+      roundLbl.textContent = round.label;
+
+      if (AppState.lkpdProgress.hold) {
+        doneTag.textContent = 'Selesai ✓';
+        doneTag.className = 'status-badge status-selesai';
+      } else {
+        doneTag.textContent = 'Belum Selesai';
+        doneTag.className = 'status-badge status-belum';
+      }
+    }
+
+    function holdStep(timestamp) {
+      if (!holdState.isHolding) return;
+      if (!holdState.lastTime) holdState.lastTime = timestamp;
+      const dt = (timestamp - holdState.lastTime) / 1000;
+      holdState.lastTime = timestamp;
+
+      holdState.currentLiter = Math.min(100, holdState.currentLiter + dt * 28);
+      updateTankVisual();
+
+      if (holdState.currentLiter >= 100) {
+        stopHoldLoop();
+        return;
+      }
+      holdState.rafId = requestAnimationFrame(holdStep);
+    }
+
+    function startHoldLoop(e) {
+      if (e) e.preventDefault();
+      if (holdState.isHolding) return;
+      playSound('click');
+      holdState.isHolding = true;
+      holdState.lastTime = 0;
+      const btn = document.getElementById('btn-tap-hold');
+      if (btn) btn.classList.add('holding');
+      holdState.rafId = requestAnimationFrame(holdStep);
+    }
+
+    function stopHoldLoop() {
+      holdState.isHolding = false;
+      holdState.lastTime = 0;
+      if (holdState.rafId) {
+        cancelAnimationFrame(holdState.rafId);
+        holdState.rafId = null;
+      }
+      const btn = document.getElementById('btn-tap-hold');
+      if (btn) btn.classList.remove('holding');
+    }
+
+    function checkHoldActivity() {
+      stopHoldLoop();
+      const round = HoldRounds[holdState.roundIndex];
+      const val = Math.round(holdState.currentLiter);
+      const diff = Math.abs(val - round.targetLiter);
+
+      if (diff <= round.tolerance) {
+        playSound('success');
+        if (holdState.roundIndex < HoldRounds.length - 1) {
+          holdState.roundIndex += 1;
+          holdState.currentLiter = 20;
+          updateTankVisual();
+          setFeedback(
+            'hold-feedback',
+            `✅ Presisi! Terukur ${val} Liter (target ${round.targetLiter} L). Lanjut ke Ronde 2: target 85 Liter!`,
+            'success'
+          );
+        } else {
+          if (!AppState.lkpdProgress.hold) {
+            AppState.lkpdProgress.hold = true;
+            saveState();
+            addXP(20);
+            addCoins(15);
+            syncLkpdMasterCompletion();
+          }
+          updateHUD();
+          setFeedback(
+            'hold-feedback',
+            `🏆 Mantap! Pengisian tangki kedua ronde berhasil tepat sasaran (${val} Liter)!`,
+            'success'
+          );
+        }
+      } else {
+        playSound('error');
+        const arah = val < round.targetLiter ? 'terlalu sedikit (tahan lebih lama)' : 'terlalu penuh (lepaskan lebih awal)';
+        setFeedback(
+          'hold-feedback',
+          `⚠️ Terukur ${val} Liter, sedangkan targetnya ${round.targetLiter} Liter (${arah}). Coba lagi!`,
+          'error'
+        );
+      }
+    }
+
+    function resetHoldActivity() {
+      playSound('click');
+      stopHoldLoop();
+      holdState.roundIndex = 0;
+      holdState.currentLiter = 20;
+      updateTankVisual();
+      setFeedback('hold-feedback', '', '');
+    }
+
+    /* --------------------------------------------------------------------------
+       10. AKTIVITAS LKPD 3: KANVAS MENGGAMBAR / MENELUSURI JALUR TITIK
+       -------------------------------------------------------------------------- */
+    const TraceCheckpoints = [
+      { id: 0, x: 110, y: 85, label: '1' },
+      { id: 1, x: 410, y: 85, label: '2' },
+      { id: 2, x: 410, y: 305, label: '3' },
+      { id: 3, x: 110, y: 305, label: '4' }
+    ];
+
+    let traceState = {
+      isDrawing: false,
+      strokes: [],
+      reached: [false, false, false, false],
+      orderPassed: []
+    };
+
+    function getCanvasCoords(canvas, evt) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (evt.clientX - rect.left) * scaleX,
+        y: (evt.clientY - rect.top) * scaleY
+      };
+    }
+
+    function detectCheckpointsAt(pt) {
+      const hitRadius = 34;
+      TraceCheckpoints.forEach(cp => {
+        const dist = Math.hypot(pt.x - cp.x, pt.y - cp.y);
+        if (dist <= hitRadius) {
+          if (!traceState.reached[cp.id]) {
+            traceState.reached[cp.id] = true;
+            playSound('click');
+          }
+          const lastPassed = traceState.orderPassed[traceState.orderPassed.length - 1];
+          if (lastPassed !== cp.id) {
+            traceState.orderPassed.push(cp.id);
+          }
+        }
+      });
+      updateCheckpointUI();
+    }
+
+    function updateCheckpointUI() {
+      let count = 0;
+      traceState.reached.forEach((isDone, idx) => {
+        if (isDone) count++;
+        const item = document.getElementById(`cp-item-${idx}`);
+        const st = document.getElementById(`cp-st-${idx}`);
+        if (item && st) {
+          item.classList.toggle('reached', isDone);
+          st.textContent = isDone ? '✓ Dilewati' : '⏳ Belum';
+        }
+      });
+      const sum = document.getElementById('trace-cp-summary');
+      if (sum) sum.textContent = `Titik terlewati: ${count} / 4`;
+    }
+
+    function renderTraceCanvas() {
+      const canvas = document.getElementById('trace-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < canvas.width; gx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, canvas.height);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < canvas.height; gy += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(canvas.width, gy);
+        ctx.stroke();
+      }
+
+      ctx.save();
+      ctx.setLineDash([7, 7]);
+      ctx.strokeStyle = 'rgba(255, 190, 11, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      TraceCheckpoints.forEach((cp, idx) => {
+        if (idx === 0) ctx.moveTo(cp.x, cp.y);
+        else ctx.lineTo(cp.x, cp.y);
+      });
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#b8c7e8';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('p = 6 satuan', 220, 68);
+      ctx.fillText('l = 4 satuan', 422, 200);
+
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const stroke of traceState.strokes) {
+        if (stroke.length < 2) continue;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        ctx.stroke();
+      }
+
+      TraceCheckpoints.forEach(cp => {
+        const passed = traceState.reached[cp.id];
+        ctx.beginPath();
+        ctx.arc(cp.x, cp.y, 18, 0, Math.PI * 2);
+        ctx.fillStyle = passed ? '#00e676' : '#14244b';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = passed ? '#ffffff' : '#ffbe0b';
+        ctx.stroke();
+
+        ctx.fillStyle = passed ? '#061029' : '#ffffff';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(cp.label, cp.x, cp.y);
+      });
+      ctx.textAlign = 'start';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    function clearTraceCanvas() {
+      playSound('click');
+      traceState.isDrawing = false;
+      traceState.strokes = [];
+      traceState.reached = [false, false, false, false];
+      traceState.orderPassed = [];
+      updateCheckpointUI();
+      renderTraceCanvas();
+      setFeedback('trace-feedback', '', '');
+    }
+
+    function checkTraceActivity() {
+      const allPassed = traceState.reached.every(Boolean);
+      const totalPoints = traceState.strokes.reduce((acc, s) => acc + s.length, 0);
+
+      if (allPassed && totalPoints >= 12) {
+        playSound('success');
+        if (!AppState.lkpdProgress.trace) {
+          AppState.lkpdProgress.trace = true;
+          saveState();
+          addXP(20);
+          addCoins(10);
+          syncLkpdMasterCompletion();
+        }
+        updateHUD();
+        setFeedback(
+          'trace-feedback',
+          '🏆 Luar biasa! Semua 4 titik rangka alas kontainer (6 × 4 = 24 satuan²) berhasil ditelusuri!',
+          'success'
+        );
+      } else {
+        playSound('error');
+        const belum = traceState.reached
+          .map((ok, i) => (!ok ? `Titik ${i + 1}` : null))
+          .filter(Boolean)
+          .join(', ');
+        setFeedback(
+          'trace-feedback',
+          `⚠️ Jalur belum lengkap! Pastikan garis melewati semua titik (${belum || 'gambar garis lebih jelas'}).`,
+          'error'
+        );
+      }
+    }
+
+    function setFeedback(elementId, message, type) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (!message) {
+        el.className = 'lkpd-feedback';
+        el.textContent = '';
+        return;
+      }
+      el.className = `lkpd-feedback show ${type}`;
+      el.textContent = message;
+    }
+
+    /* --------------------------------------------------------------------------
+       11. LATIHAN ADAPTIF (10 SOAL BERTINGKAT — TAHAP 3)
+       -------------------------------------------------------------------------- */
+    const LatihanQuestions = [
+      {
+        id: 'L1',
+        level: 'MUDAH',
+        prompt: 'Sebuah kotak makanan darurat berbentuk kubus memiliki panjang rusuk 4 cm. Berapakah volumenya?',
+        options: ['16 cm³', '48 cm³', '64 cm³', '12 cm³'],
+        answer: '64 cm³',
+        explanation: 'Langkah 1: Rumus volume kubus adalah V = s × s × s. Langkah 2: V = 4 × 4 × 4 = 64 cm³.'
+      },
+      {
+        id: 'L2',
+        level: 'MUDAH',
+        prompt: 'Peti bantuan berbentuk balok berukuran panjang 8 cm, lebar 5 cm, dan tinggi 3 cm. Berapakah volumenya?',
+        options: ['16 cm³', '40 cm³', '120 cm³', '80 cm³'],
+        answer: '120 cm³',
+        explanation: 'Langkah 1: Rumus volume balok adalah V = p × l × t. Langkah 2: V = 8 × 5 × 3 = 120 cm³.'
+      },
+      {
+        id: 'L3',
+        level: 'MUDAH',
+        prompt: 'Persediaan air minum di posko tercatat 2.000 cm³. Jika dikonversi ke satuan Liter, berapa Liter air tersebut?',
+        options: ['0,2 Liter', '2 Liter', '20 Liter', '200 Liter'],
+        answer: '2 Liter',
+        explanation: 'Ingat bahwa 1 Liter = 1.000 cm³. Maka 2.000 cm³ ÷ 1.000 = 2 Liter.'
+      },
+      {
+        id: 'L4',
+        level: 'MUDAH',
+        prompt: 'Berapakah volume kubus dengan panjang rusuk 10 cm dalam satuan cm³?',
+        options: ['30 cm³', '100 cm³', '1.000 cm³', '10.000 cm³'],
+        answer: '1.000 cm³',
+        explanation: 'V = 10 × 10 × 10 = 1.000 cm³ (yang juga setara dengan 1 Liter).'
+      },
+      {
+        id: 'L5',
+        level: 'SEDANG',
+        prompt: 'Sebuah tangki air berbentuk balok berukuran p = 50 cm, l = 40 cm, dan t = 50 cm. Berapa Liter kapasitas penuh tangki tersebut?',
+        options: ['10 Liter', '100 Liter', '1.000 Liter', '100.000 Liter'],
+        answer: '100 Liter',
+        explanation: 'Langkah 1: V = 50 × 40 × 50 = 100.000 cm³. Langkah 2: Bagi 1.000 untuk ke Liter → 100.000 ÷ 1.000 = 100 Liter.'
+      },
+      {
+        id: 'L6',
+        level: 'SEDANG',
+        prompt: 'Sebuah kubus memiliki volume 216 cm³. Berapakah panjang rusuk kubus tersebut?',
+        options: ['4 cm', '5 cm', '6 cm', '7 cm'],
+        answer: '6 cm',
+        explanation: 'Cari bilangan yang jika dikalikan 3 kali hasilnya 216: 6 × 6 × 6 = 216, sehingga s = 6 cm.'
+      },
+      {
+        id: 'L7',
+        level: 'SEDANG',
+        prompt: 'Truk logistik membawa 6 jerigen air, tiap jerigen berisi 15 Liter. Berapa total volume air dalam cm³?',
+        options: ['90 cm³', '9.000 cm³', '90.000 cm³', '900.000 cm³'],
+        answer: '90.000 cm³',
+        explanation: 'Langkah 1: Total Liter = 6 × 15 = 90 Liter. Langkah 2: 90 × 1.000 cm³ = 90.000 cm³.'
+      },
+      {
+        id: 'L8',
+        level: 'HOTS',
+        prompt: 'Bak penampungan balok berukuran p = 100 cm, l = 60 cm, t = 50 cm sudah berisi 180 Liter air. Berapa Liter lagi air yang diperlukan agar penuh?',
+        options: ['120 Liter', '180 Liter', '220 Liter', '300 Liter'],
+        answer: '120 Liter',
+        explanation: 'Langkah 1: Volume total = 100 × 60 × 50 = 300.000 cm³ = 300 Liter. Langkah 2: Sisa = 300 − 180 = 120 Liter.'
+      },
+      {
+        id: 'L9',
+        level: 'HOTS',
+        prompt: 'Kotak obat berbentuk kubus (rusuk 10 cm) disusun rapi ke peti balok berukuran p = 40 cm, l = 30 cm, t = 20 cm. Berapa maksimal kotak obat yang muat?',
+        options: ['12 kotak', '24 kotak', '48 kotak', '240 kotak'],
+        answer: '24 kotak',
+        explanation: 'Sisi p muat 40÷10 = 4; sisi l muat 30÷10 = 3; tinggi t muat 20÷10 = 2. Total = 4 × 3 × 2 = 24 kotak.'
+      },
+      {
+        id: 'L10',
+        level: 'HOTS',
+        prompt: 'Sebuah balok memiliki luas alas 150 cm² dan tinggi 12 cm. Jika wadah tersebut diisi air hingga separuh tingginya, berapa Liter volume air di dalamnya?',
+        options: ['0,9 Liter', '1,8 Liter', '9 Liter', '18 Liter'],
+        answer: '0,9 Liter',
+        explanation: 'Langkah 1: Tinggi air = setengah dari 12 cm = 6 cm. Langkah 2: V air = luas alas × t air = 150 × 6 = 900 cm³ = 0,9 Liter.'
+      }
+    ];
+
+    let activeLatihanFilter = 'ALL';
+
+    function filterLatihan(levelKey, btnEl) {
+      playSound('click');
+      activeLatihanFilter = levelKey;
+      document.querySelectorAll('#view-latihan .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderLatihanQuestions();
+    }
+
+    function renderLatihanQuestions() {
+      const container = document.getElementById('latihan-questions-container');
+      if (!container) return;
+
+      const list = activeLatihanFilter === 'ALL'
+        ? LatihanQuestions
+        : LatihanQuestions.filter(q => q.level === activeLatihanFilter);
+
+      container.innerHTML = '';
+
+      list.forEach((q, idx) => {
+        const realNum = LatihanQuestions.findIndex(item => item.id === q.id) + 1;
+        const ansState = AppState.latihanAnswered[q.id] || null;
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const diffClass = q.level === 'MUDAH' ? 'diff-mudah' : (q.level === 'SEDANG' ? 'diff-sedang' : 'diff-hots');
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+        header.innerHTML = `
+          <span class="q-num">Soal Latihan ${realNum}</span>
+          <span class="diff-pill ${diffClass}">${q.level}</span>
+        `;
+        card.appendChild(header);
+
+        const prompt = document.createElement('p');
+        prompt.className = 'q-prompt';
+        prompt.textContent = q.prompt;
+        card.appendChild(prompt);
+
+        const optGrid = document.createElement('div');
+        optGrid.className = 'options-grid';
+
+        q.options.forEach(optText => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.textContent = optText;
+
+          if (ansState) {
+            if (optText === q.answer) btn.classList.add('correct-ans');
+            else if (optText === ansState.selected && !ansState.correct) btn.classList.add('wrong-ans');
+          }
+
+          btn.addEventListener('click', () => handleAnswerLatihan(q.id, optText));
+          optGrid.appendChild(btn);
+        });
+
+        card.appendChild(optGrid);
+
+        const expBox = document.createElement('div');
+        expBox.className = 'q-explanation';
+        if (ansState) {
+          expBox.classList.add('show');
+          expBox.innerHTML = ansState.correct
+            ? `<strong style="color: var(--hero-green);">✅ Jawaban Tepat!</strong> ${q.explanation}`
+            : `<strong style="color: #ff8fa3;">❌ Belum Tepat. Pembahasan:</strong> ${q.explanation}`;
+        }
+        card.appendChild(expBox);
+
+        container.appendChild(card);
+      });
+
+      updateLatihanSummary();
+    }
+
+    function handleAnswerLatihan(qId, chosenOption) {
+      const q = LatihanQuestions.find(item => item.id === qId);
+      if (!q) return;
+
+      const prev = AppState.latihanAnswered[qId];
+      const isCorrect = (chosenOption === q.answer);
+
+      // Beri XP & Koin hanya pada percobaan pertama yang benar agar adil
+      if (!prev) {
+        AppState.latihanAnswered[qId] = { selected: chosenOption, correct: isCorrect };
+        if (isCorrect) {
+          playSound('success');
+          addXP(15);
+          addCoins(8);
+        } else {
+          playSound('error');
+        }
+        saveState();
+      } else {
+        // Izinkan mencoba ulang melihat pembahasan tanpa menggandakan XP
+        const wasCorrect = prev.correct;
+        AppState.latihanAnswered[qId] = { selected: chosenOption, correct: isCorrect };
+        if (isCorrect && !wasCorrect) {
+          playSound('success');
+          addXP(15);
+          addCoins(8);
+        } else if (isCorrect) {
+          playSound('click');
+        } else {
+          playSound('error');
+        }
+        saveState();
+      }
+
+      updateLatihanSummary();
+      renderLatihanQuestions();
+    }
+
+    function updateLatihanSummary() {
+      const total = LatihanQuestions.length;
+      const benarCount = Object.values(AppState.latihanAnswered).filter(x => x && x.correct).length;
+      const xpEarned = benarCount * 15;
+      AppState.scores.latihan = Math.round((benarCount / total) * 100);
+
+      const sumEl = document.getElementById('latihan-score-summary');
+      const xpEl = document.getElementById('latihan-xp-earned');
+      const doneTag = document.getElementById('latihan-done-tag');
+
+      if (sumEl) sumEl.textContent = `Benar: ${benarCount} / ${total} Soal`;
+      if (xpEl) xpEl.textContent = `XP Latihan: ${xpEarned} XP`;
+
+      if (benarCount >= 7) {
+        unlockBadge('ahli_kalkulasi', '⚡ Ahli Kalkulasi Ruang');
+      }
+
+      if (benarCount === total && !AppState.completedModules.latihan) {
+        markModuleComplete('latihan');
+      }
+
+      if (doneTag) {
+        if (AppState.completedModules.latihan || benarCount === total) {
+          doneTag.textContent = 'Selesai ✓';
+          doneTag.className = 'status-badge status-selesai';
+        } else {
+          doneTag.textContent = 'Belum Selesai';
+          doneTag.className = 'status-badge status-belum';
+        }
+      }
+
+      saveState();
+      updateHUD();
+    }
+
+    function resetLatihanAll() {
+      playSound('click');
+      AppState.latihanAnswered = {};
+      AppState.completedModules.latihan = false;
+      AppState.scores.latihan = 0;
+      saveState();
+      updateHUD();
+      renderLatihanQuestions();
+      showToast('🔄 Latihan adaptif telah direset.');
+    }
+
+    /* --------------------------------------------------------------------------
+       12. ASESMEN SUMATIF MODEL AKM (5 SOAL — TAHAP 3)
+       -------------------------------------------------------------------------- */
+    let akmAnswers = {
+      q1: null,
+      q2: [],
+      q4: '',
+      q5: ''
+    };
+
+    function selectAkmSingle(qNum, val, btnEl) {
+      playSound('click');
+      if (qNum === 1) akmAnswers.q1 = val;
+      const parent = document.getElementById(`akm-q${qNum}-options`);
+      if (parent) {
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      }
+      if (btnEl) btnEl.classList.add('selected');
+    }
+
+    function toggleAkmMulti(qNum, val, btnEl) {
+      playSound('click');
+      if (qNum === 2) {
+        const idx = akmAnswers.q2.indexOf(val);
+        if (idx >= 0) {
+          akmAnswers.q2.splice(idx, 1);
+          btnEl.classList.remove('selected');
+        } else {
+          if (akmAnswers.q2.length >= 2) {
+            showToast('ℹ️ Pilih maksimal 2 pernyataan benar untuk soal ini.');
+            return;
+          }
+          akmAnswers.q2.push(val);
+          btnEl.classList.add('selected');
+        }
+      }
+    }
+
+    function submitAkmAssessment() {
+      // Kunci jawaban:
+      // Q1 (PG, 20 poin): V = 120 * 60 * 80 = 576.000 cm³ -> 'B'
+      // Q2 (PG Kompleks, 20 poin): A (kubus 20^3 = 8.000 cm³) dan B (balok 30*20*20 = 12.000 cm³)
+      // Q3 (Menjodohkan 3 pasang, 20 poin): m1='8000', m2='12000', m3='576'
+      // Q4 (Isian angka, 20 poin): 40 * 5 = 200 Liter
+      // Q5 (Isian angka HOTS, 20 poin): p: 120/20=6, l: 60/20=3, t: 80/20=4 -> 6*3*4 = 72 kotak
+
+      let totalPoints = 0;
+
+      // 1. Soal AKM 1
+      const q1Correct = (akmAnswers.q1 === 'B');
+      if (q1Correct) totalPoints += 20;
+
+      // 2. Soal AKM 2 (harus tepat memilih A dan B saja)
+      const q2Sorted = akmAnswers.q2.slice().sort().join(',');
+      const q2Correct = (q2Sorted === 'A,B');
+      if (q2Correct) totalPoints += 20;
+
+      // 3. Soal AKM 3 (proporsional per pasangan)
+      const m1Val = document.getElementById('akm-m1').value;
+      const m2Val = document.getElementById('akm-m2').value;
+      const m3Val = document.getElementById('akm-m3').value;
+      let mCorrectCount = 0;
+      if (m1Val === '8000') mCorrectCount++;
+      if (m2Val === '12000') mCorrectCount++;
+      if (m3Val === '576') mCorrectCount++;
+      totalPoints += Math.round((mCorrectCount / 3) * 20);
+
+      // 4. Soal AKM 4
+      const q4Num = parseInt(document.getElementById('akm-q4-input').value, 10);
+      const q4Correct = (q4Num === 200);
+      if (q4Correct) totalPoints += 20;
+
+      // 5. Soal AKM 5
+      const q5Num = parseInt(document.getElementById('akm-q5-input').value, 10);
+      const q5Correct = (q5Num === 72);
+      if (q5Correct) totalPoints += 20;
+
+      const finalScore = Math.min(100, Math.max(0, totalPoints));
+      const isFirstPass = (AppState.akmScore === null || AppState.akmScore < 70) && finalScore >= 70;
+
+      AppState.akmScore = finalScore;
+      AppState.scores.asesmen = finalScore;
+
+      if (finalScore >= 70) {
+        playSound('success');
+        markModuleComplete('asesmen');
+        if (isFirstPass) {
+          addXP(150);
+          addCoins(100);
+          unlockBadge('insinyur_utama', '🏆 Insinyur Utama Pahlawan');
+        }
+      } else {
+        playSound('error');
+      }
+
+      saveState();
+      updateHUD();
+
+      const reportCard = document.getElementById('akm-report-card');
+      const scoreTitle = document.getElementById('akm-score-title');
+      const scoreDesc = document.getElementById('akm-score-desc');
+      const tpList = document.getElementById('akm-tp-list');
+
+      reportCard.classList.add('show');
+      scoreTitle.textContent = `📊 Nilai Asesmen AKM: ${finalScore} / 100`;
+      scoreDesc.textContent = finalScore >= 70
+        ? `Selamat, ${AppState.studentName.trim() || 'Insinyur Muda'}! Kamu telah mencapai batas ketuntasan (≥ 70) dan layak bertugas sebagai Insinyur Logistik Markas.`
+        : `Nilai kamu ${finalScore}. Pelajari kembali pembahasan di Materi Ajar lalu coba perbaiki jawabanmu agar mencapai nilai minimal 70!`;
+
+      const tp1Achieved = q1Correct && q2Correct;
+      const tp2Achieved = (mCorrectCount >= 2) && q4Correct;
+      const tp3Achieved = q5Correct;
+
+      tpList.innerHTML = `
+        <li><strong>TP 1 — Menghitung Volume Kubus &amp; Balok (cm³):</strong> ${tp1Achieved ? '<span style="color:var(--hero-green);">Tercapai ✓</span>' : '<span style="color:#ff8fa3;">Perlu Penguatan</span>'}</li>
+        <li><strong>TP 2 — Konversi Satuan Liter &amp; cm³:</strong> ${tp2Achieved ? '<span style="color:var(--hero-green);">Tercapai ✓</span>' : '<span style="color:#ff8fa3;">Perlu Penguatan</span>'}</li>
+        <li><strong>TP 3 — Aplikasi Pengemasan Paket Logistik:</strong> ${tp3Achieved ? '<span style="color:var(--hero-green);">Tercapai ✓</span>' : '<span style="color:#ff8fa3;">Perlu Penguatan</span>'}</li>
+      `;
+
+      reportCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetAkmAssessment() {
+      playSound('click');
+      akmAnswers = { q1: null, q2: [], q4: '', q5: '' };
+      document.querySelectorAll('#view-asesmen .option-btn').forEach(b => b.classList.remove('selected'));
+      ['akm-m1', 'akm-m2', 'akm-m3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const i4 = document.getElementById('akm-q4-input');
+      const i5 = document.getElementById('akm-q5-input');
+      if (i4) i4.value = '';
+      if (i5) i5.value = '';
+      const rep = document.getElementById('akm-report-card');
+      if (rep) rep.classList.remove('show');
+      showToast('🔄 Jawaban asesmen AKM telah dikosongkan.');
+    }
+
+    /* --------------------------------------------------------------------------
+       13. RUANG KOLEKSI & PAPAN PERINGKAT LOKAL (TAHAP 3)
+       -------------------------------------------------------------------------- */
+    function renderKoleksiView() {
+      const kpiGrid = document.getElementById('koleksi-kpi-grid');
+      const badgeGrid = document.getElementById('koleksi-badge-grid');
+
+      if (kpiGrid) {
+        const doneMods = Object.values(AppState.completedModules).filter(Boolean).length;
+        kpiGrid.innerHTML = `
+          <div class="kpi-box"><div class="kpi-val">Level ${AppState.level}</div><div class="kpi-lbl">Level Insinyur</div></div>
+          <div class="kpi-box"><div class="kpi-val">${AppState.xp} XP</div><div class="kpi-lbl">Total XP Energi</div></div>
+          <div class="kpi-box"><div class="kpi-val">${AppState.coins}</div><div class="kpi-lbl">Koin Markas</div></div>
+          <div class="kpi-box"><div class="kpi-val">${doneMods}/6</div><div class="kpi-lbl">Modul Tuntas</div></div>
+          <div class="kpi-box"><div class="kpi-val">${AppState.akmScore !== null ? AppState.akmScore : '-'}</div><div class="kpi-lbl">Nilai AKM Terakhir</div></div>
+        `;
+      }
+
+      if (badgeGrid) {
+        badgeGrid.innerHTML = '';
+        AllBadgesCatalog.forEach(b => {
+          const isUnlocked = AppState.badges.some(ub => ub.id === b.id);
+          const slot = document.createElement('div');
+          slot.className = `badge-slot ${isUnlocked ? 'unlocked' : 'locked'}`;
+          slot.innerHTML = `
+            <div style="font-size: 1.15rem; font-weight: 900; color: ${isUnlocked ? 'var(--hero-gold)' : 'var(--text-muted)'}; margin-bottom: 6px;">
+              ${isUnlocked ? b.label : '🔒 Terkunci'}
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">${b.desc}</div>
+            <div style="font-size: 0.76rem; font-weight: 800; color: ${isUnlocked ? 'var(--hero-green)' : 'var(--hero-cyan)'};">
+              ${isUnlocked ? 'STATUS: TERBUKA ✓' : 'STATUS: BELUM TERBUKA'}
+            </div>
+          `;
+          badgeGrid.appendChild(slot);
+        });
+      }
+
+      renderLeaderboard();
+    }
+
+    function getLeaderboardData() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCurrentScoreToLeaderboard() {
+      playSound('success');
+      const playerName = AppState.studentName.trim() || 'Insinyur Muda';
+      const akmVal = AppState.akmScore !== null ? AppState.akmScore : 0;
+      const totalPoints = AppState.xp + (AppState.coins * 2) + akmVal;
+
+      const list = getLeaderboardData();
+      list.push({
+        name: playerName,
+        level: AppState.level,
+        xp: AppState.xp,
+        akm: AppState.akmScore !== null ? AppState.akmScore : '-',
+        totalPoints,
+        savedAt: new Date().toLocaleDateString('id-ID')
+      });
+
+      list.sort((a, b) => b.totalPoints - a.totalPoints);
+      const topList = list.slice(0, 10);
+
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(topList));
+      } catch (e) {
+        console.warn('Gagal menyimpan papan peringkat:', e);
+      }
+
+      renderLeaderboard();
+      showToast(`💾 Skor ${playerName} (${totalPoints} Poin) tersimpan ke Papan Peringkat!`);
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (!tbody) return;
+
+      const list = getLeaderboardData();
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--text-muted);">
+              Belum ada catatan skor tersimpan. Klik <strong>"Simpan Skorku ke Papan Peringkat"</strong> untuk mencatat pencapaianmu!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((row, idx) => `
+        <tr>
+          <td><strong style="color: var(--hero-gold);">#${idx + 1}</strong></td>
+          <td><strong>${escapeHtml(row.name)}</strong></td>
+          <td>Level ${row.level}</td>
+          <td style="color: var(--hero-cyan); font-weight: 800;">${row.xp} XP</td>
+          <td>${row.akm}</td>
+          <td><strong style="color: var(--hero-green);">${row.totalPoints} Poin</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function resetAllProgressConfirm() {
+      playSound('click');
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      AppState = JSON.parse(JSON.stringify(DefaultState));
+      saveState();
+      updateHUD();
+      renderLatihanQuestions();
+      resetAkmAssessment();
+      renderKoleksiView();
+      showToast('🗑️ Progres belajar telah direset ke awal.');
+    }
+
+    /* --------------------------------------------------------------------------
+       14. ANIMASI PARTIKEL LATAR BELAKANG RINGAN
+       -------------------------------------------------------------------------- */
+    function initParticles() {
+      const canvas = document.getElementById('bg-particles');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: Math.random() > 0.5 ? 'rgba(0, 229, 255, 0.35)' : 'rgba(255, 190, 11, 0.28)'
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /* --------------------------------------------------------------------------
+       15. INISIALISASI SAAT HALAMAN DIMUAT
+       -------------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('hud-student-name');
+      nameInput.addEventListener('input', (e) => {
+        AppState.studentName = e.target.value;
+        saveState();
+        document.getElementById('hero-greeting-name').textContent =
+          AppState.studentName.trim() ? AppState.studentName.trim() : 'Insinyur Muda';
+      });
+
+      document.getElementById('btn-mute-toggle').addEventListener('click', () => {
+        AppState.muted = !AppState.muted;
+        saveState();
+        updateHUD();
+        if (!AppState.muted) playSound('click');
+      });
+
+      document.getElementById('btn-tts-toggle').addEventListener('click', () => {
+        speakCurrentView();
+      });
+
+      const holdBtn = document.getElementById('btn-tap-hold');
+      if (holdBtn) {
+        holdBtn.addEventListener('pointerdown', startHoldLoop);
+        window.addEventListener('pointerup', stopHoldLoop);
+        window.addEventListener('pointercancel', stopHoldLoop);
+      }
+
+      const traceCanvas = document.getElementById('trace-canvas');
+      if (traceCanvas) {
+        traceCanvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          traceCanvas.setPointerCapture(e.pointerId);
+          traceState.isDrawing = true;
+          const pt = getCanvasCoords(traceCanvas, e);
+          traceState.strokes.push([pt]);
+          detectCheckpointsAt(pt);
+          renderTraceCanvas();
+        });
+
+        traceCanvas.addEventListener('pointermove', (e) => {
+          if (!traceState.isDrawing) return;
+          e.preventDefault();
+          const pt = getCanvasCoords(traceCanvas, e);
+          const currentStroke = traceState.strokes[traceState.strokes.length - 1];
+          if (currentStroke) currentStroke.push(pt);
+          detectCheckpointsAt(pt);
+          renderTraceCanvas();
+        });
+
+        const endTrace = (e) => {
+          if (!traceState.isDrawing) return;
+          traceState.isDrawing = false;
+          if (e && traceCanvas.hasPointerCapture(e.pointerId)) {
+            traceCanvas.releasePointerCapture(e.pointerId);
+          }
+          renderTraceCanvas();
+        };
+
+        traceCanvas.addEventListener('pointerup', endTrace);
+        traceCanvas.addEventListener('pointercancel', endTrace);
+      }
+
+      // Inisialisasi seluruh modul
+      updateHUD();
+      updateInteractiveBox();
+      initParticles();
+      renderMatchBoard();
+      updateTankVisual();
+      updateCheckpointUI();
+      renderTraceCanvas();
+      renderLatihanQuestions();
+      renderKoleksiView();
+
+      if (AppState.currentView && AppState.currentView !== 'home') {
+        navigateTo(AppState.currentView);
+      }
+    });
+  </script>
+
+<!-- Tombol Home Otomatis Rumah Media Pembelajaran Interaktif -->
+<style>
+  #rmpi-auto-home-bar{position:fixed;bottom:14px;left:14px;z-index:999999;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif;}
+  #rmpi-auto-home-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#ffffff!important;font-weight:800;font-size:13px;text-decoration:none!important;border:2.5px solid #ffffff;box-shadow:0 6px 16px rgba(15,23,42,0.28);cursor:pointer;transition:transform 0.15s;}
+  #rmpi-auto-home-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  #rmpi-auto-author-tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.95);color:#1e293b;font-weight:800;font-size:11.5px;border:2px solid #fde047;box-shadow:0 4px 12px rgba(15,23,42,0.16);}
+  @media print{#rmpi-auto-home-bar{display:none!important;}}
+</style>
+<div id="rmpi-auto-home-bar" class="no-print">
+  <a id="rmpi-auto-home-btn" href="../index.html" onclick="if(window.parent&&window.parent!==window){window.parent.postMessage({type:'RMPI_KEMBALI_HOME'},'*');return false;}">🏠 Beranda Media</a>
+  <span id="rmpi-auto-author-tag">✍️ Wandik, M.Pd • SDN Asemrowo II Surabaya</span>
+</div>
+</body>
+</html>
