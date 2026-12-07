@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#38bdf8">
+  <title>Media Pembelajaran Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teks: #1e293b;
+      --teks-sub: #475569;
+      --biru: #2563eb;
+      --biru-muda: #38bdf8;
+      --pink: #ec4899;
+      --oranye: #f97316;
+      --hijau: #16a34a;
+      --ungu: #7c3aed;
+      --kuning: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .btn-3d, .chip, .tab-sumber, .pita {
+      font-family: 'Baloo 2', 'Fredoka', cursive, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: var(--teks);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #93ddff 0%, #d8f3ff 38%, #fef3c7 76%, #bbf7d0 100%);
+    }
+
+    body.viewer-terbuka { overflow: hidden !important; }
+    body.latar-diam .latar-sekolah * { animation-play-state: paused !important; }
+
+    /* =========================================================
+       1. LATAR BELAKANG SEKOLAH HIDUP (ANIMASI SVG)
+    ========================================================= */
+    .latar-sekolah {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .matahari-bg {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 38%, #facc15 100%);
+      box-shadow: 0 0 0 12px rgba(253, 224, 71, 0.3), 0 0 32px rgba(250, 204, 21, 0.65);
+      animation: denyutSurya 3.8s ease-in-out infinite;
+    }
+    @keyframes denyutSurya { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    .awan {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 99px;
+      animation: awanJalan 28s linear infinite;
+    }
+    .awan::before, .awan::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .awan.a1 { width: 136px; height: 42px; top: 8%; left: -160px; }
+    .awan.a1::before { width: 58px; height: 58px; top: -24px; left: 20px; }
+    .awan.a1::after { width: 46px; height: 46px; top: -16px; left: 68px; }
+    .awan.a2 { width: 158px; height: 46px; top: 19%; left: -200px; animation-delay: -12s; animation-duration: 34s; background: rgba(255, 248, 252, 0.9); }
+    .awan.a2::before { width: 64px; height: 64px; top: -26px; left: 26px; }
+    .awan.a2::after { width: 50px; height: 50px; top: -18px; left: 82px; }
+    @keyframes awanJalan { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 260px)); } }
+
+    .burung-grup {
+      position: absolute;
+      top: 13%;
+      left: -120px;
+      animation: burungTerbang 24s linear infinite;
+    }
+    @keyframes burungTerbang {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(calc(50vw + 120px), -16px, 0); }
+      100% { transform: translate3d(calc(100vw + 240px), 6px, 0); }
+    }
+    .sayap-burung {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: kepakBurung 0.55s ease-in-out infinite alternate;
+    }
+    .sayap-burung.s2 { animation-delay: 0.2s; }
+    @keyframes kepakBurung { from { transform: scaleY(1); } to { transform: scaleY(0.32); } }
+
+    .panggung-sekolah {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 260px;
+      overflow: hidden;
+    }
+    .svg-sekolah {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 260px;
+      opacity: 0.94;
+    }
+
+    /* Animasi detail aktivitas sekolah */
+    .bendera-kibar { transform-box: fill-box; transform-origin: left center; animation: kibar 1.4s ease-in-out infinite alternate; }
+    @keyframes kibar { from { transform: skewY(-3deg) scaleX(0.96); } to { transform: skewY(4deg) scaleX(1.03); } }
+
+    .guru-tunjuk { transform-box: fill-box; transform-origin: left center; animation: gerakTunjuk 2.1s ease-in-out infinite alternate; }
+    @keyframes gerakTunjuk { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+
+    .siswa-angkat { transform-box: fill-box; transform-origin: bottom center; animation: anggukSiswa 1.8s ease-in-out infinite alternate; }
+    .siswa-angkat.d2 { animation-delay: 0.6s; }
+    @keyframes anggukSiswa { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+    .gelembung-lab { animation: naikGelembung 2.2s ease-in infinite; }
+    .gelembung-lab.g2 { animation-delay: 0.7s; }
+    .gelembung-lab.g3 { animation-delay: 1.3s; }
+    @keyframes naikGelembung {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.95; }
+      100% { transform: translateY(-34px) scale(1.25); opacity: 0; }
+    }
+
+    .bola-pantul { animation: bolaNaik 0.95s ease-in-out infinite alternate; }
+    @keyframes bolaNaik { from { transform: translateY(0); } to { transform: translateY(-24px); } }
+
+    .anak-sepeda {
+      position: absolute;
+      right: -130px;
+      bottom: 6px;
+      animation: sepedaJalan 24s linear infinite;
+    }
+    @keyframes sepedaJalan {
+      from { transform: translate3d(0, 0, 0) scaleX(-1); }
+      to { transform: translate3d(calc(-100vw - 260px), 0, 0) scaleX(-1); }
+    }
+    .roda-putar { transform-box: fill-box; transform-origin: center; animation: putarRoda 0.85s linear infinite; }
+    @keyframes putarRoda { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* =========================================================
+       2. HEADER DINAMIS (LOGO & NAMA SEKOLAH)
+    ========================================================= */
+    header {
+      padding: calc(14px + env(safe-area-inset-top)) 14px 10px;
+      text-align: center;
+    }
+
+    .header-kartu {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 4px solid #ffffff;
+      border-radius: 28px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 0 rgba(37, 99, 235, 0.16), 0 14px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .identitas-sekolah {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .wadah-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 16px rgba(37, 99, 235, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .wadah-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .judul-utama {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.18;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .judul-utama .sorot-sekolah {
+      color: #2563eb;
+    }
+
+    .subjudul-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill-subjudul {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      color: #713f12;
+      font-size: 0.78rem;
+      font-weight: 900;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.22);
+    }
+
+    .pill-stat-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .aksi-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Tombol 3D Bergaya Game Edukasi */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s, filter 0.15s;
+    }
+    .btn-3d:hover { filter: brightness(1.05); }
+    .btn-3d:active { transform: translateY(3px) scale(0.97); }
+    .btn-3d:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-hijau  { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 5px 0 #15803d; }
+    .btn-biru   { background: linear-gradient(180deg, #60a5fa, #2563eb); box-shadow: 0 5px 0 #1d4ed8; }
+    .btn-oranye { background: linear-gradient(180deg, #fb923c, #ea580c); box-shadow: 0 5px 0 #c2410c; }
+    .btn-pink   { background: linear-gradient(180deg, #f472b6, #db2777); box-shadow: 0 5px 0 #9d174d; }
+    .btn-ungu   { background: linear-gradient(180deg, #a78bfa, #7c3aed); box-shadow: 0 5px 0 #5b21b6; }
+    .btn-putih  {
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      color: #334155;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    /* =========================================================
+       3. CONTAINER, TAB SUMBER SEKOLAH & PANEL FILTER
+    ========================================================= */
+    .container {
+      max-width: 1120px;
+      margin: 8px auto 0;
+      padding: 0 14px 160px;
+    }
+
+    /* Panel Kontrol Utama (Mirip Bar Progres Kipi & Popo) */
+    .panel-kontrol {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 4px solid #ffffff;
+      border-radius: 26px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    .bar-sumber-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2.5px dashed #e2e8f0;
+    }
+
+    .tab-sumber-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 22px;
+      gap: 6px;
+      border: 2px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .tab-sumber {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 8px 16px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s;
+    }
+
+    .tab-sumber.aktif {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1e40af;
+    }
+
+    .tab-sumber.aktif-lain {
+      background: linear-gradient(180deg, #a78bfa, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #5b21b6;
+    }
+
+    .badge-hitung {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 1px 8px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+    }
+    .tab-sumber:not(.aktif):not(.aktif-lain) .badge-hitung {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Kotak Cari & Urut */
+    .bar-cari-urut {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .input-cari {
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      padding: 9px 15px;
+      border-radius: 18px;
+      border: 2.5px solid #93c5fd;
+      background: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--teks);
+      outline: none;
+    }
+    .input-cari:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+
+    .select-urut {
+      padding: 9px 13px;
+      border-radius: 16px;
+      border: 2.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Filter Chips Kelas, Mapel & Sekolah Lain */
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 8px 0 6px;
+      text-align: center;
+    }
+
+    .filter-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      padding: 2px 0 6px;
+    }
+
+    .chip {
+      border: 3px solid #ffffff;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      color: #0369a1;
+      border-radius: 18px;
+      padding: 6px 14px;
+      min-height: 36px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7dd3fc;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .chip:active { transform: translateY(2px) scale(0.97); }
+    .chip.aktif {
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1e40af;
+      transform: translateY(-2px);
+    }
+
+    .chip-mapel {
+      background: linear-gradient(180deg, #ffffff, #fce7f3);
+      color: #be185d;
+      box-shadow: 0 4px 0 #f9a8d4;
+    }
+    .chip-mapel.aktif {
+      background: linear-gradient(180deg, #f472b6, #db2777);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #9d174d;
+    }
+
+    .chip-sekolah {
+      background: linear-gradient(180deg, #ffffff, #ede9fe);
+      color: #5b21b6;
+      box-shadow: 0 4px 0 #c4b5fd;
+    }
+    .chip-sekolah.aktif {
+      background: linear-gradient(180deg, #a78bfa, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #4c1d95;
+    }
+
+    /* =========================================================
+       4. GRID KARTU MEDIA INTERAKTIF (GAYA RUMAH BELAJAR KIPI & POPO)
+    ========================================================= */
+    .grid-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .kartu-media {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      border-radius: 26px;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 8px 0 #0284c7, 0 14px 24px rgba(15, 23, 42, 0.13);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+      position: relative;
+    }
+
+    .kartu-media:hover { transform: translateY(-6px); }
+    .kartu-media:active { transform: translateY(2px) scale(0.98); }
+
+    /* Variasi warna bingkai kartu seperti contoh gambar */
+    .kartu-media:nth-child(4n+1) { border-color: #38bdf8; box-shadow: 0 8px 0 #0284c7, 0 14px 24px rgba(15,23,42,0.12); }
+    .kartu-media:nth-child(4n+2) { border-color: #22c55e; box-shadow: 0 8px 0 #15803d, 0 14px 24px rgba(15,23,42,0.12); }
+    .kartu-media:nth-child(4n+3) { border-color: #f472b6; box-shadow: 0 8px 0 #db2777, 0 14px 24px rgba(15,23,42,0.12); }
+    .kartu-media:nth-child(4n+4) { border-color: #fb923c; box-shadow: 0 8px 0 #ea580c, 0 14px 24px rgba(15,23,42,0.12); }
+
+    .wadah-sampul {
+      width: 100%;
+      height: 146px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #f1f5f9;
+      background: #e0f2fe;
+    }
+
+    .wadah-sampul svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tag-sekolah-floating {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .isi-kartu {
+      padding: 13px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+      text-align: left;
+    }
+
+    .pita {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.14);
+    }
+
+    .judul-materi {
+      margin: 2px 0 0;
+      font-size: 1.08rem;
+      line-height: 1.28;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .meta-pembuat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4c1d95;
+      background: #f5f3ff;
+      padding: 5px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #ede9fe;
+    }
+
+    .bar-bawah-kartu {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 2px dashed #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill-akses {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .btn-buka-mini {
+      padding: 5px 12px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 900;
+      font-size: 0.78rem;
+      border: 1.5px solid #86efac;
+    }
+
+    .btn-hapus-kartu {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: rgba(225, 29, 72, 0.88);
+      color: #ffffff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+    .kartu-media:hover .btn-hapus-kartu { display: inline-flex; }
+
+    /* Status Kosong / Loading */
+    .kotak-status-grid {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px dashed #93c5fd;
+      border-radius: 26px;
+      padding: 36px 20px;
+      text-align: center;
+      color: #334155;
+    }
+    .kotak-status-grid .ikon-besar { font-size: 3rem; margin-bottom: 8px; }
+    .kotak-status-grid h3 { margin: 4px 0 6px; font-size: 1.25rem; color: #0f172a; }
+    .kotak-status-grid p { margin: 0 auto 14px; max-width: 480px; font-size: 0.92rem; color: #475569; font-weight: 700; }
+
+    /* =========================================================
+       5. MODAL UPLOAD, PENGATURAN SEKOLAH & VIEWER FULLSCREEN
+    ========================================================= */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      z-index: 150;
+    }
+    .modal.terbuka { display: flex; }
+
+    .modal-isi {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 28px;
+      padding: 20px;
+      border: 5px solid #fde047;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.3);
+      max-height: 92dvh;
+      overflow-y: auto;
+      text-align: left;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.3rem; color: #0f172a; }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .dropzone-html {
+      border: 3px dashed #38bdf8;
+      background: #f0f9ff;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dropzone-html:hover, .dropzone-html.dragover {
+      background: #e0f2fe;
+      border-color: #2563eb;
+    }
+
+    .kotak-info-upload {
+      background: #f0fdf4;
+      border: 2px dashed #86efac;
+      color: #166534;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .status-form {
+      min-height: 22px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed #e2e8f0;
+    }
+
+    /* Viewer Fullscreen 100% + Tombol Home */
+    #modal-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 300;
+      background: #ffffff;
+    }
+    #modal-viewer.aktif { display: block; }
+
+    #frame-viewer {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    .viewer-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+      color: #0f172a;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      z-index: 3;
+      transition: opacity 0.25s;
+    }
+    .viewer-loading.hilang { opacity: 0; pointer-events: none; }
+
+    .viewer-dock {
+      position: fixed;
+      right: calc(12px + env(safe-area-inset-right));
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 310;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+    }
+
+    .viewer-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 99px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .viewer-btn-home {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    }
+
+    /* Toast Notifikasi */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 400;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 2px solid #fde047;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: 0.25s;
+    }
+    .toast.tampil { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Daftar Mitra di Modal Pengaturan */
+    .list-mitra-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    /* Responsif HP & Tablet */
+    @media (max-width: 680px) {
+      .header-kartu { justify-content: center; text-align: center; padding: 12px; }
+      .identitas-sekolah { flex-direction: column; text-align: center; }
+      .subjudul-wrap { justify-content: center; }
+      .judul-utama { font-size: 1.22rem; }
+      .bar-sumber-wrap { justify-content: center; }
+      .bar-cari-urut { justify-content: center; width: 100%; }
+      .input-cari { max-width: 100%; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .grid-media { grid-template-columns: 1fr; gap: 15px; }
+      .panggung-sekolah, .svg-sekolah { height: 190px; }
+      .btn-hapus-kartu { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. LATAR BELAKANG SEKOLAH HIDUP ================= -->
+  <div class="latar-sekolah" aria-hidden="true">
+    <div class="matahari-bg"></div>
+    <div class="awan a1"></div>
+    <div class="awan a2"></div>
+
+    <!-- Burung terbang -->
+    <div class="burung-grup">
+      <svg viewBox="0 0 120 48" width="96" height="38">
+        <path class="sayap-burung" d="M8,24 Q20,8 32,22 Q44,8 56,24" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+        <path class="sayap-burung s2" d="M64,15 Q73,4 82,14 Q91,4 100,15" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Panggung Aktivitas Sekolah di Bagian Bawah -->
+    <div class="panggung-sekolah">
+      <svg class="svg-sekolah" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+        <!-- Bukit & Halaman Sekolah -->
+        <path d="M0,260 L0,178 Q260,118 560,182 T1100,164 T1440,186 L1440,260 Z" fill="#a7f3d0"/>
+        <path d="M0,260 L0,206 Q360,162 720,206 T1440,194 L1440,260 Z" fill="#4ade80"/>
+        <rect x="0" y="226" width="1440" height="34" fill="#fde68a"/>
+        <line x1="0" y1="226" x2="1440" y2="226" stroke="#f59e0b" stroke-width="3" stroke-dasharray="18 14"/>
+
+        <!-- ADEGAN 1 (KIRI): GURU MENGAJAR & ANAK BERKUMPUL BELAJAR -->
+        <g transform="translate(70, 124)">
+          <!-- Papan Tulis Hijau -->
+          <rect x="0" y="16" width="94" height="58" rx="8" fill="#14532d" stroke="#b45309" stroke-width="5"/>
+          <line x1="14" y1="34" x2="54" y2="34" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="48" x2="72" y2="48" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="64" y="38" font-size="14" fill="#38bdf8" font-weight="bold">A+B</text>
+          <rect x="20" y="74" width="6" height="28" fill="#92400e"/>
+          <rect x="68" y="74" width="6" height="28" fill="#92400e"/>
+
+          <!-- Ibu/Bapak Guru Mengajar -->
+          <circle cx="118" cy="34" r="12" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M106,32 Q118,16 130,32 Z" fill="#1e293b"/>
+          <rect x="106" y="46" width="24" height="34" rx="10" fill="#2563eb"/>
+          <line class="guru-tunjuk" x1="108" y1="54" x2="82" y2="44" stroke="#fed7aa" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="114" y1="80" x2="112" y2="100" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="124" y1="80" x2="126" y2="100" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- 2 Siswa Berkumpul Belajar -->
+          <g class="siswa-angkat" transform="translate(148, 42)">
+            <circle cx="18" cy="18" r="10" fill="#fde68a" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M8,16 Q18,6 28,16 Z" fill="#1e293b"/>
+            <rect x="9" y="28" width="18" height="24" rx="7" fill="#ef4444"/>
+            <rect x="2" y="38" width="16" height="12" rx="3" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+          </g>
+          <g class="siswa-angkat d2" transform="translate(184, 42)">
+            <circle cx="18" cy="18" r="10" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M8,16 Q18,6 28,16 Z" fill="#451a03"/>
+            <rect x="9" y="28" width="18" height="24" rx="7" fill="#ec4899"/>
+            <line x1="24" y1="34" x2="34" y2="16" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- ADEGAN 2 (TENGAH KIRI): ANAK BERMAIN BOLA CERIA -->
+        <g transform="translate(360, 152)">
+          <g class="siswa-angkat">
+            <circle cx="24" cy="20" r="10.5" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M13,18 Q24,7 35,18 Z" fill="#1e293b"/>
+            <rect x="16" y="31" width="16" height="24" rx="7" fill="#0ea5e9"/>
+            <line x1="20" y1="54" x2="17" y2="71" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="28" y1="54" x2="31" y2="71" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <circle class="bola-pantul" cx="62" cy="36" r="10" fill="#facc15" stroke="#ef4444" stroke-width="3"/>
+          <g class="siswa-angkat d2">
+            <circle cx="98" cy="22" r="10.5" fill="#fde68a" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M87,20 Q98,9 109,20 Z" fill="#451a03"/>
+            <polygon points="98,32 86,58 110,58" fill="#f472b6"/>
+            <line x1="93" y1="57" x2="91" y2="71" stroke="#be185d" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="103" y1="57" x2="105" y2="71" stroke="#be185d" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- ADEGAN 3 (TENGAH): GEDUNG SEKOLAH CERIA + BENDERA -->
+        <g transform="translate(595, 76)">
+          <!-- Tiang & Bendera Merah Putih -->
+          <rect x="-26" y="16" width="5" height="134" rx="2" fill="#64748b"/>
+          <circle cx="-23.5" cy="14" r="5" fill="#facc15"/>
+          <g class="bendera-kibar">
+            <rect x="-21" y="20" width="44" height="14" fill="#ef4444"/>
+            <rect x="-21" y="34" width="44" height="14" fill="#ffffff"/>
+          </g>
+
+          <!-- Bangunan Utama -->
+          <polygon points="10,64 135,14 260,64" fill="#ef4444" stroke="#ffffff" stroke-width="4"/>
+          <rect x="26" y="64" width="218" height="86" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="4"/>
+          <!-- Papan Nama Sekolah -->
+          <rect x="76" y="48" width="118" height="24" rx="10" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="135" y="64" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">SEKOLAHKU</text>
+          <!-- Jendela & Pintu -->
+          <rect x="44" y="84" width="38" height="32" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+          <rect x="188" y="84" width="38" height="32" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+          <rect x="113" y="92" width="44" height="58" rx="12" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+          <circle cx="148" cy="122" r="3.5" fill="#fef08a"/>
+        </g>
+
+        <!-- ADEGAN 4 (KANAN): MEJA LAB EKSPERIMEN SAINS -->
+        <g transform="translate(970, 134)">
+          <!-- Siswa Pakai Kacamata Lab -->
+          <g class="siswa-angkat">
+            <circle cx="34" cy="24" r="11" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <rect x="25" y="20" width="18" height="6" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+            <rect x="22" y="35" width="24" height="34" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+          <g class="siswa-angkat d2">
+            <circle cx="146" cy="24" r="11" fill="#fde68a" stroke="#7c2d12" stroke-width="2"/>
+            <rect x="137" y="20" width="18" height="6" rx="3" fill="#34d399" stroke="#047857" stroke-width="1.5"/>
+            <rect x="134" y="35" width="24" height="34" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+
+          <!-- Meja Lab -->
+          <rect x="44" y="54" width="92" height="10" rx="4" fill="#334155"/>
+          <rect x="52" y="64" width="7" height="30" fill="#475569"/>
+          <rect x="122" y="64" width="7" height="30" fill="#475569"/>
+
+          <!-- Labu Erlenmeyer & Tabung Reaksi -->
+          <polygon points="74,28 62,54 86,54" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
+          <rect x="70" y="20" width="8" height="10" fill="#e9d5ff"/>
+          <rect x="98" y="26" width="12" height="28" rx="5" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+
+          <!-- Gelembung Eksperimen Naik -->
+          <circle class="gelembung-lab" cx="74" cy="18" r="5" fill="#c084fc"/>
+          <circle class="gelembung-lab g2" cx="104" cy="22" r="4.5" fill="#34d399"/>
+          <circle class="gelembung-lab g3" cx="88" cy="16" r="4" fill="#38bdf8"/>
+        </g>
+
+        <!-- Pohon Hijau Rindang di Sudut Kanan -->
+        <g transform="translate(1260, 118)">
+          <rect x="34" y="58" width="16" height="52" rx="6" fill="#92400e"/>
+          <circle cx="42" cy="44" r="34" fill="#22c55e"/>
+          <circle cx="20" cy="54" r="24" fill="#4ade80"/>
+          <circle cx="64" cy="54" r="24" fill="#16a34a"/>
+        </g>
+      </svg>
+
+      <!-- Anak Bersepeda Ceria di Halaman -->
+      <div class="anak-sepeda">
+        <svg viewBox="0 0 96 72" width="84" height="62">
+          <g class="roda-putar">
+            <circle cx="22" cy="54" r="13" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <line x1="22" y1="41" x2="22" y2="67" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="9" y1="54" x2="35" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+          <g class="roda-putar">
+            <circle cx="72" cy="54" r="13" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <line x1="72" y1="41" x2="72" y2="67" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="59" y1="54" x2="85" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+          <polyline points="22,54 46,54 60,34 36,34 22,54" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="60" y1="34" x2="72" y2="54" stroke="#06b6d4" stroke-width="3.5"/>
+          <circle cx="44" cy="14" r="8" fill="#fde68a"/>
+          <path d="M36,13 Q44,4 52,13 Z" fill="#ec4899"/>
+          <line x1="42" y1="22" x2="40" y2="36" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round"/>
+          <line x1="44" y1="25" x2="59" y2="27" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. HEADER IDENTITAS SEKOLAH DINAMIS ================= -->
+  <header>
+    <div class="header-kartu">
+      <div class="identitas-sekolah">
+        <div class="wadah-logo" id="wadah-logo-sekolah">
+          <span class="logo-fallback" id="logo-fallback">🏫</span>
+          <img id="img-logo-sekolah" alt="Logo Sekolah" style="display:none;"
+            onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';">
+        </div>
+        <div>
+          <h1 class="judul-utama">
+            Media Pembelajaran Interaktif <span class="sorot-sekolah" id="nama-sekolah-judul">SDN Kaliasin VII</span>
+          </h1>
+          <div class="subjudul-wrap">
+            <span class="pill-subjudul" id="subjudul-sekolah">✨ Rumah Media Pembelajaran Interaktif</span>
+            <span class="pill-stat-header" id="stat-ringkas">📚 Memuat media...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aksi-header">
+        <button type="button" class="btn-3d btn-hijau" onclick="bukaModalUpload()">📤 Unggah Media</button>
+        <button type="button" class="btn-3d btn-ungu" id="btn-lihat-lain" onclick="toggleModeSekolahLain()">🌍 Media Sekolah Lain</button>
+        <button type="button" class="btn-3d btn-oranye" onclick="bukaModalPengaturan()">⚙️ Sekolah &amp; Logo</button>
+        <button type="button" class="btn-3d btn-putih" id="btn-animasi-bg" onclick="toggleAnimasiLatar()" title="Matikan/Nyalakan Animasi Latar">✨</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 3. KONTEN UTAMA & FILTER ================= -->
+  <main class="container">
+    <section class="panel-kontrol">
+      <!-- Bar Sumber Sekolah + Pencarian + Urutan -->
+      <div class="bar-sumber-wrap">
+        <div class="tab-sumber-group" role="tablist">
+          <button type="button" class="tab-sumber aktif" id="tab-sekolah-ini" onclick="setModeSumber('sendiri')">
+            🏫 <span id="label-tab-sendiri">Media Sekolah Ini</span>
+            <span class="badge-hitung" id="count-sendiri">0</span>
+          </button>
+          <button type="button" class="tab-sumber" id="tab-sekolah-lain" onclick="setModeSumber('lain')">
+            🌍 Media Sekolah Lain
+            <span class="badge-hitung" id="count-lain">0</span>
+          </button>
+        </div>
+
+        <div class="bar-cari-urut">
+          <input id="input-cari" class="input-cari" type="search" placeholder="🔍 Cari materi, mapel, pembuat..." oninput="setFilterCari(this.value)">
+          <select id="select-urut" class="select-urut" onchange="setUrutan(this.value)" aria-label="Urutkan Media">
+            <option value="terbaru">🕒 Terbaru Diunggah</option>
+            <option value="populer">🔥 Paling Banyak Diakses</option>
+            <option value="az">🔤 Judul A – Z</option>
+            <option value="za">🔤 Judul Z – A</option>
+          </select>
+          <button type="button" class="btn-3d btn-biru" style="padding:7px 12px; font-size:0.84rem;" onclick="muatDataAwal(true)" title="Segarkan Data">🔄</button>
+        </div>
+      </div>
+
+      <!-- Filter Sekolah Lain (Muncul otomatis saat tab Media Sekolah Lain aktif) -->
+      <div id="wrap-filter-sekolah-lain" style="display:none;">
+        <div class="filter-label">🏫 Pilih Sekolah</div>
+        <div class="filter-box" id="filter-sekolah-lain"></div>
+      </div>
+
+      <!-- Filter Kelas -->
+      <div class="filter-label">🎓 Filter Kelas</div>
+      <div class="filter-box" id="filter-kelas">
+        <button type="button" class="chip aktif" data-kelas="Semua" onclick="setFilterKelas('Semua', this)">🌈 Semua Kelas</button>
+        <button type="button" class="chip" data-kelas="TK A" onclick="setFilterKelas('TK A', this)">🐣 TK A</button>
+        <button type="button" class="chip" data-kelas="TK B" onclick="setFilterKelas('TK B', this)">🐤 TK B</button>
+        <button type="button" class="chip" data-kelas="1 SD" onclick="setFilterKelas('1 SD', this)">1 SD</button>
+        <button type="button" class="chip" data-kelas="2 SD" onclick="setFilterKelas('2 SD', this)">2 SD</button>
+        <button type="button" class="chip" data-kelas="3 SD" onclick="setFilterKelas('3 SD', this)">3 SD</button>
+        <button type="button" class="chip" data-kelas="4 SD" onclick="setFilterKelas('4 SD', this)">4 SD</button>
+        <button type="button" class="chip" data-kelas="5 SD" onclick="setFilterKelas('5 SD', this)">5 SD</button>
+        <button type="button" class="chip" data-kelas="6 SD" onclick="setFilterKelas('6 SD', this)">6 SD</button>
+        <button type="button" class="chip" data-kelas="Umum" onclick="setFilterKelas('Umum', this)">⭐ Umum</button>
+      </div>
+
+      <!-- Filter Mata Pelajaran (Otomatis menyesuaikan data media yang tersedia) -->
+      <div class="filter-label">📘 Filter Mata Pelajaran</div>
+      <div class="filter-box" id="filter-mapel">
+        <button type="button" class="chip chip-mapel aktif" onclick="setFilterMapel('Semua', this)">📚 Semua Mapel</button>
+      </div>
+    </section>
+
+    <!-- GRID KARTU MEDIA -->
+    <section class="grid-media" id="grid-media">
+      <div class="kotak-status-grid">
+        <div class="ikon-besar">⏳</div>
+        <h3>Memuat Rumah Media Pembelajaran...</h3>
+        <p>Sedang mengambil daftar media interaktif dan identitas sekolah dari Google Spreadsheet.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 4. MODAL UNGGAH MEDIA SINGLE HTML (TANPA KURASI) ================= -->
+  <div class="modal" id="modal-upload" onclick="if(event.target===this)tutupModal('modal-upload')">
+    <div class="modal-isi">
+      <div class="modal-header">
+        <h2>📤 Unggah Media Interaktif (.html)</h2>
+        <button type="button" class="btn-3d btn-putih" style="padding:4px 11px;" onclick="tutupModal('modal-upload')">✖</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="up-kelas">🎓 Kelas *</label>
+            <select id="up-kelas" onchange="perbaruiPreviewPath()">
+              <option value="TK A">TK A</option>
+              <option value="TK B">TK B</option>
+              <option value="1 SD">1 SD</option>
+              <option value="2 SD">2 SD</option>
+              <option value="3 SD">3 SD</option>
+              <option value="4 SD">4 SD</option>
+              <option value="5 SD" selected>5 SD</option>
+              <option value="6 SD">6 SD</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="up-mapel">📘 Mata Pelajaran *</label>
+            <input id="up-mapel" type="text" list="list-mapel-baku" placeholder="Misal: IPAS, Matematika..." oninput="perbaruiPreviewPath()">
+            <datalist id="list-mapel-baku">
+              <option value="Bahasa Indonesia"></option>
+              <option value="Matematika"></option>
+              <option value="IPAS"></option>
+              <option value="Pendidikan Pancasila"></option>
+              <option value="Bahasa Inggris"></option>
+              <option value="Seni Budaya"></option>
+              <option value="PJOK"></option>
+              <option value="Basa Jawa"></option>
+              <option value="Pendidikan Agama"></option>
+              <option value="Informatika / Koding"></option>
+              <option value="STEM / Digital Lab"></option>
+              <option value="Tematik PAUD"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="up-materi">📝 Judul Materi *</label>
+          <input id="up-materi" type="text" placeholder="Misal: Bab 3 Siklus Air dan Eksperimen Hujan" oninput="perbaruiPreviewPath()">
+        </div>
+
+        <div class="field">
+          <label for="up-pembuat">✍️ Pembuat Media *</label>
+          <input id="up-pembuat" type="text" placeholder="Misal: Bu Erna Kartika, S.Pd">
+        </div>
+
+        <div class="field">
+          <label for="up-file">📄 File Single HTML (.html) *</label>
+          <div class="dropzone-html" id="dropzone-html" onclick="document.getElementById('up-file').click()">
+            <div style="font-size:1.8rem;">📁</div>
+            <div id="label-file-terpilih" style="font-weight:900; color:#0369a1; margin-top:4px;">Klik atau seret file .html ke sini</div>
+            <div style="font-size:0.76rem; color:#64748b; margin-top:3px;">Tombol <b>🏠 Beranda Media</b> otomatis ditambahkan &amp; langsung tayang ke GitHub.</div>
+          </div>
+          <input id="up-file" type="file" accept=".html,.htm,text/html" style="display:none;" onchange="pilihFileHTML(this.files[0])">
+        </div>
+
+        <div class="kotak-info-upload" id="preview-path-github">
+          🚀 File otomatis diunggah ke GitHub di folder <b>media/</b> tanpa proses kurasi.
+        </div>
+      </div>
+
+      <div class="status-form" id="status-upload"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-3d btn-putih" onclick="tutupModal('modal-upload')">Batal</button>
+        <button type="button" class="btn-3d btn-hijau" id="btn-submit-upload" onclick="prosesUploadMedia()">🚀 Unggah ke GitHub Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. MODAL PENGATURAN SEKOLAH, LOGO & SEKOLAH MITRA ================= -->
+  <div class="modal" id="modal-pengaturan" onclick="if(event.target===this)tutupModal('modal-pengaturan')">
+    <div class="modal-isi" style="max-width:600px;">
+      <div class="modal-header">
+        <h2>⚙️ Identitas Sekolah, Logo &amp; Sekolah Mitra</h2>
+        <button type="button" class="btn-3d btn-putih" style="padding:4px 11px;" onclick="tutupModal('modal-pengaturan')">✖</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="set-nama-sekolah">🏫 Nama Sekolah (Otomatis Mengubah Judul Web)</label>
+          <input id="set-nama-sekolah" type="text" placeholder="Contoh: SDN Kaliasin VII">
+        </div>
+
+        <div class="field">
+          <label for="set-subjudul">✨ Subjudul / Slogan</label>
+          <input id="set-subjudul" type="text" placeholder="Contoh: Rumah Media Pembelajaran Interaktif">
+        </div>
+
+        <div class="field">
+          <label for="set-logo-url">🖼️ URL Logo Sekolah (Link Gambar atau Link Share Google Drive)</label>
+          <input id="set-logo-url" type="url" placeholder="https://drive.google.com/file/d/.../view atau https://.../logo.png">
+        </div>
+
+        <div class="field">
+          <label for="set-web-url">🌐 URL Web Publik (GitHub Pages / Vercel)</label>
+          <input id="set-web-url" type="url" placeholder="https://username.github.io/nama-repo/">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-3d btn-biru" id="btn-simpan-setelan" onclick="simpanPengaturanSekolah()">💾 Simpan Identitas Sekolah</button>
+        </div>
+
+        <hr style="border:0; border-top:2px dashed #cbd5e1; margin:6px 0;">
+
+        <div>
+          <h3 style="margin:0 0 8px; color:#5b21b6; font-size:1.05rem;">🌍 Hubungkan Media dari Sekolah Lain (Mitra)</h3>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:#475569; font-weight:700;">
+            Tambahkan URL Web App Apps Script &amp; URL Web milik sekolah lain agar koleksi media mereka otomatis muncul di tombol <b>Media Sekolah Lain</b>.
+          </p>
+          <div class="form-grid" style="background:#f5f3ff; padding:12px; border-radius:16px; border:2px solid #ddd6fe;">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="mitra-nama">Nama Sekolah Mitra</label>
+                <input id="mitra-nama" type="text" placeholder="Misal: SDN Sidosermo I">
+              </div>
+              <div class="field">
+                <label for="mitra-web">URL Web Sekolah Mitra</label>
+                <input id="mitra-web" type="url" placeholder="https://...vercel.app/">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mitra-api">URL Web App Apps Script (exec) Sekolah Mitra</label>
+              <input id="mitra-api" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn-3d btn-ungu" id="btn-tambah-mitra" onclick="tambahSekolahMitra()">➕ Tambah Sekolah Mitra</button>
+            </div>
+          </div>
+          <div id="daftar-mitra-setting" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="status-form" id="status-pengaturan"></div>
+    </div>
+  </div>
+
+  <!-- ================= 6. MODAL VIEWER FULLSCREEN MEDIA INTERAKTIF ================= -->
+  <div id="modal-viewer" role="dialog" aria-modal="true" aria-label="Tampilan Media Interaktif">
+    <div id="viewer-loading" class="viewer-loading">
+      <div style="font-size:2.6rem;">🚀</div>
+      <div id="viewer-loading-teks">Membuka media pembelajaran interaktif...</div>
+    </div>
+    <iframe
+      id="frame-viewer"
+      title="Media Pembelajaran Interaktif"
+      allow="camera; microphone; autoplay; fullscreen; clipboard-read; clipboard-write"
+      allowfullscreen>
+    </iframe>
+    <div class="viewer-dock">
+      <button type="button" class="viewer-btn viewer-btn-home" onclick="tutupViewer()">🏠 Beranda</button>
+      <button type="button" class="viewer-btn" onclick="toggleFullscreenViewer()" title="Layar Penuh">⛶</button>
+      <button type="button" class="viewer-btn" onclick="bukaViewerTabBaru()" title="Buka di Tab Baru">↗</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <<!-- ================= 7. LOGIKA JAVASCRIPT LENGKAP (TAHAP 3) ================= -->
+  <script>
+    const URL_SPREADSHEET = "https://script.google.com/macros/s/AKfycbxJawpqhuEiUunJPpXDcZEtmXqrcxgFrnKFaMUnBD5_2blnt-_0ofOMnMXqAcdGP2Lv/exec";
+
+    /* =====================================================================
+       STATE APLIKASI
+    ===================================================================== */
+    const STATE = {
+      pengaturan: {
+        namaSekolah: "SDN Kaliasin VII",
+        subjudul: "Rumah Media Pembelajaran Interaktif",
+        logoUrl: "",
+        logoRaw: "",
+        webUrl: "",
+        butuhPin: false
+      },
+      modeSumber: "sendiri", // "sendiri" | "lain"
+      mediaSendiri: [],
+      mediaLain: [],
+      mediaLainSudahDimuat: false,
+      sekolahMitra: [],
+      filterKelas: "Semua",
+      filterMapel: "Semua",
+      filterSekolahLain: "Semua",
+      kataCari: "",
+      urutan: "terbaru",
+      fileTerpilih: null,
+      htmlTerpilih: "",
+      viewerUrlAktif: "",
+      cachePreviewBaru: {} // Agar file yang baru saja diunggah bisa langsung diuji tanpa menunggu rebuild GitHub Pages
+    };
+
+    let _svgUid = 1;
+    let _toastTimer = null;
+
+    /* =====================================================================
+       1. UTILITAS UI (TOAST, ESCAPE, BASE URL, MODAL)
+    ===================================================================== */
+    function escHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function tampilToast(pesan, durasi = 2800) {
+      const el = document.getElementById("toast");
+      el.textContent = pesan;
+      el.classList.add("tampil");
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => el.classList.remove("tampil"), durasi);
+    }
+
+    function deteksiBaseUrlPublik() {
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        return location.origin + location.pathname.replace(/[^/]*$/, "");
+      }
+      return STATE.pengaturan.webUrl || "";
+    }
+
+    function bukaModal(id) {
+      document.getElementById(id).classList.add("terbuka");
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove("terbuka");
+    }
+
+    function toggleAnimasiLatar() {
+      const diam = document.body.classList.toggle("latar-diam");
+      localStorage.setItem("RMPI_LATAR_DIAM", diam ? "1" : "0");
+      document.getElementById("btn-animasi-bg").textContent = diam ? "⏸️" : "✨";
+      tampilToast(diam ? "Animasi latar dijeda (hemat baterai)" : "Animasi latar diaktifkan ✨");
+    }
+
+    /* =====================================================================
+       2. GENERATOR SAMPUL KARTU SVG TEMATIK BERAGAM (ANTI-KEMBAR)
+    ===================================================================== */
+    const PALET_KARTU = [
+      { c1: "#38bdf8", c2: "#2563eb", ac: "#fde047", dk: "#1e3a8a", pita: "linear-gradient(135deg,#0284c7,#2563eb)" },
+      { c1: "#34d399", c2: "#059669", ac: "#fef08a", dk: "#064e3b", pita: "linear-gradient(135deg,#10b981,#047857)" },
+      { c1: "#f472b6", c2: "#db2777", ac: "#fde047", dk: "#831843", pita: "linear-gradient(135deg,#ec4899,#be185d)" },
+      { c1: "#fb923c", c2: "#ea580c", ac: "#fef9c3", dk: "#7c2d12", pita: "linear-gradient(135deg,#f97316,#c2410c)" },
+      { c1: "#a78bfa", c2: "#6d28d9", ac: "#fde047", dk: "#4c1d95", pita: "linear-gradient(135deg,#8b5cf6,#6d28d9)" },
+      { c1: "#2dd4bf", c2: "#0284c7", ac: "#fef08a", dk: "#0c4a6e", pita: "linear-gradient(135deg,#14b8a6,#0369a1)" },
+      { c1: "#fb7185", c2: "#e11d48", ac: "#fef08a", dk: "#881337", pita: "linear-gradient(135deg,#f43f5e,#be123c)" },
+      { c1: "#facc15", c2: "#d97706", ac: "#ffffff", dk: "#78350f", pita: "linear-gradient(135deg,#f59e0b,#b45309)" }
+    ];
+
+    function hashTeks(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function polaLatarSampul(tipe) {
+      if (tipe === 0) {
+        return `<circle cx="44" cy="28" r="26" fill="#fff" opacity="0.16"/>
+          <circle cx="284" cy="126" r="38" fill="#fff" opacity="0.15"/>
+          <circle cx="268" cy="26" r="10" fill="#fff" opacity="0.22"/>`;
+      }
+      if (tipe === 1) {
+        return `<g opacity="0.14" stroke="#fff" stroke-width="10">
+          <line x1="-20" y1="160" x2="90" y2="-10"/><line x1="50" y1="160" x2="160" y2="-10"/>
+          <line x1="120" y1="160" x2="230" y2="-10"/><line x1="190" y1="160" x2="300" y2="-10"/></g>`;
+      }
+      if (tipe === 2) {
+        return `<path d="M0,114 Q80,82 160,112 T320,104 L320,150 L0,150 Z" fill="#fff" opacity="0.18"/>
+          <path d="M0,132 Q90,106 180,130 T320,122 L320,150 L0,150 Z" fill="#fff" opacity="0.15"/>`;
+      }
+      if (tipe === 3) {
+        return `<g stroke="#fff" stroke-width="1.5" opacity="0.18">
+          <line x1="0" y1="36" x2="320" y2="36"/><line x1="0" y1="74" x2="320" y2="74"/><line x1="0" y1="112" x2="320" y2="112"/>
+          <line x1="64" y1="0" x2="64" y2="150"/><line x1="128" y1="0" x2="128" y2="150"/><line x1="192" y1="0" x2="192" y2="150"/><line x1="256" y1="0" x2="256" y2="150"/></g>`;
+      }
+      return `<polygon points="0,0 96,0 0,76" fill="#fff" opacity="0.15"/>
+        <polygon points="320,150 218,150 320,64" fill="#fff" opacity="0.16"/>
+        <circle cx="270" cy="34" r="18" fill="#fff" opacity="0.16"/>`;
+    }
+
+    function pilihTemaIkon(materi, mapel, urutan, ikonTerpakai) {
+      const t = (materi + " " + mapel).toLowerCase();
+      const kandidat = [];
+      const add = (...list) => list.forEach(k => { if (!kandidat.includes(k)) kandidat.push(k); });
+
+      // Deteksi topik spesifik dulu agar gambar sangat nyambung dengan materi
+      if (/air|hujan|awan|cuaca|laut|sungai|iklim/.test(t)) add("siklus_air", "bumi_sains", "lab_kimia");
+      if (/tata surya|planet|bumi|bulan|bintang|matahari|antariksa/.test(t)) add("tata_surya", "bumi_sains", "roket");
+      if (/listrik|energi|magnet|cahaya|bunyi|gaya|gerak|pesawat sederhana/.test(t)) add("energi_magnet", "lab_kimia", "lampu_ide");
+      if (/tumbuhan|tanaman|fotosintesis|ekosistem|hewan|organ|pencernaan|pernapasan|rangka/.test(t)) add("biologi_alam", "lab_kimia", "bumi_sains");
+      if (/pecahan|desimal|persen|perkalian|pembagian/.test(t)) add("pecahan", "angka_hitung", "geometri");
+      if (/bangun|geometri|sudut|luas|keliling|kubus|segitiga|lingkaran/.test(t)) add("geometri", "penggaris", "angka_hitung");
+      if (/jam|waktu|kalender|kecepatan/.test(t)) add("jam_waktu", "penggaris", "angka_hitung");
+      if (/uang|rupiah|belanja|pasar|ekonomi|menabung/.test(t)) add("uang_ekonomi", "angka_hitung", "lampu_ide");
+      if (/koding|coding|komputer|informatika|robot|algoritma|digital/.test(t)) add("koding_robot", "lampu_ide", "roket");
+      if (/pancasila|pkn|norma|hak|kewajiban|budaya|nusantara|sejarah|merdeka|pahlawan/.test(t)) add("pancasila_budaya", "peta_nusantara", "buku_cerita");
+      if (/seni|musik|tari|lukis|rupa|gambar|warna|batik/.test(t)) add("seni_palet", "musik_nada", "buku_cerita");
+      if (/pjok|olahraga|senam|bola|lari|kesehatan|gizi|makanan sehat/.test(t)) add("olahraga_sehat", "biologi_alam", "roket");
+      if (/agama|rohani|ibadah|akhlak|toleransi|doa/.test(t)) add("agama_damai", "buku_cerita", "lampu_ide");
+      if (/inggris|english|vocab|spelling|grammar/.test(t)) add("bahasa_inggris", "balon_bicara", "buku_cerita");
+      if (/jawa|aksara|wayang|tembang/.test(t)) add("budaya_jawa", "pancasila_budaya", "buku_cerita");
+      if (/cerita|dongeng|puisi|pantun|paragraf|ide pokok|membaca|menulis|kalimat|prosedur/.test(t)) add("buku_cerita", "balon_bicara", "pena_literasi");
+
+      // Deteksi berdasarkan Mata Pelajaran
+      if (/matematika|math/.test(t)) add("angka_hitung", "pecahan", "geometri", "penggaris");
+      if (/ipas|ipa|science|stem|lab/.test(t)) add("lab_kimia", "biologi_alam", "energi_magnet", "tata_surya");
+      if (/bahasa indonesia|literasi/.test(t)) add("buku_cerita", "pena_literasi", "balon_bicara");
+
+      // Cadangan berotasi agar kartu selalu bervariasi
+      const semua = [
+        "lab_kimia", "angka_hitung", "buku_cerita", "geometri", "biologi_alam",
+        "tata_surya", "energi_magnet", "seni_palet", "koding_robot", "pancasila_budaya",
+        "siklus_air", "balon_bicara", "penggaris", "roket", "lampu_ide", "olahraga_sehat"
+      ];
+      const offset = (hashTeks(t) + urutan) % semua.length;
+      for (let i = 0; i < semua.length; i++) add(semua[(offset + i) % semua.length]);
+
+      const terpilih = kandidat.find(k => !ikonTerpakai.has(k)) || kandidat[0];
+      ikonTerpakai.add(terpilih);
+      return terpilih;
+    }
+
+    function gambarIkonTemaSVG(kunci, pal) {
+      const bank = {
+        lab_kimia: `
+          <rect x="82" y="34" width="156" height="90" rx="18" fill="rgba(255,255,255,0.22)"/>
+          <polygon points="134,54 114,108 154,108" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <rect x="128" y="40" width="12" height="16" fill="#fff" stroke="${pal.dk}" stroke-width="2.5"/>
+          <rect x="174" y="48" width="22" height="60" rx="10" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <rect x="178" y="74" width="14" height="30" rx="6" fill="#34d399"/>
+          <circle cx="134" cy="30" r="6" fill="#fff"/><circle cx="148" cy="24" r="4.5" fill="${pal.ac}"/>`,
+        siklus_air: `
+          <circle cx="116" cy="56" r="22" fill="#fff" stroke="${pal.dk}" stroke-width="2.5"/>
+          <circle cx="144" cy="50" r="26" fill="#fff" stroke="${pal.dk}" stroke-width="2.5"/>
+          <circle cx="176" cy="58" r="20" fill="#fff" stroke="${pal.dk}" stroke-width="2.5"/>
+          <rect x="114" y="54" width="64" height="24" fill="#fff"/>
+          <circle cx="222" cy="48" r="18" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="2.5"/>
+          <text x="122" y="108" font-size="24">💧</text><text x="152" y="114" font-size="24">💧</text><text x="182" y="106" font-size="24">💧</text>`,
+        tata_surya: `
+          <ellipse cx="160" cy="78" rx="74" ry="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6" transform="rotate(-14 160 78)"/>
+          <circle cx="160" cy="78" r="32" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="224" cy="58" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="96" cy="96" r="10" fill="#f472b6" stroke="#fff" stroke-width="2.5"/>
+          <text x="160" y="90" text-anchor="middle" font-size="32">🪐</text>`,
+        energi_magnet: `
+          <circle cx="122" cy="78" r="34" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="200" cy="78" r="34" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="122" y="90" text-anchor="middle" font-size="34">🧲</text>
+          <text x="200" y="90" text-anchor="middle" font-size="34">⚡</text>`,
+        biologi_alam: `
+          <circle cx="124" cy="78" r="34" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="198" cy="78" r="34" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="124" y="90" text-anchor="middle" font-size="34">🌿</text>
+          <text x="198" y="90" text-anchor="middle" font-size="34">🦋</text>`,
+        bumi_sains: `
+          <circle cx="160" cy="78" r="42" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="93" text-anchor="middle" font-size="46">🌍</text>
+          <text x="224" y="60" font-size="24">🔬</text>`,
+        angka_hitung: `
+          <rect x="64" y="46" width="54" height="62" rx="14" fill="#fff" stroke="${pal.dk}" stroke-width="3" transform="rotate(-6 91 77)"/>
+          <rect x="133" y="38" width="54" height="62" rx="14" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <rect x="202" y="46" width="54" height="62" rx="14" fill="#fff" stroke="${pal.dk}" stroke-width="3" transform="rotate(6 229 77)"/>
+          <text x="91" y="88" text-anchor="middle" font-size="28" font-weight="900" fill="#2563eb">+</text>
+          <text x="160" y="80" text-anchor="middle" font-size="28" font-weight="900" fill="${pal.dk}">123</text>
+          <text x="229" y="88" text-anchor="middle" font-size="28" font-weight="900" fill="#db2777">×</text>`,
+        pecahan: `
+          <circle cx="118" cy="78" r="35" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <path d="M118,78 L118,43 A35,35 0 0,1 153,78 Z" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="2.5"/>
+          <rect x="174" y="46" width="76" height="64" rx="14" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="212" y="87" text-anchor="middle" font-size="26" font-weight="900" fill="${pal.dk}">¾ • %</text>`,
+        geometri: `
+          <polygon points="104,42 66,112 142,112" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <rect x="148" y="54" width="54" height="54" rx="8" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="228" cy="84" r="27" fill="#fde68a" stroke="${pal.dk}" stroke-width="3"/>`,
+        penggaris: `
+          <rect x="64" y="58" width="192" height="40" rx="10" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <g stroke="${pal.dk}" stroke-width="3">
+            <line x1="90" y1="58" x2="90" y2="76"/><line x1="115" y1="58" x2="115" y2="70"/>
+            <line x1="140" y1="58" x2="140" y2="78"/><line x1="165" y1="58" x2="165" y2="70"/>
+            <line x1="190" y1="58" x2="190" y2="78"/><line x1="215" y1="58" x2="215" y2="70"/>
+          </g>`,
+        jam_waktu: `
+          <circle cx="160" cy="78" r="40" fill="#fff" stroke="${pal.dk}" stroke-width="4"/>
+          <circle cx="160" cy="78" r="5" fill="${pal.dk}"/>
+          <line x1="160" y1="78" x2="160" y2="52" stroke="${pal.dk}" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="160" y1="78" x2="184" y2="86" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>`,
+        uang_ekonomi: `
+          <circle cx="122" cy="82" r="30" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="196" cy="76" r="32" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="122" y="90" text-anchor="middle" font-size="22" font-weight="900" fill="${pal.dk}">Rp</text>
+          <text x="196" y="88" text-anchor="middle" font-size="30">🏪</text>`,
+        buku_cerita: `
+          <path d="M74,46 Q117,36 160,48 Q203,36 246,46 L246,114 Q203,102 160,114 Q117,102 74,114 Z" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <line x1="160" y1="48" x2="160" y2="114" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="118" y="89" text-anchor="middle" font-size="28">📖</text>
+          <text x="202" y="89" text-anchor="middle" font-size="28">✨</text>`,
+        pena_literasi: `
+          <rect x="74" y="38" width="132" height="82" rx="14" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <line x1="92" y1="60" x2="188" y2="60" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="92" y1="78" x2="176" y2="78" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="92" y1="96" x2="160" y2="96" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="222" cy="82" r="28" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="222" y="92" text-anchor="middle" font-size="28">✍️</text>`,
+        balon_bicara: `
+          <rect x="68" y="38" width="106" height="52" rx="16" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <rect x="148" y="64" width="106" height="52" rx="16" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="121" y="72" text-anchor="middle" font-size="24">🗣️</text>
+          <text x="201" y="98" text-anchor="middle" font-size="24">💬</text>`,
+        bahasa_inggris: `
+          <rect x="74" y="44" width="172" height="68" rx="18" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="${pal.dk}">ABC • Hi!</text>`,
+        pancasila_budaya: `
+          <circle cx="122" cy="78" r="34" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="198" cy="78" r="34" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="122" y="90" text-anchor="middle" font-size="34">🦅</text>
+          <text x="198" y="90" text-anchor="middle" font-size="34">🇮🇩</text>`,
+        peta_nusantara: `
+          <rect x="72" y="36" width="176" height="84" rx="16" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+          <path d="M90,68 Q112,56 130,84 Q114,94 92,82 Z" fill="#4ade80" stroke="#fff" stroke-width="2"/>
+          <path d="M138,88 Q166,80 192,94 Q170,104 140,98 Z" fill="#86efac" stroke="#fff" stroke-width="2"/>
+          <path d="M168,54 Q196,46 218,74 Q192,84 166,72 Z" fill="#22c55e" stroke="#fff" stroke-width="2"/>`,
+        budaya_jawa: `
+          <circle cx="160" cy="78" r="40" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="92" text-anchor="middle" font-size="42">🎭</text>`,
+        seni_palet: `
+          <circle cx="124" cy="78" r="34" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="198" cy="78" r="34" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="124" y="90" text-anchor="middle" font-size="34">🎨</text>
+          <text x="198" y="90" text-anchor="middle" font-size="34">🖌️</text>`,
+        musik_nada: `
+          <circle cx="160" cy="78" r="40" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="92" text-anchor="middle" font-size="44">🎵</text>`,
+        olahraga_sehat: `
+          <circle cx="124" cy="78" r="34" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="198" cy="78" r="34" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="124" y="90" text-anchor="middle" font-size="34">⚽</text>
+          <text x="198" y="90" text-anchor="middle" font-size="34">🏃</text>`,
+        agama_damai: `
+          <circle cx="160" cy="78" r="40" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="92" text-anchor="middle" font-size="44">🕊️</text>`,
+        koding_robot: `
+          <rect x="116" y="44" width="88" height="68" rx="18" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <circle cx="142" cy="74" r="9" fill="#38bdf8"/><circle cx="178" cy="74" r="9" fill="#38bdf8"/>
+          <rect x="140" y="92" width="40" height="8" rx="4" fill="${pal.ac}"/>
+          <line x1="160" y1="44" x2="160" y2="28" stroke="#fff" stroke-width="4"/><circle cx="160" cy="24" r="6" fill="${pal.ac}"/>`,
+        roket: `
+          <circle cx="160" cy="78" r="40" fill="#fff" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="92" text-anchor="middle" font-size="44">🚀</text>`,
+        lampu_ide: `
+          <circle cx="160" cy="76" r="40" fill="${pal.ac}" stroke="${pal.dk}" stroke-width="3"/>
+          <text x="160" y="90" text-anchor="middle" font-size="44">💡</text>`
+      };
+      return bank[kunci] || bank.lampu_ide;
+    }
+
+    function buatSampulMediaSVG(materi, mapel, kelas, idx, ikonTerpakai) {
+      const uid = "sm_" + (_svgUid++);
+      const h = hashTeks(materi + "|" + mapel + "|" + kelas);
+      const pal = PALET_KARTU[(h + idx) % PALET_KARTU.length];
+      const pola = (h + idx) % 5;
+      const kunciIkon = pilihTemaIkon(materi, mapel, idx, ikonTerpakai);
+      const labelKelas = escHtml(kelas || "Umum");
+
+      return {
+        pitaWarna: pal.pita,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${pal.c1}"/>
+              <stop offset="100%" stop-color="${pal.c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="150" fill="url(#${uid})"/>
+          ${polaLatarSampul(pola)}
+          ${gambarIkonTemaSVG(kunciIkon, pal)}
+          <rect x="12" y="11" width="${Math.max(60, labelKelas.length * 9 + 20)}" height="24" rx="12" fill="rgba(255,255,255,0.93)"/>
+          <text x="${12 + Math.max(60, labelKelas.length * 9 + 20) / 2}" y="27" text-anchor="middle" font-size="12" font-weight="900" fill="${pal.dk}">${labelKelas}</text>
+        </svg>`
+      };
+    }
+
+    /* =====================================================================
+       3. MUAT DATA SPREADSHEET & TERAPKAN IDENTITAS SEKOLAH DINAMIS
+    ===================================================================== */
+    function terapkanIdentitasSekolah() {
+      const cfg = STATE.pengaturan;
+      const nama = cfg.namaSekolah || "SDN Kaliasin VII";
+      const sub = cfg.subjudul || "Rumah Media Pembelajaran Interaktif";
+
+      document.title = `Media Pembelajaran Interaktif ${nama}`;
+      document.getElementById("nama-sekolah-judul").textContent = nama;
+      document.getElementById("subjudul-sekolah").textContent = `✨ ${sub}`;
+      document.getElementById("label-tab-sendiri").textContent = `Media ${nama}`;
+
+      const img = document.getElementById("img-logo-sekolah");
+      const fb = document.getElementById("logo-fallback");
+      if (cfg.logoUrl) {
+        img.src = cfg.logoUrl;
+        img.style.display = "block";
+        fb.style.display = "none";
+      } else {
+        img.style.display = "none";
+        fb.style.display = "block";
+      }
+    }
+
+    async function muatDataAwal(paksaSegar = false) {
+      // Tampilkan cache instan bila tersedia agar tidak terasa menunggu
+      if (!paksaSegar) {
+        try {
+          const cache = JSON.parse(localStorage.getItem("RMPI_CACHE_INIT") || "null");
+          if (cache && cache.pengaturan) {
+            STATE.pengaturan = cache.pengaturan;
+            STATE.mediaSendiri = cache.media || [];
+            STATE.sekolahMitra = cache.sekolahMitra || [];
+            terapkanIdentitasSekolah();
+            perbaruiStatHeader();
+            renderFilterMapel();
+            renderGridMedia();
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch(`${URL_SPREADSHEET}?aksi=init&t=${Date.now()}`).then(r => r.json());
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal memuat data.");
+
+        STATE.pengaturan = res.pengaturan || STATE.pengaturan;
+        STATE.mediaSendiri = Array.isArray(res.media) ? res.media : [];
+        STATE.sekolahMitra = Array.isArray(res.sekolahMitra) ? res.sekolahMitra : [];
+
+        localStorage.setItem("RMPI_CACHE_INIT", JSON.stringify({
+          pengaturan: STATE.pengaturan,
+          media: STATE.mediaSendiri,
+          sekolahMitra: STATE.sekolahMitra
+        }));
+
+        terapkanIdentitasSekolah();
+        perbaruiStatHeader(res.jumlahMediaSekolahLainLokal || 0);
+        renderFilterMapel();
+        renderGridMedia();
+
+        if (paksaSegar) {
+          STATE.mediaLainSudahDimuat = false;
+          if (STATE.modeSumber === "lain") muatMediaSekolahLain(true);
+          tampilToast("✅ Data terbaru berhasil dimuat!");
+        }
+      } catch (err) {
+        console.error(err);
+        if (!STATE.mediaSendiri.length) {
+          document.getElementById("grid-media").innerHTML = `
+            <div class="kotak-status-grid">
+              <div class="ikon-besar">⚠️</div>
+              <h3>Belum Terhubung ke Database Spreadsheet</h3>
+              <p>Pastikan <b>Code.gs</b> sudah di-deploy sebagai Web App (Who has access: Anyone). Detail: ${escHtml(err.message)}</p>
+              <button type="button" class="btn-3d btn-biru" onclick="muatDataAwal(true)">🔄 Coba Lagi</button>
+            </div>`;
+        }
+      }
+    }
+
+    async function muatMediaSekolahLain(paksa = false) {
+      if (STATE.mediaLainSudahDimuat && !paksa) {
+        renderFilterSekolahLain();
+        renderFilterMapel();
+        renderGridMedia();
+        return;
+      }
+
+      document.getElementById("grid-media").innerHTML = `
+        <div class="kotak-status-grid">
+          <div class="ikon-besar">🌍</div>
+          <h3>Mengambil Media dari Sekolah Lain...</h3>
+          <p>Menghubungi database bersama &amp; sekolah mitra yang terdaftar.</p>
+        </div>`;
+
+      try {
+        const res = await fetch(`${URL_SPREADSHEET}?aksi=media_sekolah_lain&t=${Date.now()}`).then(r => r.json());
+        STATE.mediaLain = (res && res.ok && Array.isArray(res.media)) ? res.media : [];
+        STATE.mediaLainSudahDimuat = true;
+        document.getElementById("count-lain").textContent = STATE.mediaLain.length;
+        renderFilterSekolahLain();
+        renderFilterMapel();
+        renderGridMedia();
+      } catch (err) {
+        document.getElementById("grid-media").innerHTML = `
+          <div class="kotak-status-grid">
+            <div class="ikon-besar">⚠️</div>
+            <h3>Gagal Mengambil Media Sekolah Lain</h3>
+            <p>${escHtml(err.message)}</p>
+          </div>`;
+      }
+    }
+
+    function perbaruiStatHeader(jmlLainLokal = 0) {
+      document.getElementById("count-sendiri").textContent = STATE.mediaSendiri.length;
+      if (!STATE.mediaLainSudahDimuat) {
+        document.getElementById("count-lain").textContent = jmlLainLokal > 0 ? jmlLainLokal + "+" : STATE.sekolahMitra.length + " mitra";
+      } else {
+        document.getElementById("count-lain").textContent = STATE.mediaLain.length;
+      }
+      const totalAkses = STATE.mediaSendiri.reduce((acc, m) => acc + Number(m.akses || 0), 0);
+      document.getElementById("stat-ringkas").textContent = `📚 ${STATE.mediaSendiri.length} Media • 🔥 ${totalAkses}x diakses`;
+    }
+
+    /* =====================================================================
+       4. FILTER, PENCARIAN & RENDER KARTU MEDIA
+    ===================================================================== */
+    function ambilSumberAktif() {
+      return STATE.modeSumber === "lain" ? STATE.mediaLain : STATE.mediaSendiri;
+    }
+
+    function setModeSumber(mode) {
+      STATE.modeSumber = mode;
+      STATE.filterMapel = "Semua";
+      STATE.filterSekolahLain = "Semua";
+
+      const tabIni = document.getElementById("tab-sekolah-ini");
+      const tabLain = document.getElementById("tab-sekolah-lain");
+      const wrapSek = document.getElementById("wrap-filter-sekolah-lain");
+      const btnHeader = document.getElementById("btn-lihat-lain");
+
+      if (mode === "lain") {
+        tabIni.classList.remove("aktif");
+        tabLain.classList.add("aktif-lain");
+        wrapSek.style.display = "block";
+        btnHeader.textContent = "🏫 Kembali ke Sekolah Ini";
+        muatMediaSekolahLain(false);
+      } else {
+        tabLain.classList.remove("aktif-lain");
+        tabIni.classList.add("aktif");
+        wrapSek.style.display = "none";
+        btnHeader.textContent = "🌍 Media Sekolah Lain";
+        renderFilterMapel();
+        renderGridMedia();
+      }
+    }
+
+    function toggleModeSekolahLain() {
+      setModeSumber(STATE.modeSumber === "lain" ? "sendiri" : "lain");
+    }
+
+    function setFilterKelas(kelas, btnEl) {
+      STATE.filterKelas = kelas;
+      STATE.filterMapel = "Semua";
+      document.querySelectorAll("#filter-kelas .chip").forEach(b => b.classList.remove("aktif"));
+      if (btnEl) btnEl.classList.add("aktif");
+      renderFilterMapel();
+      renderGridMedia();
+    }
+
+    function setFilterMapel(mapel, btnEl) {
+      STATE.filterMapel = mapel;
+      document.querySelectorAll("#filter-mapel .chip").forEach(b => b.classList.remove("aktif"));
+      if (btnEl) btnEl.classList.add("aktif");
+      renderGridMedia();
+    }
+
+    function setFilterSekolahLain(sekolah, btnEl) {
+      STATE.filterSekolahLain = sekolah;
+      document.querySelectorAll("#filter-sekolah-lain .chip").forEach(b => b.classList.remove("aktif"));
+      if (btnEl) btnEl.classList.add("aktif");
+      renderFilterMapel();
+      renderGridMedia();
+    }
+
+    function setFilterCari(val) {
+      STATE.kataCari = String(val || "").trim().toLowerCase();
+      renderGridMedia();
+    }
+
+    function setUrutan(val) {
+      STATE.urutan = val;
+      renderGridMedia();
+    }
+
+    function renderFilterSekolahLain() {
+      const box = document.getElementById("filter-sekolah-lain");
+      const daftarSekolah = [...new Set(STATE.mediaLain.map(m => m.sekolah).filter(Boolean))].sort();
+      let html = `<button type="button" class="chip chip-sekolah ${STATE.filterSekolahLain === "Semua" ? "aktif" : ""}" onclick="setFilterSekolahLain('Semua', this)">🌍 Semua Sekolah (${STATE.mediaLain.length})</button>`;
+      daftarSekolah.forEach(s => {
+        const jml = STATE.mediaLain.filter(m => m.sekolah === s).length;
+        const aktif = STATE.filterSekolahLain === s ? "aktif" : "";
+        html += `<button type="button" class="chip chip-sekolah ${aktif}" onclick="setFilterSekolahLain('${escHtml(s).replace(/'/g, "\\'")}', this)">🏫 ${escHtml(s)} (${jml})</button>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function renderFilterMapel() {
+      const box = document.getElementById("filter-mapel");
+      let sumber = ambilSumberAktif();
+      if (STATE.modeSumber === "lain" && STATE.filterSekolahLain !== "Semua") {
+        sumber = sumber.filter(m => m.sekolah === STATE.filterSekolahLain);
+      }
+      if (STATE.filterKelas !== "Semua") {
+        sumber = sumber.filter(m => m.kelas === STATE.filterKelas);
+      }
+
+      const mapelUnik = [...new Set(sumber.map(m => m.mapel).filter(Boolean))].sort();
+      let html = `<button type="button" class="chip chip-mapel ${STATE.filterMapel === "Semua" ? "aktif" : ""}" onclick="setFilterMapel('Semua', this)">📚 Semua Mapel (${sumber.length})</button>`;
+      mapelUnik.forEach(mp => {
+        const jml = sumber.filter(m => m.mapel === mp).length;
+        const aktif = STATE.filterMapel === mp ? "aktif" : "";
+        html += `<button type="button" class="chip chip-mapel ${aktif}" onclick="setFilterMapel('${escHtml(mp).replace(/'/g, "\\'")}', this)">📘 ${escHtml(mp)} (${jml})</button>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function renderGridMedia() {
+      const grid = document.getElementById("grid-media");
+      let list = [...ambilSumberAktif()];
+
+      if (STATE.modeSumber === "lain" && STATE.filterSekolahLain !== "Semua") {
+        list = list.filter(m => m.sekolah === STATE.filterSekolahLain);
+      }
+      if (STATE.filterKelas !== "Semua") {
+        list = list.filter(m => m.kelas === STATE.filterKelas);
+      }
+      if (STATE.filterMapel !== "Semua") {
+        list = list.filter(m => m.mapel === STATE.filterMapel);
+      }
+      if (STATE.kataCari) {
+        list = list.filter(m =>
+          `${m.materi} ${m.mapel} ${m.kelas} ${m.pembuat} ${m.sekolah}`.toLowerCase().includes(STATE.kataCari)
+        );
+      }
+
+      // Pengurutan
+      if (STATE.urutan === "populer") list.sort((a, b) => (b.akses || 0) - (a.akses || 0));
+      else if (STATE.urutan === "az") list.sort((a, b) => (a.materi || "").localeCompare(b.materi || ""));
+      else if (STATE.urutan === "za") list.sort((a, b) => (b.materi || "").localeCompare(a.materi || ""));
+      else list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      if (!list.length) {
+        if (STATE.modeSumber === "lain") {
+          grid.innerHTML = `
+            <div class="kotak-status-grid">
+              <div class="ikon-besar">🌍</div>
+              <h3>Belum Ada Media dari Sekolah Lain</h3>
+              <p>Tambahkan link API sekolah mitra melalui tombol <b>⚙️ Sekolah &amp; Logo</b>, atau ubah filter kelas/mapel.</p>
+              <button type="button" class="btn-3d btn-ungu" onclick="bukaModalPengaturan()">➕ Tambah Sekolah Mitra</button>
+            </div>`;
+        } else {
+          grid.innerHTML = `
+            <div class="kotak-status-grid">
+              <div class="ikon-besar">🎨</div>
+              <h3>Belum Ada Media di Kategori Ini</h3>
+              <p>Unggah file single HTML media pembelajaran interaktif Anda — file akan langsung terunggah ke GitHub dan muncul sebagai kartu ceria di sini!</p>
+              <button type="button" class="btn-3d btn-hijau" onclick="bukaModalUpload()">📤 Unggah Media Pertama</button>
+            </div>`;
+        }
+        return;
+      }
+
+      const ikonTerpakai = new Set();
+      grid.innerHTML = list.map((item, idx) => {
+        const sampul = buatSampulMediaSVG(item.materi, item.mapel, item.kelas, idx, ikonTerpakai);
+        const bolehHapus = STATE.modeSumber === "sendiri";
+        const tagSekolah = STATE.modeSumber === "lain" && item.sekolah
+          ? `<span class="tag-sekolah-floating">🏫 ${escHtml(item.sekolah)}</span>` : "";
+
+        return `
+          <article class="kartu-media" onclick="bukaMedia('${escHtml(item.id).replace(/'/g, "\\'")}')">
+            ${bolehHapus ? `<button type="button" class="btn-hapus-kartu" title="Hapus Media" onclick="event.stopPropagation();konfirmasiHapusMedia('${escHtml(item.id).replace(/'/g, "\\'")}', '${escHtml(item.materi).replace(/'/g, "\\'")}')">🗑️</button>` : ""}
+            <div class="wadah-sampul">
+              ${sampul.svg}
+              ${tagSekolah}
+            </div>
+            <div class="isi-kartu">
+              <span class="pita" style="background:${sampul.pitaWarna};">${escHtml(item.kelas)} • ${escHtml(item.mapel)}</span>
+              <h3 class="judul-materi">${escHtml(item.materi)}</h3>
+              <div class="meta-pembuat">✍️ ${escHtml(item.pembuat || "Guru")}</div>
+              <div class="bar-bawah-kartu">
+                <span class="pill-akses">🔥 ${Number(item.akses || 0)}x diakses</span>
+                <span class="btn-buka-mini">▶ Buka Media</span>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    /* =====================================================================
+       5. BUKA MEDIA INTERAKTIF FULLSCREEN & TOMBOL HOME OTOMATIS
+    ===================================================================== */
+    function bukaMedia(id) {
+      const item = ambilSumberAktif().find(m => m.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById("modal-viewer");
+      const frame = document.getElementById("frame-viewer");
+      const loader = document.getElementById("viewer-loading");
+      const loaderTeks = document.getElementById("viewer-loading-teks");
+
+      loaderTeks.textContent = `Membuka: ${item.materi}...`;
+      loader.classList.remove("hilang");
+      modal.classList.add("aktif");
+      document.body.classList.add("viewer-terbuka");
+
+      // Resolusi URL media (relatif ke GitHub Pages atau absolut untuk sekolah mitra)
+      let urlTarget = item.url || item.path || "";
+      if (urlTarget && !/^https?:\/\//i.test(urlTarget)) {
+        urlTarget = deteksiBaseUrlPublik() + urlTarget.replace(/^\/+/, "");
+      }
+      STATE.viewerUrlAktif = urlTarget;
+
+      // Jika file baru saja diunggah di sesi ini, tampilkan langsung via Blob agar tidak perlu menunggu rebuild GitHub Pages
+      if (STATE.cachePreviewBaru[item.id]) {
+        frame.src = STATE.cachePreviewBaru[item.id];
+      } else {
+        frame.src = urlTarget;
+      }
+
+      frame.onload = () => loader.classList.add("hilang");
+
+      // Catat jumlah akses di Spreadsheet (khusus media milik sekolah ini)
+      if (STATE.modeSumber === "sendiri") {
+        item.akses = Number(item.akses || 0) + 1;
+        perbaruiStatHeader();
+        renderGridMedia();
+        fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "catat_akses", id: item.id })
+        }).catch(() => {});
+      }
+    }
+
+    function tutupViewer() {
+      const modal = document.getElementById("modal-viewer");
+      const frame = document.getElementById("frame-viewer");
+      modal.classList.remove("aktif");
+      document.body.classList.remove("viewer-terbuka");
+      frame.src = "about:blank";
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleFullscreenViewer() {
+      const el = document.getElementById("modal-viewer");
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function bukaViewerTabBaru() {
+      if (STATE.viewerUrlAktif) window.open(STATE.viewerUrlAktif, "_blank", "noopener,noreferrer");
+    }
+
+    // Tangkap klik tombol "🏠 Beranda Media" yang disuntikkan otomatis ke dalam file HTML
+    window.addEventListener("message", (ev) => {
+      if (ev && ev.data && ev.data.type === "RMPI_KEMBALI_HOME") {
+        tutupViewer();
+      }
+    });
+
+    /* =====================================================================
+       6. UNGGAH FILE SINGLE HTML LANGSUNG KE GITHUB (TANPA KURASI)
+    ===================================================================== */
+    function bukaModalUpload() {
+      document.getElementById("status-upload").textContent = "";
+      perbaruiPreviewPath();
+      bukaModal("modal-upload");
+    }
+
+    function slugClient(teks) {
+      return String(teks || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9\s-]+/g, "")
+        .trim().replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 65) || "Media";
+    }
+
+    function perbaruiPreviewPath() {
+      const k = document.getElementById("up-kelas").value;
+      const m = document.getElementById("up-mapel").value.trim() || "Mapel";
+      const t = document.getElementById("up-materi").value.trim() || "Judul-Materi";
+      const path = `media/${slugClient(k).toUpperCase()}__${slugClient(m)}__${slugClient(t)}.html`;
+      document.getElementById("preview-path-github").innerHTML =
+        `🚀 Tujuan GitHub otomatis: <b>${escHtml(path)}</b> (tanpa kurasi + tombol 🏠 Beranda Media otomatis).`;
+    }
+
+    function pilihFileHTML(file) {
+      if (!file) return;
+      if (!/\.html?$/i.test(file.name) && file.type !== "text/html") {
+        tampilToast("⚠️ Pilih file berformat .html");
+        return;
+      }
+      STATE.fileTerpilih = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        STATE.htmlTerpilih = String(e.target.result || "");
+        const kb = (file.size / 1024).toFixed(1);
+        document.getElementById("label-file-terpilih").textContent = `✅ ${file.name} (${kb} KB)`;
+        // Isi judul materi otomatis dari nama file jika masih kosong
+        const inpMateri = document.getElementById("up-materi");
+        if (!inpMateri.value.trim()) {
+          inpMateri.value = file.name.replace(/\.html?$/i, "").replace(/[_-]+/g, " ").trim();
+          perbaruiPreviewPath();
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    // Aktivasi Drag & Drop file HTML
+    (function setupDropzone() {
+      const dz = document.getElementById("dropzone-html");
+      ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => {
+        e.preventDefault(); dz.classList.add("dragover");
+      }));
+      ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => {
+        e.preventDefault(); dz.classList.remove("dragover");
+      }));
+      dz.addEventListener("drop", e => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          pilihFileHTML(e.dataTransfer.files[0]);
+        }
+      });
+    })();
+
+    async function prosesUploadMedia() {
+      const kelas = document.getElementById("up-kelas").value.trim();
+      const mapel = document.getElementById("up-mapel").value.trim();
+      const materi = document.getElementById("up-materi").value.trim();
+      const pembuat = document.getElementById("up-pembuat").value.trim();
+      const status = document.getElementById("status-upload");
+      const btn = document.getElementById("btn-submit-upload");
+
+      if (!kelas || !mapel || !materi || !pembuat || !STATE.htmlTerpilih) {
+        status.style.color = "#dc2626";
+        status.textContent = "⚠️ Lengkapi Kelas, Mata Pelajaran, Materi, Pembuat Media, dan file HTML.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengunggah ke GitHub...";
+      status.style.color = "#0369a1";
+      status.textContent = "⏳ Menyuntik tombol Home & mengunggah otomatis ke repository GitHub...";
+
+      try {
+        const res = await fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            aksi: "upload_media",
+            kelas,
+            mapel,
+            materi,
+            pembuat,
+            sekolah: STATE.pengaturan.namaSekolah,
+            baseUrl: deteksiBaseUrlPublik(),
+            htmlContent: STATE.htmlTerpilih
+          })
+        }).then(r => r.json());
+
+        if (!res || !res.ok) throw new Error((res && res.error) || "Upload gagal.");
+
+        // Simpan preview lokal sementara agar kartu yang baru diunggah bisa langsung dicoba detik itu juga
+        if (res.item && res.item.id) {
+          const blob = new Blob([STATE.htmlTerpilih], { type: "text/html" });
+          STATE.cachePreviewBaru[res.item.id] = URL.createObjectURL(blob);
+          STATE.mediaSendiri = STATE.mediaSendiri.filter(m => m.id !== res.item.id);
+          STATE.mediaSendiri.unshift(res.item);
+        }
+
+        // Reset form upload
+        document.getElementById("up-materi").value = "";
+        document.getElementById("up-file").value = "";
+        document.getElementById("label-file-terpilih").textContent = "Klik atau seret file .html ke sini";
+        STATE.fileTerpilih = null;
+        STATE.htmlTerpilih = "";
+
+        tutupModal("modal-upload");
+        setModeSumber("sendiri");
+        perbaruiStatHeader();
+        renderFilterMapel();
+        renderGridMedia();
+        tampilToast("🎉 Media berhasil diunggah ke GitHub & langsung tayang!", 4000);
+      } catch (err) {
+        status.style.color = "#dc2626";
+        status.textContent = "❌ " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Unggah ke GitHub Sekarang";
+      }
+    }
+
+    async function konfirmasiHapusMedia(id, judul) {
+      if (!confirm(`Hapus media "${judul}" dari daftar dan GitHub?`)) return;
+      let pin = "";
+      if (STATE.pengaturan.butuhPin) {
+        pin = prompt("Masukkan PIN Pengaturan:") || "";
+        if (!pin) return;
+      }
+      try {
+        const res = await fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "hapus_media", id, hapusGitHub: true, pin })
+        }).then(r => r.json());
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal menghapus.");
+
+        STATE.mediaSendiri = STATE.mediaSendiri.filter(m => m.id !== id);
+        perbaruiStatHeader();
+        renderFilterMapel();
+        renderGridMedia();
+        tampilToast("🗑️ Media berhasil dihapus.");
+      } catch (err) {
+        tampilToast("❌ " + err.message);
+      }
+    }
+
+    /* =====================================================================
+       7. PENGATURAN NAMA SEKOLAH, LOGO & SEKOLAH MITRA
+    ===================================================================== */
+    function bukaModalPengaturan() {
+      const cfg = STATE.pengaturan;
+      document.getElementById("set-nama-sekolah").value = cfg.namaSekolah || "";
+      document.getElementById("set-subjudul").value = cfg.subjudul || "";
+      document.getElementById("set-logo-url").value = cfg.logoRaw || cfg.logoUrl || "";
+      document.getElementById("set-web-url").value = cfg.webUrl || deteksiBaseUrlPublik();
+      document.getElementById("status-pengaturan").textContent = "";
+      renderDaftarMitraSetting();
+      bukaModal("modal-pengaturan");
+    }
+
+    function renderDaftarMitraSetting() {
+      const box = document.getElementById("daftar-mitra-setting");
+      if (!STATE.sekolahMitra.length) {
+        box.innerHTML = `<div style="font-size:0.8rem; color:#64748b; font-weight:700;">Belum ada sekolah mitra eksternal yang ditambahkan.</div>`;
+        return;
+      }
+      box.innerHTML = STATE.sekolahMitra.map(mt => `
+        <div class="list-mitra-item">
+          <span>🏫 ${escHtml(mt.namaSekolah)}</span>
+          <a href="${escHtml(mt.webUrl || "#")}" target="_blank" rel="noopener" style="color:#2563eb; text-decoration:none; font-size:0.78rem;">Buka Web ↗</a>
+        </div>`).join("");
+    }
+
+    async function simpanPengaturanSekolah() {
+      const namaSekolah = document.getElementById("set-nama-sekolah").value.trim();
+      const subjudul = document.getElementById("set-subjudul").value.trim();
+      const logoUrl = document.getElementById("set-logo-url").value.trim();
+      const webUrl = document.getElementById("set-web-url").value.trim();
+      const status = document.getElementById("status-pengaturan");
+      const btn = document.getElementById("btn-simpan-setelan");
+
+      if (!namaSekolah) {
+        status.style.color = "#dc2626";
+        status.textContent = "⚠️ Nama sekolah tidak boleh kosong.";
+        return;
+      }
+
+      let pin = "";
+      if (STATE.pengaturan.butuhPin) {
+        pin = prompt("Masukkan PIN Pengaturan:") || "";
+        if (!pin) return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Menyimpan...";
+      try {
+        const res = await fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "simpan_pengaturan", namaSekolah, subjudul, logoUrl, webUrl, pin })
+        }).then(r => r.json());
+
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal menyimpan pengaturan.");
+
+        STATE.pengaturan = res.pengaturan;
+        terapkanIdentitasSekolah();
+        muatDataAwal(true);
+        status.style.color = "#15803d";
+        status.textContent = "✅ Nama sekolah & logo berhasil diperbarui!";
+        tampilToast(`🏫 Identitas diubah ke ${STATE.pengaturan.namaSekolah}`);
+      } catch (err) {
+        status.style.color = "#dc2626";
+        status.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Simpan Identitas Sekolah";
+      }
+    }
+
+    async function tambahSekolahMitra() {
+      const namaSekolah = document.getElementById("mitra-nama").value.trim();
+      const webUrl = document.getElementById("mitra-web").value.trim();
+      const apiUrl = document.getElementById("mitra-api").value.trim();
+      const status = document.getElementById("status-pengaturan");
+      const btn = document.getElementById("btn-tambah-mitra");
+
+      if (!namaSekolah || !apiUrl) {
+        status.style.color = "#dc2626";
+        status.textContent = "⚠️ Nama sekolah mitra dan URL API Apps Script wajib diisi.";
+        return;
+      }
+
+      let pin = "";
+      if (STATE.pengaturan.butuhPin) {
+        pin = prompt("Masukkan PIN Pengaturan:") || "";
+        if (!pin) return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Menambahkan...";
+      try {
+        const res = await fetch(URL_SPREADSHEET, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "tambah_sekolah_mitra", namaSekolah, webUrl, apiUrl, pin })
+        }).then(r => r.json());
+
+        if (!res || !res.ok) throw new Error((res && res.error) || "Gagal menambah mitra.");
+
+        STATE.sekolahMitra = res.sekolahMitra || [];
+        STATE.mediaLainSudahDimuat = false;
+        document.getElementById("mitra-nama").value = "";
+        document.getElementById("mitra-web").value = "";
+        document.getElementById("mitra-api").value = "";
+        renderDaftarMitraSetting();
+        perbaruiStatHeader();
+        status.style.color = "#15803d";
+        status.textContent = "✅ Sekolah mitra berhasil ditambahkan!";
+        tampilToast(`🌍 ${namaSekolah} terhubung!`);
+      } catch (err) {
+        status.style.color = "#dc2626";
+        status.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "➕ Tambah Sekolah Mitra";
+      }
+    }
+
+    /* =====================================================================
+       8. INISIALISASI SAAT HALAMAN DIBUKA
+    ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("RMPI_LATAR_DIAM") === "1") {
+        document.body.classList.add("latar-diam");
+        document.getElementById("btn-animasi-bg").textContent = "⏸️";
+      }
+      muatDataAwal(false);
+    });
+  </script>
+</body>
+</html>
