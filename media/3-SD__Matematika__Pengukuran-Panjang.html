@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Ukur — Media Interaktif Pengukuran Panjang</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0d9488;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; opacity: 0.85; }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .student-badge {
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 16px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: #0f766e; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #d97706; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag-mudah { background: #dcfce7; color: #166534; }
+    .tag-sedang { background: #fef3c7; color: #92400e; }
+    .tag-hots { background: #fee2e2; color: #991b1b; }
+    .tag-info { background: #dbeafe; color: #1e40af; }
+
+    /* Tangga Satuan (Tahap 1) */
+    .ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 700;
+    }
+    .ladder-step:hover, .ladder-step.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .ladder-step small { font-weight: 500; opacity: 0.85; }
+
+    /* Ruler Lab (Tahap 2) */
+    .ruler-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .ruler-svg-wrap { min-width: 560px; }
+
+    /* Quiz & Assessment Options */
+    .option-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .option-item:hover { border-color: #93c5fd; background: var(--primary-light); }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); }
+    .option-item.correct { border-color: var(--success); background: #f0fdf4; }
+    .option-item.wrong { border-color: var(--danger); background: #fef2f2; }
+    .option-item input { margin-top: 4px; width: auto; }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.93rem;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .feedback-box.err { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    /* Stimulus Box AKM */
+    .stimulus-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 14px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    table.data-table th { background: #eff6ff; color: #1e3a8a; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Badges Gallery */
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.85); background: #f8fafc; }
+    .badge-card.unlocked { border-color: #fbbf24; background: #fffbeb; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15); }
+    .badge-emoji { font-size: 2.2rem; margin-bottom: 6px; }
+
+    /* Certificate */
+    .certificate {
+      border: 8px double #1e3a8a;
+      border-radius: 16px;
+      padding: 28px 24px;
+      background: radial-gradient(circle at top right, #eff6ff, #ffffff 60%);
+      text-align: center;
+      position: relative;
+      margin-top: 16px;
+    }
+    .cert-title { font-size: 1.5rem; font-weight: 900; color: #1e3a8a; letter-spacing: 0.04em; }
+    .cert-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding: 0 20px 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Print Styles for Certificate */
+    @media print {
+      header, nav, footer, .no-print, .toast { display: none !important; }
+      body { background: #fff; }
+      main { margin: 0; padding: 0; max-width: 100%; }
+      .view-section { display: none !important; }
+      #view-asesmen { display: block !important; }
+      #asesmen-intro, #asesmen-quiz, #asesmen-tp-card { display: none !important; }
+      #asesmen-result { display: block !important; box-shadow: none; border: none; }
+      .certificate { border: 6px double #1e3a8a; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">📏</div>
+        <div>
+          <h1>Lab Ukur: Pengukuran Panjang</h1>
+          <p>Media Interaktif, Latihan Adaptif &amp; Asesmen AKM</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <button class="stat-pill student-badge" id="btn-edit-name" title="Klik untuk ubah nama">
+          👤 <span id="hud-name">Siswa Hebat</span>
+        </button>
+        <div class="stat-pill">⭐ <span id="hud-xp">0</span> XP</div>
+        <div class="stat-pill">🪙 <span id="hud-coins">0</span> Koin</div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-btn active" data-view="view-materi">📘 Materi</button>
+      <button class="nav-btn" data-view="view-aktivitas">🧪 Arena Aktivitas</button>
+      <button class="nav-btn" data-view="view-latihan">🎯 Latihan Adaptif</button>
+      <button class="nav-btn" data-view="view-asesmen">📝 Asesmen AKM</button>
+      <button class="nav-btn" data-view="view-koleksi">🏆 Koleksi &amp; Peringkat</button>
+      <button class="nav-btn" data-view="view-panduan">📖 Panduan</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== VIEW 1: MATERI (TAHAP 1) ==================== -->
+    <section id="view-materi" class="view-section active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-info">Konsep Dasar</span>
+            <h2 class="card-title" style="margin-top:6px;">Tangga Satuan Panjang Baku</h2>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-complete-materi">✅ Tandai Materi Selesai (+30 XP)</button>
+        </div>
+        <p style="margin-bottom:14px; color:var(--muted);">
+          Setiap <strong>turun 1 tangga dikali 10</strong> (×10), dan setiap <strong>naik 1 tangga dibagi 10</strong> (÷10). Klik salah satu satuan di bawah untuk melihat kesetaraannya terhadap meter (m).
+        </p>
+        <div class="grid-2">
+          <div class="ladder-wrap" id="ladder-list">
+            <div class="ladder-step" data-unit="km" data-factor="1000" style="margin-left:0%;"><span>km (Kilometer)</span><small>1 km = 1.000 m</small></div>
+            <div class="ladder-step" data-unit="hm" data-factor="100" style="margin-left:5%;"><span>hm (Hektometer)</span><small>1 hm = 100 m</small></div>
+            <div class="ladder-step" data-unit="dam" data-factor="10" style="margin-left:10%;"><span>dam (Dekameter)</span><small>1 dam = 10 m</small></div>
+            <div class="ladder-step selected" data-unit="m" data-factor="1" style="margin-left:15%;"><span>m (Meter)</span><small>Satuan Standar SI</small></div>
+            <div class="ladder-step" data-unit="dm" data-factor="0.1" style="margin-left:20%;"><span>dm (Desimeter)</span><small>1 m = 10 dm</small></div>
+            <div class="ladder-step" data-unit="cm" data-factor="0.01" style="margin-left:25%;"><span>cm (Sentimeter)</span><small>1 m = 100 cm</small></div>
+            <div class="ladder-step" data-unit="mm" data-factor="0.001" style="margin-left:30%;"><span>mm (Milimeter)</span><small>1 m = 1.000 mm</small></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0; background:#f8fafc;">
+            <h3 style="font-size:1rem; margin-bottom:10px;">🔄 Kalkulator Konversi Cepat</h3>
+            <div style="display:grid; gap:10px;">
+              <div>
+                <label for="conv-val" style="font-size:0.85rem; font-weight:700;">Nilai Panjang</label>
+                <input type="number" id="conv-val" value="2.5" step="any" />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label for="conv-from" style="font-size:0.85rem; font-weight:700;">Dari Satuan</label>
+                  <select id="conv-from">
+                    <option value="km">km</option>
+                    <option value="hm">hm</option>
+                    <option value="dam">dam</option>
+                    <option value="m" selected>m</option>
+                    <option value="dm">dm</option>
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="conv-to" style="font-size:0.85rem; font-weight:700;">Ke Satuan</label>
+                  <select id="conv-to">
+                    <option value="km">km</option>
+                    <option value="hm">hm</option>
+                    <option value="dam">dam</option>
+                    <option value="m">m</option>
+                    <option value="dm">dm</option>
+                    <option value="cm" selected>cm</option>
+                    <option value="mm">mm</option>
+                  </select>
+                </div>
+              </div>
+              <div style="background:#fff; border:1px solid var(--border); padding:14px; border-radius:10px;">
+                <div style="font-size:0.82rem; color:var(--muted);">Hasil Konversi:</div>
+                <div id="conv-result" style="font-size:1.3rem; font-weight:800; color:var(--primary);">2,5 m = 250 cm</div>
+                <div id="conv-steps" style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Turun 2 tangga → dikali 100.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛠️ Mengenal Alat Ukur Panjang</h2>
+        </div>
+        <div class="grid-4">
+          <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
+            <div style="font-size:1.8rem;">📏</div>
+            <h3 style="font-size:0.98rem; margin:6px 0;">Penggaris (Mistar)</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Ketelitian 1 mm (0,1 cm). Cocok untuk mengukur buku, pensil, dan garis di kertas.</p>
+          </div>
+          <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
+            <div style="font-size:1.8rem;">🧵</div>
+            <h3 style="font-size:0.98rem; margin:6px 0;">Meteran Pita</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Lentur dan fleksibel. Dipakai penjahit untuk mengukur lingkar badan dan panjang kain.</p>
+          </div>
+          <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
+            <div style="font-size:1.8rem;">📐</div>
+            <h3 style="font-size:0.98rem; margin:6px 0;">Meteran Gulung (Rol)</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Panjang hingga 5–50 m. Cocok untuk mengukur panjang kelas, meja, atau tanah.</p>
+          </div>
+          <div style="padding:14px; border:1px solid var(--border); border-radius:12px;">
+            <div style="font-size:1.8rem;">🔧</div>
+            <h3 style="font-size:0.98rem; margin:6px 0;">Jangka Sorong</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Ketelitian hingga 0,1 mm. Mengukur diameter pipa, kelereng, dan ketebalan benda kecil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARENA AKTIVITAS (TAHAP 2) ==================== -->
+    <section id="view-aktivitas" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-info">Simulasi 1</span>
+            <h2 class="card-title" style="margin-top:4px;">Lab Penggaris Interaktif</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-new-ruler">🔄 Ganti Benda</button>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
+          Amati posisi <strong>ujung kiri</strong> dan <strong>ujung kanan</strong> benda pada penggaris! Ingat: jika tidak dimulai dari 0 cm, kurangkan angka akhir dengan angka awal.
+        </p>
+        <div class="ruler-stage">
+          <div class="ruler-svg-wrap" id="ruler-svg-container"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin-top:14px;">
+          <div style="flex:1; min-width:180px;">
+            <label for="ruler-answer" style="font-size:0.85rem; font-weight:700;">Berapa panjang <span id="ruler-item-name">Pensil</span> (dalam cm)?</label>
+            <input type="number" id="ruler-answer" step="0.5" placeholder="Contoh: 7.5" />
+          </div>
+          <button class="btn btn-primary" id="btn-check-ruler">Periksa Jawaban</button>
+        </div>
+        <div id="ruler-feedback" class="feedback-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-sedang">Simulasi 2</span>
+            <h2 class="card-title" style="margin-top:4px;">Tantangan Konversi Cepat</h2>
+          </div>
+          <div class="tag tag-info">Beruntun: <span id="conv-streak">0</span> 🔥</div>
+        </div>
+        <p id="conv-quiz-prompt" style="font-size:1.1rem; font-weight:800; margin-bottom:12px;">Memuat tantangan...</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <input type="number" id="conv-quiz-input" step="any" placeholder="Ketik angka jawaban..." style="flex:1; min-width:180px;" />
+          <button class="btn btn-secondary" id="btn-check-conv-quiz">Jawab</button>
+          <button class="btn btn-outline" id="btn-next-conv-quiz">Soal Baru</button>
+        </div>
+        <div id="conv-quiz-feedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LATIHAN ADAPTIF (TAHAP 3) ==================== -->
+    <section id="view-latihan" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-info">5 Soal Bertingkat</span>
+            <h2 class="card-title" style="margin-top:4px;">Latihan Soal Adaptif Pengukuran Panjang</h2>
+          </div>
+          <div style="font-weight:700; font-size:0.9rem;">
+            Selesai: <span id="latihan-progress-text">0 / 5</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="latihan-progress-bar"></div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:8px;">
+          Kerjakan soal dari level <strong>Mudah → Sedang → HOTS</strong>. Setiap jawaban benar memberi hadiah <strong>XP &amp; Koin</strong>. Jika salah, pelajari pembahasan langkah demi langkah lalu coba lagi!
+        </p>
+      </div>
+
+      <div id="latihan-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: ASESMEN SUMATIF AKM (TAHAP 3) ==================== -->
+    <section id="view-asesmen" class="view-section">
+      <!-- Intro Asesmen -->
+      <div class="card" id="asesmen-intro">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-hots">Evaluasi Sumatif</span>
+            <h2 class="card-title" style="margin-top:4px;">Asesmen Sumatif Model AKM — Pengukuran Panjang</h2>
+          </div>
+        </div>
+        <p style="margin-bottom:14px;">
+          Asesmen ini terdiri dari <strong>5 soal berbasis stimulus</strong> (tabel, cerita kontekstual, dan data) dengan variasi <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda Kompleks</strong>, dan <strong>Isian Singkat</strong>.
+        </p>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <label for="asesmen-student-name" style="font-size:0.85rem; font-weight:700;">Nama Lengkap Siswa (untuk Sertifikat)</label>
+            <input type="text" id="asesmen-student-name" placeholder="Masukkan nama lengkap..." />
+          </div>
+          <div>
+            <label for="asesmen-timer-select" style="font-size:0.85rem; font-weight:700;">Pengaturan Timer (Opsional)</label>
+            <select id="asesmen-timer-select">
+              <option value="0">Tanpa Timer (Santai)</option>
+              <option value="600" selected>10 Menit</option>
+              <option value="900">15 Menit</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-start-asesmen">🚀 Mulai Asesmen AKM</button>
+      </div>
+
+      <!-- Area Soal Asesmen -->
+      <div id="asesmen-quiz" style="display:none;">
+        <div class="card" style="position:sticky; top:74px; z-index:50; padding:12px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-weight:800;">📝 Asesmen AKM Sedang Berlangsung</div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span class="tag tag-info" id="asesmen-timer-display">⏱️ Tanpa Timer</span>
+              <button class="btn btn-primary btn-sm" id="btn-submit-asesmen">✅ Kumpulkan Jawaban</button>
+            </div>
+          </div>
+        </div>
+        <div id="asesmen-questions-wrap"></div>
+      </div>
+
+      <!-- Hasil & Sertifikat -->
+      <div id="asesmen-result" style="display:none;">
+        <div class="card" id="asesmen-tp-card">
+          <div class="card-header">
+            <h2 class="card-title">📊 Hasil Asesmen &amp; Ketercapaian Tujuan Pembelajaran</h2>
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary btn-sm" id="btn-print-cert">🖨️ Cetak Sertifikat</button>
+              <button class="btn btn-secondary btn-sm" id="btn-download-csv">⬇️ Unduh Rekap CSV</button>
+              <button class="btn btn-outline btn-sm" id="btn-retry-asesmen">🔄 Ulangi</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div style="background:#eff6ff; padding:14px; border-radius:12px; text-align:center;">
+              <div style="font-size:0.82rem; color:var(--muted);">Skor Akhir</div>
+              <div id="res-score" style="font-size:2rem; font-weight:900; color:var(--primary);">0</div>
+            </div>
+            <div style="background:#f0fdf4; padding:14px; border-radius:12px; text-align:center;">
+              <div style="font-size:0.82rem; color:var(--muted);">Predikat</div>
+              <div id="res-predikat" style="font-size:1.3rem; font-weight:800; color:var(--success); margin-top:6px;">-</div>
+            </div>
+            <div style="background:#fffbeb; padding:14px; border-radius:12px; text-align:center;">
+              <div style="font-size:0.82rem; color:var(--muted);">Hadiah Diperoleh</div>
+              <div id="res-reward" style="font-size:1.15rem; font-weight:800; color:#b45309; margin-top:8px;">+0 XP</div>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.98rem; margin-bottom:8px;">Ringkasan Ketercapaian Tujuan Pembelajaran (TP)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kode TP</th>
+                <th>Tujuan Pembelajaran</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="res-tp-body"></tbody>
+          </table>
+        </div>
+
+        <div class="certificate" id="certificate-area">
+          <div style="font-size:2.4rem;">🏅</div>
+          <div class="cert-title">SERTIFIKAT KELULUSAN DIGITAL</div>
+          <p style="color:var(--muted); margin-top:4px;">Diberikan dengan bangga kepada:</p>
+          <div class="cert-name" id="cert-student-name">Siswa Hebat</div>
+          <p style="max-width:600px; margin:8px auto;">
+            Atas pencapaiannya dalam menyelesaikan <strong>Asesmen Sumatif Model AKM</strong> pada materi <strong>Pengukuran Panjang</strong> dengan perolehan nilai:
+          </p>
+          <div style="font-size:1.8rem; font-weight:900; color:var(--primary); margin:8px 0;">
+            <span id="cert-score">100</span> / 100 (<span id="cert-predikat">Sangat Baik</span>)
+          </div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-top:14px;">
+            Tanggal: <span id="cert-date">-</span> • Media Interaktif Lab Ukur
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: KOLEKSI & PERINGKAT (TAHAP 3) ==================== -->
+    <section id="view-koleksi" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📈 Ringkasan Progres Belajar</h2>
+        </div>
+        <div class="grid-4">
+          <div style="background:#eff6ff; padding:14px; border-radius:12px; text-align:center;">
+            <div style="font-size:0.82rem; color:var(--muted);">Total XP</div>
+            <div id="col-xp" style="font-size:1.6rem; font-weight:900; color:var(--primary);">0</div>
+          </div>
+          <div style="background:#fffbeb; padding:14px; border-radius:12px; text-align:center;">
+            <div style="font-size:0.82rem; color:var(--muted);">Total Koin</div>
+            <div id="col-coins" style="font-size:1.6rem; font-weight:900; color:#d97706;">0</div>
+          </div>
+          <div style="background:#f0fdf4; padding:14px; border-radius:12px; text-align:center;">
+            <div style="font-size:0.82rem; color:var(--muted);">Lencana Terbuka</div>
+            <div id="col-badges" style="font-size:1.6rem; font-weight:900; color:var(--success);">0 / 6</div>
+          </div>
+          <div style="background:#f8fafc; padding:14px; border-radius:12px; text-align:center;">
+            <div style="font-size:0.82rem; color:var(--muted);">Skor AKM Terbaik</div>
+            <div id="col-best-akm" style="font-size:1.6rem; font-weight:900; color:var(--text);">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎖️ Galeri Lencana (Badges)</h2>
+        </div>
+        <div class="grid-3" id="badges-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 Papan Peringkat Lokal (Perangkat Ini)</h2>
+          <button class="btn btn-outline btn-sm" id="btn-clear-lb">🗑️ Bersihkan Peringkat</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama Siswa</th>
+              <th>Skor AKM</th>
+              <th>Total XP</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: PANDUAN (TAHAP 1) ==================== -->
+    <section id="view-panduan" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📖 Panduan Penggunaan &amp; Tujuan Pembelajaran</h2>
+        </div>
+        <h3 style="font-size:1rem; margin-bottom:8px;">Tujuan Pembelajaran (TP)</h3>
+        <ul style="margin-left:20px; margin-bottom:16px; display:grid; gap:6px;">
+          <li><strong>TP 1:</strong> Menentukan alat ukur panjang dan satuan baku yang tepat sesuai benda yang diukur.</li>
+          <li><strong>TP 2:</strong> Mengonversi satuan panjang baku (km, hm, dam, m, dm, cm, mm) dengan tepat.</li>
+          <li><strong>TP 3:</strong> Menyelesaikan masalah kontekstual sehari-hari yang melibatkan operasi hitung panjang.</li>
+        </ul>
+        <h3 style="font-size:1rem; margin-bottom:8px;">Alur Belajar Disarankan</h3>
+        <ol style="margin-left:20px; margin-bottom:16px; display:grid; gap:6px;">
+          <li>Pelajari tangga satuan &amp; alat ukur di menu <strong>Materi</strong>.</li>
+          <li>Berlatih membaca penggaris dan konversi cepat di <strong>Arena Aktivitas</strong>.</li>
+          <li>Uji pemahaman bertingkat di <strong>Latihan Adaptif</strong>.</li>
+          <li>Ikuti <strong>Asesmen AKM</strong> untuk mendapatkan nilai, rekap CSV, dan Sertifikat Digital.</li>
+        </ol>
+        <div style="border-top:1px solid var(--border); padding-top:14px;">
+          <button class="btn btn-danger btn-sm" id="btn-reset-all">⚠️ Reset Semua Progres Belajar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Lab Ukur: Pengukuran Panjang • 100% Offline Single HTML (Vanilla CSS &amp; JS)
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       STATE & LOCALSTORAGE MANAGEMENT
+    ========================================================= */
+    const STORAGE_KEY = "lab_ukur_panjang_v3";
+    const defaultState = {
+      studentName: "Siswa Hebat",
+      xp: 0,
+      coins: 0,
+      materiDone: false,
+      rulerSolved: 0,
+      convStreak: 0,
+      bestConvStreak: 0,
+      latihanSolved: [],
+      bestAkmScore: null,
+      badges: [],
+      leaderboard: []
+    };
+
+    let state = loadState();
+    let lastAsesmenReport = null;
+    let asesmenTimerInterval = null;
+    let asesmenSecondsLeft = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHUD();
+      renderKoleksi();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function addReward(xp, coins, reason) {
+      state.xp += xp;
+      state.coins += coins;
+      checkBadges();
+      saveState();
+      if (reason) showToast(`${reason} (+${xp} XP, +${coins} Koin)`);
+    }
+
+    function updateHUD() {
+      document.getElementById("hud-name").textContent = state.studentName;
+      document.getElementById("hud-xp").textContent = state.xp;
+      document.getElementById("hud-coins").textContent = state.coins;
+      const nameInput = document.getElementById("asesmen-student-name");
+      if (nameInput && !nameInput.value) nameInput.value = state.studentName;
+    }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.view);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("btn-edit-name").addEventListener("click", () => {
+      const nama = prompt("Masukkan nama siswa:", state.studentName);
+      if (nama && nama.trim()) {
+        state.studentName = nama.trim();
+        document.getElementById("asesmen-student-name").value = state.studentName;
+        saveState();
+        showToast("Nama siswa diperbarui!");
+      }
+    });
+
+    /* =========================================================
+       TAHAP 1: MATERI & KONVERTER
+    ========================================================= */
+    const UNITS = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
+
+    document.querySelectorAll(".ladder-step").forEach(step => {
+      step.addEventListener("click", () => {
+        document.querySelectorAll(".ladder-step").forEach(s => s.classList.remove("selected"));
+        step.classList.add("selected");
+        document.getElementById("conv-from").value = step.dataset.unit;
+        updateConverter();
+      });
+    });
+
+    function formatNum(n) {
+      return Number(n.toFixed(6)).toString().replace(".", ",");
+    }
+
+    function updateConverter() {
+      const val = parseFloat(document.getElementById("conv-val").value);
+      const from = document.getElementById("conv-from").value;
+      const to = document.getElementById("conv-to").value;
+      const resEl = document.getElementById("conv-result");
+      const stepEl = document.getElementById("conv-steps");
+
+      if (isNaN(val)) {
+        resEl.textContent = "Masukkan angka yang valid";
+        stepEl.textContent = "";
+        return;
+      }
+      const diff = UNITS.indexOf(to) - UNITS.indexOf(from);
+      const result = val * Math.pow(10, diff);
+      resEl.textContent = `${formatNum(val)} ${from} = ${formatNum(result)} ${to}`;
+      if (diff > 0) {
+        stepEl.textContent = `Turun ${diff} tangga → dikali ${Math.pow(10, diff).toLocaleString("id-ID")}.`;
+      } else if (diff < 0) {
+        stepEl.textContent = `Naik ${Math.abs(diff)} tangga → dibagi ${Math.pow(10, Math.abs(diff)).toLocaleString("id-ID")}.`;
+      } else {
+        stepEl.textContent = "Satuan sama, nilai tidak berubah.";
+      }
+    }
+
+    ["conv-val", "conv-from", "conv-to"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateConverter);
+    });
+
+    document.getElementById("btn-complete-materi").addEventListener("click", () => {
+      if (!state.materiDone) {
+        state.materiDone = true;
+        addReward(30, 15, "Materi selesai dipelajari!");
+      } else {
+        showToast("Materi sudah pernah ditandai selesai.");
+      }
+    });
+
+    /* =========================================================
+       TAHAP 2: ARENA AKTIVITAS (LAB PENGGARIS & KONVERSI CEPAT)
+    ========================================================= */
+    const RULER_ITEMS = [
+      { name: "Pensil Kayu", color: "#f59e0b" },
+      { name: "Spidol Papan", color: "#2563eb" },
+      { name: "Penghapus", color: "#ec4899" },
+      { name: "Krayon Hijau", color: "#16a34a" },
+      { name: "Pita Biru", color: "#0d9488" }
+    ];
+    let currentRuler = { name: "Pensil", start: 0, length: 6.5 };
+
+    function generateRulerChallenge() {
+      const item = RULER_ITEMS[Math.floor(Math.random() * RULER_ITEMS.length)];
+      const startOptions = [0, 0, 1, 2, 3];
+      const start = startOptions[Math.floor(Math.random() * startOptions.length)];
+      const length = (Math.floor(Math.random() * 14) + 5) / 2; // 2.5 to 9.0 cm
+      currentRuler = { name: item.name, color: item.color, start, length };
+
+      document.getElementById("ruler-item-name").textContent = item.name;
+      document.getElementById("ruler-answer").value = "";
+      const fb = document.getElementById("ruler-feedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      const pxPerCm = 36;
+      const offsetX = 24;
+      const objX = offsetX + start * pxPerCm;
+      const objW = length * pxPerCm;
+
+      let ticks = "";
+      for (let i = 0; i <= 150; i++) {
+        const x = offsetX + (i / 10) * pxPerCm;
+        const isCm = i % 10 === 0;
+        const isHalf = i % 5 === 0 && !isCm;
+        const h = isCm ? 24 : isHalf ? 16 : 10;
+        ticks += `<line x1="${x}" y1="70" x2="${x}" y2="${70 + h}" stroke="#334155" stroke-width="${isCm ? 1.8 : 1}" />`;
+        if (isCm) {
+          ticks += `<text x="${x}" y="112" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">${i / 10}</text>`;
+        }
+      }
+
+      document.getElementById("ruler-svg-container").innerHTML = `
+        <svg width="590" height="130" viewBox="0 0 590 130" style="display:block; margin:0 auto;">
+          <!-- Garis bantu putus-putus -->
+          <line x1="${objX}" y1="22" x2="${objX}" y2="70" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5" />
+          <line x1="${objX + objW}" y1="22" x2="${objX + objW}" y2="70" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5" />
+          <!-- Benda -->
+          <rect x="${objX}" y="22" width="${objW}" height="28" rx="6" fill="${item.color}" />
+          <text x="${objX + objW / 2}" y="41" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">${item.name}</text>
+          <!-- Penggaris -->
+          <rect x="10" y="70" width="570" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          ${ticks}
+          <text x="562" y="112" font-size="11" font-weight="700" fill="#92400e">cm</text>
+        </svg>
+      `;
+    }
+
+    document.getElementById("btn-new-ruler").addEventListener("click", generateRulerChallenge);
+    document.getElementById("btn-check-ruler").addEventListener("click", () => {
+      const ans = parseFloat(document.getElementById("ruler-answer").value);
+      const fb = document.getElementById("ruler-feedback");
+      if (isNaN(ans)) {
+        fb.className = "feedback-box show err";
+        fb.textContent = "Masukkan angka hasil pengukuran terlebih dahulu.";
+        return;
+      }
+      if (Math.abs(ans - currentRuler.length) < 0.01) {
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>Tepat sekali!</strong> Ujung kanan (${currentRuler.start + currentRuler.length} cm) − ujung kiri (${currentRuler.start} cm) = <strong>${formatNum(currentRuler.length)} cm</strong>.`;
+        state.rulerSolved += 1;
+        addReward(15, 10, "Pengukuran tepat!");
+      } else {
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>Belum tepat.</strong> Perhatikan ujung kiri berada di <strong>${currentRuler.start} cm</strong> dan ujung kanan di <strong>${currentRuler.start + currentRuler.length} cm</strong>. Coba kurangkan keduanya!`;
+      }
+    });
+
+    // Simulasi 2: Konversi Cepat
+    let currentConvQuiz = { val: 3, from: "m", to: "cm", ans: 300 };
+    const CONV_PAIRS = [
+      ["km", "m"], ["m", "cm"], ["cm", "mm"], ["m", "mm"], ["hm", "m"], ["dm", "cm"], ["cm", "m"], ["m", "km"]
+    ];
+
+    function generateConvQuiz() {
+      const [from, to] = CONV_PAIRS[Math.floor(Math.random() * CONV_PAIRS.length)];
+      const diff = UNITS.indexOf(to) - UNITS.indexOf(from);
+      const val = diff > 0 ? (Math.floor(Math.random() * 15) + 1) / 2 : (Math.floor(Math.random() * 9) + 1) * Math.pow(10, Math.abs(diff));
+      const ans = Number((val * Math.pow(10, diff)).toFixed(4));
+      currentConvQuiz = { val, from, to, ans, diff };
+      document.getElementById("conv-quiz-prompt").textContent = `${formatNum(val)} ${from} = ... ${to}`;
+      document.getElementById("conv-quiz-input").value = "";
+      const fb = document.getElementById("conv-quiz-feedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+    }
+
+    document.getElementById("btn-next-conv-quiz").addEventListener("click", generateConvQuiz);
+    document.getElementById("btn-check-conv-quiz").addEventListener("click", () => {
+      const userVal = parseFloat(document.getElementById("conv-quiz-input").value);
+      const fb = document.getElementById("conv-quiz-feedback");
+      if (isNaN(userVal)) {
+        fb.className = "feedback-box show err";
+        fb.textContent = "Ketik angka jawabanmu dulu ya.";
+        return;
+      }
+      if (Math.abs(userVal - currentConvQuiz.ans) < 0.001) {
+        state.convStreak += 1;
+        if (state.convStreak > state.bestConvStreak) state.bestConvStreak = state.convStreak;
+        document.getElementById("conv-streak").textContent = state.convStreak;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>Benar!</strong> ${formatNum(currentConvQuiz.val)} ${currentConvQuiz.from} = <strong>${formatNum(currentConvQuiz.ans)} ${currentConvQuiz.to}</strong>.`;
+        addReward(10, 5, "Konversi benar!");
+        setTimeout(generateConvQuiz, 1200);
+      } else {
+        state.convStreak = 0;
+        document.getElementById("conv-streak").textContent = 0;
+        const arah = currentConvQuiz.diff > 0 ? `turun ${currentConvQuiz.diff} tangga (×${Math.pow(10, currentConvQuiz.diff)})` : `naik ${Math.abs(currentConvQuiz.diff)} tangga (÷${Math.pow(10, Math.abs(currentConvQuiz.diff))})`;
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>Kurang tepat.</strong> Dari ${currentConvQuiz.from} ke ${currentConvQuiz.to} berarti ${arah}. Coba hitung lagi!`;
+        saveState();
+      }
+    });
+
+    /* =========================================================
+       TAHAP 3 (BAGIAN 1): LATIHAN SOAL ADAPTIF (5 SOAL)
+    ========================================================= */
+    const LATIHAN_DATA = [
+      {
+        id: "L1",
+        level: "Mudah",
+        tagClass: "tag-mudah",
+        xp: 20,
+        coins: 10,
+        question: "Panjang sebuah meja belajar adalah 1,5 m. Jika dinyatakan dalam sentimeter (cm), berapa panjang meja tersebut?",
+        options: ["15 cm", "150 cm", "1.500 cm", "0,15 cm"],
+        answer: 1,
+        steps: [
+          "Langkah 1: Cek tangga satuan dari m ke cm → turun 2 tangga.",
+          "Langkah 2: Karena turun 2 tangga, kalikan dengan 100.",
+          "Langkah 3: 1,5 × 100 = 150 cm."
+        ]
+      },
+      {
+        id: "L2",
+        level: "Mudah",
+        tagClass: "tag-mudah",
+        xp: 20,
+        coins: 10,
+        question: "Rani mengukur panjang pensil dengan penggaris patah. Ujung kiri pensil tepat di angka 3 cm dan ujung kanannya di angka 14,5 cm. Berapa panjang pensil Rani?",
+        options: ["17,5 cm", "14,5 cm", "11,5 cm", "10,5 cm"],
+        answer: 2,
+        steps: [
+          "Langkah 1: Catat posisi ujung kanan = 14,5 cm dan ujung kiri = 3 cm.",
+          "Langkah 2: Panjang benda = posisi akhir − posisi awal.",
+          "Langkah 3: 14,5 cm − 3 cm = 11,5 cm."
+        ]
+      },
+      {
+        id: "L3",
+        level: "Sedang",
+        tagClass: "tag-sedang",
+        xp: 30,
+        coins: 15,
+        question: "Ibu membeli pita merah sepanjang 2 m lebih 35 cm, dan pita biru sepanjang 165 cm. Berapa total panjang kedua pita Ibu dalam satuan meter (m)?",
+        options: ["3 m", "4 m", "4,5 m", "40 m"],
+        answer: 1,
+        steps: [
+          "Langkah 1: Ubah semua ke cm. Pita merah = 200 cm + 35 cm = 235 cm.",
+          "Langkah 2: Jumlahkan kedua pita = 235 cm + 165 cm = 400 cm.",
+          "Langkah 3: Ubah ke meter (naik 2 tangga, dibagi 100) → 400 ÷ 100 = 4 m."
+        ]
+      },
+      {
+        id: "L4",
+        level: "Sedang",
+        tagClass: "tag-sedang",
+        xp: 30,
+        coins: 15,
+        question: "Sebatang bambu panjangnya 3,2 m. Ayah memotong bambu itu sepanjang 140 cm untuk membuat layangan. Berapa cm sisa bambu Ayah sekarang?",
+        options: ["180 cm", "220 cm", "160 cm", "1,8 cm"],
+        answer: 0,
+        steps: [
+          "Langkah 1: Ubah panjang awal bambu ke cm → 3,2 m × 100 = 320 cm.",
+          "Langkah 2: Kurangkan dengan bagian yang dipotong → 320 cm − 140 cm = 180 cm."
+        ]
+      },
+      {
+        id: "L5",
+        level: "HOTS",
+        tagClass: "tag-hots",
+        xp: 45,
+        coins: 25,
+        question: "Dari rumah ke sekolah ada dua rute. Rute A melewati pasar sejauh 1,2 km + 350 m. Rute B melewati taman sejauh 14 hm + 80 m. Rute mana yang lebih pendek dan berapa meter selisihnya?",
+        options: [
+          "Rute A lebih pendek 70 m",
+          "Rute B lebih pendek 70 m",
+          "Rute B lebih pendek 170 m",
+          "Kedua rute sama panjang"
+        ],
+        answer: 1,
+        steps: [
+          "Langkah 1: Hitung Rute A dalam meter → 1,2 km (1.200 m) + 350 m = 1.550 m.",
+          "Langkah 2: Hitung Rute B dalam meter → 14 hm (1.400 m) + 80 m = 1.480 m.",
+          "Langkah 3: Bandingkan → Rute B lebih pendek dengan selisih 1.550 − 1.480 = 70 m."
+        ]
+      }
+    ];
+
+    function renderLatihan() {
+      const container = document.getElementById("latihan-container");
+      container.innerHTML = "";
+      LATIHAN_DATA.forEach((q, idx) => {
+        const isSolved = state.latihanSolved.includes(q.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="tag ${q.tagClass}">${q.level}</span>
+              <strong>Soal ${idx + 1}</strong>
+              ${isSolved ? '<span class="tag tag-mudah">✅ Selesai</span>' : ""}
+            </div>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">Hadiah: +${q.xp} XP, +${q.coins} Koin</span>
+          </div>
+          <p style="font-weight:600; margin-bottom:10px;">${q.question}</p>
+          <div class="option-list" id="lat-opts-${q.id}">
+            ${q.options.map((opt, i) => `
+              <label class="option-item">
+                <input type="radio" name="lat-${q.id}" value="${i}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <button class="btn btn-primary btn-sm" data-lat-id="${q.id}">Periksa Jawaban</button>
+          <div class="feedback-box" id="lat-fb-${q.id}"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("button[data-lat-id]").forEach(btn => {
+        btn.addEventListener("click", () => checkLatihan(btn.dataset.latId));
+      });
+      updateLatihanProgress();
+    }
+
+    function checkLatihan(id) {
+      const q = LATIHAN_DATA.find(item => item.id === id);
+      const selected = document.querySelector(`input[name="lat-${id}"]:checked`);
+      const fb = document.getElementById(`lat-fb-${id}`);
+      if (!selected) {
+        fb.className = "feedback-box show err";
+        fb.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        return;
+      }
+      const chosen = parseInt(selected.value, 10);
+      if (chosen === q.answer) {
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>Hebat, jawabanmu benar! 🎉</strong><br>${q.steps.join("<br>")}`;
+        if (!state.latihanSolved.includes(q.id)) {
+          state.latihanSolved.push(q.id);
+          addReward(q.xp, q.coins, `Soal ${q.level} terselesaikan!`);
+          renderLatihan();
+        }
+      } else {
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>Belum tepat. Yuk pelajari langkahnya:</strong><ul style="margin:6px 0 0 18px;">${q.steps.map(s => `<li>${s}</li>`).join("")}</ul>`;
+      }
+    }
+
+    function updateLatihanProgress() {
+      const count = state.latihanSolved.length;
+      document.getElementById("latihan-progress-text").textContent = `${count} / ${LATIHAN_DATA.length}`;
+      document.getElementById("latihan-progress-bar").style.width = `${(count / LATIHAN_DATA.length) * 100}%`;
+    }
+
+    /* =========================================================
+       TAHAP 3 (BAGIAN 2): ASESMEN SUMATIF MODEL AKM (5 SOAL)
+    ========================================================= */
+    const ASESMEN_DATA = [
+      {
+        id: "A1",
+        type: "pg",
+        tp: "TP 2 & TP 3",
+        tpDesc: "Mengonversi satuan panjang dan menghitung selisih data.",
+        stimulus: `
+          <strong>Stimulus 1 — Hasil Lomba Lompat Jauh Kelas IV</strong>
+          <table class="data-table">
+            <thead><tr><th>Nama Siswa</th><th>Jarak Lompatan</th></tr></thead>
+            <tbody>
+              <tr><td>Budi</td><td>2 m lebih 45 cm</td></tr>
+              <tr><td>Siti</td><td>260 cm</td></tr>
+              <tr><td>Andi</td><td>2,35 m</td></tr>
+              <tr><td>Lina</td><td>24 dm</td></tr>
+            </tbody>
+          </table>
+        `,
+        question: "Berdasarkan tabel di atas, berapakah selisih jarak antara lompatan terjauh dan lompatan terdekat?",
+        options: ["15 cm", "20 cm", "25 cm", "35 cm"],
+        answer: 2 // Siti 260 cm - Andi 235 cm = 25 cm
+      },
+      {
+        id: "A2",
+        type: "pgk",
+        tp: "TP 2",
+        tpDesc: "Membandingkan dan mengonversi berbagai satuan panjang baku.",
+        stimulus: `
+          <strong>Stimulus 2 — Data Jarak Tempat di Sekitar Sekolah</strong>
+          <p style="margin-top:6px;">Diketahui jarak dari SD Nusantara ke beberapa lokasi:</p>
+          <ul style="margin-left:18px; margin-top:4px;">
+            <li>Ke Perpustakaan Daerah: <strong>1,5 km</strong></li>
+            <li>Ke Lapangan Olahraga: <strong>850 m</strong></li>
+            <li>Ke Puskesmas: <strong>12 hm</strong></li>
+          </ul>
+        `,
+        question: "Pilih <strong>SEMUA</strong> pernyataan yang BENAR berdasarkan data di atas! (Jawaban lebih dari satu)",
+        options: [
+          "Jarak ke Perpustakaan Daerah sama dengan 1.500 m.",
+          "Puskesmas lebih dekat ke sekolah daripada Lapangan Olahraga.",
+          "Jarak ke Puskesmas sama dengan 1.200 m.",
+          "Selisih jarak Perpustakaan Daerah dan Puskesmas adalah 300 m."
+        ],
+        answers: [0, 2, 3]
+      },
+      {
+        id: "A3",
+        type: "isian",
+        tp: "TP 3",
+        tpDesc: "Menyelesaikan masalah kontekstual pembagian panjang.",
+        stimulus: `
+          <strong>Stimulus 3 — Membuat Rak Buku Kayu</strong>
+          <p style="margin-top:6px;">Pak Dimas memiliki sebilah papan kayu sepanjang <strong>2,4 m</strong>. Papan tersebut akan dipotong menjadi <strong>4 bagian sama panjang</strong> untuk membuat rak buku kelas.</p>
+        `,
+        question: "Berapa <strong>cm</strong> panjang setiap potongan papan kayu tersebut? (Tuliskan angkanya saja)",
+        answer: 60
+      },
+      {
+        id: "A4",
+        type: "pg",
+        tp: "TP 2 & TP 3",
+        tpDesc: "Menjumlahkan satuan panjang berbeda dalam soal cerita.",
+        stimulus: `
+          <strong>Stimulus 4 — Lomba Lari Estafet</strong>
+          <p style="margin-top:6px;">Dalam lomba lari estafet, 4 pelari menempuh jarak berturut-turut: Pelari 1 sejauh <strong>400 m</strong>, Pelari 2 sejauh <strong>50 dam</strong>, Pelari 3 sejauh <strong>6 hm</strong>, dan Pelari 4 sejauh <strong>500 m</strong>.</p>
+        `,
+        question: "Berapa total jarak yang ditempuh tim estafet tersebut dalam satuan kilometer (km)?",
+        options: ["1,5 km", "2 km", "2,5 km", "20 km"],
+        answer: 1 // 400 + 500 + 600 + 500 = 2000 m = 2 km
+      },
+      {
+        id: "A5",
+        type: "pgk",
+        tp: "TP 1",
+        tpDesc: "Memilih alat ukur dan satuan panjang yang tepat sesuai objek.",
+        stimulus: `
+          <strong>Stimulus 5 — Memilih Alat Ukur yang Tepat</strong>
+          <p style="margin-top:6px;">Kelompok belajar Dika mendapat tugas mengukur beberapa benda di sekitar sekolah dengan alat ukur yang paling sesuai.</p>
+        `,
+        question: "Pilih <strong>SEMUA</strong> pasangan objek dan alat ukur yang PALING TEPAT! (Jawaban lebih dari satu)",
+        options: [
+          "Mengukur panjang lapangan upacara menggunakan meteran gulung (rol).",
+          "Mengukur diameter kelereng menggunakan meteran pita.",
+          "Mengukur panjang buku tulis menggunakan penggaris (mistar).",
+          "Mengukur lingkar pinggang untuk seragam menggunakan meteran pita."
+        ],
+        answers: [0, 2, 3]
+      }
+    ];
+
+    function renderAsesmenQuestions() {
+      const wrap = document.getElementById("asesmen-questions-wrap");
+      wrap.innerHTML = "";
+      ASESMEN_DATA.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const typeLabel = q.type === "pg" ? "Pilihan Ganda" : q.type === "pgk" ? "PG Kompleks" : "Isian Singkat";
+        let inputHtml = "";
+
+        if (q.type === "pg") {
+          inputHtml = `<div class="option-list">${q.options.map((opt, i) => `
+            <label class="option-item">
+              <input type="radio" name="akm-${q.id}" value="${i}" />
+              <span>${opt}</span>
+            </label>
+          `).join("")}</div>`;
+        } else if (q.type === "pgk") {
+          inputHtml = `<div class="option-list">${q.options.map((opt, i) => `
+            <label class="option-item">
+              <input type="checkbox" name="akm-${q.id}" value="${i}" />
+              <span>${opt}</span>
+            </label>
+          `).join("")}</div>`;
+        } else {
+          inputHtml = `
+            <div style="max-width:260px; margin-top:10px;">
+              <input type="number" id="akm-input-${q.id}" placeholder="Ketik angka..." />
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-header">
+            <strong>Soal ${idx + 1}</strong>
+            <span class="tag tag-info">${typeLabel} • ${q.tp}</span>
+          </div>
+          <div class="stimulus-box">${q.stimulus}</div>
+          <p style="font-weight:700; margin-bottom:8px;">${q.question}</p>
+          ${inputHtml}
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-start-asesmen").addEventListener("click", () => {
+      const nameVal = document.getElementById("asesmen-student-name").value.trim();
+      if (nameVal) {
+        state.studentName = nameVal;
+        saveState();
+      }
+      renderAsesmenQuestions();
+      document.getElementById("asesmen-intro").style.display = "none";
+      document.getElementById("asesmen-result").style.display = "none";
+      document.getElementById("asesmen-quiz").style.display = "block";
+
+      clearInterval(asesmenTimerInterval);
+      asesmenSecondsLeft = parseInt(document.getElementById("asesmen-timer-select").value, 10);
+      const timerEl = document.getElementById("asesmen-timer-display");
+      if (asesmenSecondsLeft > 0) {
+        updateTimerDisplay();
+        asesmenTimerInterval = setInterval(() => {
+          asesmenSecondsLeft -= 1;
+          updateTimerDisplay();
+          if (asesmenSecondsLeft <= 0) {
+            clearInterval(asesmenTimerInterval);
+            showToast("Waktu habis! Jawaban dikumpulkan otomatis.");
+            gradeAsesmen();
+          }
+        }, 1000);
+      } else {
+        timerEl.textContent = "⏱️ Tanpa Timer";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function updateTimerDisplay() {
+      const m = Math.floor(asesmenSecondsLeft / 60);
+      const s = asesmenSecondsLeft % 60;
+      document.getElementById("asesmen-timer-display").textContent =
+        `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    document.getElementById("btn-submit-asesmen").addEventListener("click", () => {
+      if (confirm("Yakin ingin mengumpulkan semua jawaban Asesmen AKM?")) {
+        gradeAsesmen();
+      }
+    });
+
+    function gradeAsesmen() {
+      clearInterval(asesmenTimerInterval);
+      let totalScore = 0;
+      const details = [];
+      const tpStatus = { "TP 1": [], "TP 2": [], "TP 3": [] };
+
+      ASESMEN_DATA.forEach(q => {
+        let earned = 0;
+        let userAnsText = "-";
+
+        if (q.type === "pg") {
+          const sel = document.querySelector(`input[name="akm-${q.id}"]:checked`);
+          if (sel) {
+            const val = parseInt(sel.value, 10);
+            userAnsText = q.options[val];
+            if (val === q.answer) earned = 20;
+          }
+        } else if (q.type === "pgk") {
+          const checked = Array.from(document.querySelectorAll(`input[name="akm-${q.id}"]:checked`))
+            .map(el => parseInt(el.value, 10));
+          userAnsText = checked.length ? checked.map(i => `Opsi ${i + 1}`).join("; ") : "-";
+          const isExact = checked.length === q.answers.length && q.answers.every(a => checked.includes(a));
+          if (isExact) {
+            earned = 20;
+          } else {
+            // Skor parsial jika sebagian benar dan tidak ada yang salah
+            const correctCount = checked.filter(c => q.answers.includes(c)).length;
+            const wrongCount = checked.filter(c => !q.answers.includes(c)).length;
+            if (wrongCount === 0 && correctCount > 0) {
+              earned = Math.round((correctCount / q.answers.length) * 20);
+            }
+          }
+        } else if (q.type === "isian") {
+          const raw = document.getElementById(`akm-input-${q.id}`).value.trim();
+          userAnsText = raw || "-";
+          if (raw !== "" && Math.abs(parseFloat(raw) - q.answer) < 0.01) {
+            earned = 20;
+          }
+        }
+
+        totalScore += earned;
+        details.push({ id: q.id, tp: q.tp, earned, userAnsText });
+        if (q.tp.includes("TP 1")) tpStatus["TP 1"].push(earned >= 15);
+        if (q.tp.includes("TP 2")) tpStatus["TP 2"].push(earned >= 15);
+        if (q.tp.includes("TP 3")) tpStatus["TP 3"].push(earned >= 15);
+      });
+
+      const predikat = totalScore >= 90 ? "Sangat Baik" : totalScore >= 75 ? "Baik" : totalScore >= 60 ? "Cukup" : "Perlu Bimbingan";
+      const xpGain = Math.round(totalScore * 0.8);
+      const coinGain = Math.round(totalScore * 0.4);
+      const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+      if (state.bestAkmScore === null || totalScore > state.bestAkmScore) {
+        state.bestAkmScore = totalScore;
+      }
+
+      state.leaderboard.push({
+        name: state.studentName,
+        score: totalScore,
+        xp: state.xp + xpGain,
+        date: today
+      });
+      state.leaderboard.sort((a, b) => b.score - a.score || b.xp - a.xp);
+      state.leaderboard = state.leaderboard.slice(0, 10);
+
+      addReward(xpGain, coinGain, `Asesmen selesai! Skor: ${totalScore}`);
+
+      lastAsesmenReport = {
+        name: state.studentName,
+        date: today,
+        score: totalScore,
+        predikat,
+        details
+      };
+
+      // Render Hasil
+      document.getElementById("asesmen-quiz").style.display = "none";
+      document.getElementById("asesmen-result").style.display = "block";
+      document.getElementById("res-score").textContent = totalScore;
+      document.getElementById("res-predikat").textContent = predikat;
+      document.getElementById("res-reward").textContent = `+${xpGain} XP, +${coinGain} Koin`;
+
+      const tpDescriptions = {
+        "TP 1": "Menentukan alat ukur dan satuan panjang baku yang tepat",
+        "TP 2": "Mengonversi satuan panjang baku (km–mm)",
+        "TP 3": "Menyelesaikan masalah kontekstual pengukuran panjang"
+      };
+      document.getElementById("res-tp-body").innerHTML = Object.keys(tpStatus).map(tp => {
+        const passed = tpStatus[tp].every(Boolean);
+        return `
+          <tr>
+            <td><strong>${tp}</strong></td>
+            <td>${tpDescriptions[tp]}</td>
+            <td><span class="tag ${passed ? "tag-mudah" : "tag-hots"}">${passed ? "Tercapai" : "Perlu Penguatan"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Render Sertifikat
+      document.getElementById("cert-student-name").textContent = state.studentName;
+      document.getElementById("cert-score").textContent = totalScore;
+      document.getElementById("cert-predikat").textContent = predikat;
+      document.getElementById("cert-date").textContent = today;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btn-print-cert").addEventListener("click", () => window.print());
+
+    document.getElementById("btn-download-csv").addEventListener("click", () => {
+      if (!lastAsesmenReport) return;
+      const r = lastAsesmenReport;
+      let csv = "Nama Siswa,Tanggal,Skor Akhir,Predikat,Kode Soal,TP,Skor Soal,Jawaban Siswa\n";
+      r.details.forEach(d => {
+        const safeAns = `"${String(d.userAnsText).replace(/"/g, '""')}"`;
+        csv += `"${r.name}","${r.date}",${r.score},"${r.predikat}","${d.id}","${d.tp}",${d.earned},${safeAns}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_AKM_Panjang_${r.name.replace(/\s+/g, "_")}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Rekap CSV berhasil diunduh!");
+    });
+
+    document.getElementById("btn-retry-asesmen").addEventListener("click", () => {
+      document.getElementById("asesmen-result").style.display = "none";
+      document.getElementById("asesmen-intro").style.display = "block";
+    });
+
+    /* =========================================================
+       TAHAP 3 (BAGIAN 3): KOLEKSI LENCANA & PAPAN PERINGKAT
+    ========================================================= */
+    const BADGES_CATALOG = [
+      { id: "b_materi", emoji: "📘", title: "Penjelajah Materi", desc: "Menyelesaikan bacaan materi satuan panjang." },
+      { id: "b_ruler", emoji: "📏", title: "Ahli Penggaris", desc: "Menyelesaikan minimal 3 pengukuran di Lab Penggaris." },
+      { id: "b_conv", emoji: "⚡", title: "Master Konversi", desc: "Mencapai 3 jawaban benar beruntun di Konversi Cepat." },
+      { id: "b_latihan", emoji: "🎯", title: "Penakluk Latihan", desc: "Menyelesaikan seluruh 5 soal Latihan Adaptif." },
+      { id: "b_akm", emoji: "🏅", title: "Juara AKM", desc: "Meraih skor minimal 80 pada Asesmen Sumatif AKM." },
+      { id: "b_coin", emoji: "🪙", title: "Kolektor Koin", desc: "Mengumpulkan minimal 100 Koin dari aktivitas belajar." }
+    ];
+
+    function checkBadges() {
+      const unlock = (id) => {
+        if (!state.badges.includes(id)) {
+          state.badges.push(id);
+          const b = BADGES_CATALOG.find(x => x.id === id);
+          if (b) showToast(`Lencana Terbuka: ${b.emoji} ${b.title}!`);
+        }
+      };
+      if (state.materiDone) unlock("b_materi");
+      if (state.rulerSolved >= 3) unlock("b_ruler");
+      if (state.bestConvStreak >= 3) unlock("b_conv");
+      if (state.latihanSolved.length >= LATIHAN_DATA.length) unlock("b_latihan");
+      if (state.bestAkmScore !== null && state.bestAkmScore >= 80) unlock("b_akm");
+      if (state.coins >= 100) unlock("b_coin");
+    }
+
+    function renderKoleksi() {
+      document.getElementById("col-xp").textContent = state.xp;
+      document.getElementById("col-coins").textContent = state.coins;
+      document.getElementById("col-badges").textContent = `${state.badges.length} / ${BADGES_CATALOG.length}`;
+      document.getElementById("col-best-akm").textContent = state.bestAkmScore !== null ? state.bestAkmScore : "-";
+
+      const grid = document.getElementById("badges-grid");
+      grid.innerHTML = BADGES_CATALOG.map(b => {
+        const unlocked = state.badges.includes(b.id);
+        return `
+          <div class="badge-card ${unlocked ? "unlocked" : "locked"}">
+            <div class="badge-emoji">${b.emoji}</div>
+            <h3 style="font-size:0.95rem; margin-bottom:4px;">${b.title}</h3>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">${b.desc}</p>
+            <span class="tag ${unlocked ? "tag-mudah" : "tag-info"}">${unlocked ? "Terbuka" : "Terkunci"}</span>
+          </div>
+        `;
+      }).join("");
+
+      const lbBody = document.getElementById("leaderboard-body");
+      if (!state.leaderboard.length) {
+        lbBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada skor tercatat. Selesaikan Asesmen AKM untuk masuk papan peringkat!</td></tr>`;
+      } else {
+        lbBody.innerHTML = state.leaderboard.map((row, i) => `
+          <tr>
+            <td><strong>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</strong></td>
+            <td><strong>${row.name}</strong></td>
+            <td>${row.score}</td>
+            <td>${row.xp} XP</td>
+            <td>${row.date}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    document.getElementById("btn-clear-lb").addEventListener("click", () => {
+      if (confirm("Hapus semua data di papan peringkat lokal?")) {
+        state.leaderboard = [];
+        saveState();
+        showToast("Papan peringkat dibersihkan.");
+      }
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (confirm("Reset seluruh progres XP, Koin, Lencana, dan Peringkat?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { ...defaultState };
+        saveState();
+        renderLatihan();
+        showToast("Semua progres berhasil direset.");
+      }
+    });
+
+    /* =========================================================
+       INIT APP
+    ========================================================= */
+    updateHUD();
+    updateConverter();
+    generateRulerChallenge();
+    generateConvQuiz();
+    renderLatihan();
+    renderKoleksi();
+  </script>
+
+<!-- Tombol Home Otomatis Rumah Media Pembelajaran Interaktif -->
+<style>
+  #rmpi-auto-home-bar{position:fixed;bottom:14px;left:14px;z-index:999999;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif;}
+  #rmpi-auto-home-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#ffffff!important;font-weight:800;font-size:13px;text-decoration:none!important;border:2.5px solid #ffffff;box-shadow:0 6px 16px rgba(15,23,42,0.28);cursor:pointer;transition:transform 0.15s;}
+  #rmpi-auto-home-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  #rmpi-auto-author-tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.95);color:#1e293b;font-weight:800;font-size:11.5px;border:2px solid #fde047;box-shadow:0 4px 12px rgba(15,23,42,0.16);}
+  @media print{#rmpi-auto-home-bar{display:none!important;}}
+</style>
+<div id="rmpi-auto-home-bar" class="no-print">
+  <a id="rmpi-auto-home-btn" href="../index.html" onclick="if(window.parent&&window.parent!==window){window.parent.postMessage({type:'RMPI_KEMBALI_HOME'},'*');return false;}">🏠 Beranda Media</a>
+  <span id="rmpi-auto-author-tag">✍️ Retno Hayati • SDN Asemrowo II Surabaya</span>
+</div>
+</body>
+</html>
