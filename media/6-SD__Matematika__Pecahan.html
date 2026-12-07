@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Numerasi: Pecahan, Rasio & Skala Peta — SD Kelas 5</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA: TAMAN CERIA GLASSMORPHIC CANDY (KONTRAS TINGGI)
+       ========================================================================== */
+    :root {
+      --sky-top: #bae6fd;
+      --sky-mid: #e0f2fe;
+      --candy-pink: #f472b6;
+      --candy-pink-soft: #fce7f3;
+      --candy-yellow: #facc15;
+      --candy-yellow-soft: #fef9c3;
+      --candy-mint: #34d399;
+      --candy-mint-soft: #d1fae5;
+      --candy-blue: #38bdf8;
+      --candy-purple: #a78bfa;
+      --candy-purple-soft: #ede9fe;
+      --candy-orange: #fb923c;
+      --candy-orange-soft: #ffedd5;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-bg-strong: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 12px 32px rgba(14, 116, 144, 0.14);
+      --card-shadow-hover: 0 18px 36px rgba(14, 116, 144, 0.22);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --font-main: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--sky-top) 0%, var(--sky-mid) 38%, var(--candy-yellow-soft) 72%, var(--candy-pink-soft) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       2. LATAR BELAKANG BERGERAK HALUS (AWAN CSS + KANVAS PARTIKEL RINGAN)
+       ========================================================================== */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #bg-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.65;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      filter: blur(0.5px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.12);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 170px;
+      height: 52px;
+      top: 9%;
+      left: -180px;
+      animation: driftCloud 46s linear infinite;
+    }
+    .cloud-1::before { width: 76px; height: 76px; top: -36px; left: 26px; }
+    .cloud-1::after { width: 58px; height: 58px; top: -22px; right: 26px; }
+
+    .cloud-2 {
+      width: 220px;
+      height: 64px;
+      top: 26%;
+      left: -240px;
+      opacity: 0.65;
+      animation: driftCloud 64s linear infinite;
+      animation-delay: -18s;
+    }
+    .cloud-2::before { width: 96px; height: 96px; top: -44px; left: 36px; }
+    .cloud-2::after { width: 72px; height: 72px; top: -28px; right: 32px; }
+
+    .cloud-3 {
+      width: 150px;
+      height: 46px;
+      top: 68%;
+      left: -170px;
+      opacity: 0.55;
+      animation: driftCloud 54s linear infinite;
+      animation-delay: -32s;
+    }
+    .cloud-3::before { width: 64px; height: 64px; top: -30px; left: 22px; }
+    .cloud-3::after { width: 48px; height: 48px; top: -18px; right: 20px; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 320px)); }
+    }
+
+    /* ==========================================================================
+       3. HUD GAMIFIKASI PERMANEN (STICKY TOP BAR)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px 56px;
+    }
+
+    .hud-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 22px;
+    }
+
+    .hud-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 220px;
+    }
+
+    .avatar-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(56, 189, 248, 0.35);
+      border: 2px solid #fff;
+    }
+
+    .name-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .name-input-wrap label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .name-input {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 200px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+      background: #fff;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 2px solid rgba(15, 23, 42, 0.08);
+      background: #fff;
+    }
+
+    .stat-level {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      color: #4c1d95;
+      border-color: #c4b5fd;
+    }
+
+    .stat-xp {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 132px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+    }
+
+    .xp-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 8px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-coins {
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      color: #713f12;
+      border-color: #eab308;
+    }
+
+    .stat-progress {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      color: #065f46;
+      border-color: #34d399;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .icon-btn.home-btn {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border-color: #0369a1;
+    }
+
+    .icon-btn.home-btn:hover {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+    }
+
+    .icon-btn.muted {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    /* ==========================================================================
+       4. SPA VIEW CONTAINER & HERO BERANDA
+       ========================================================================== */
+    .spa-view {
+      display: none;
+      animation: fadeSlideIn 0.32s ease-out;
+    }
+
+    .spa-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--glass-shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: #fce7f3;
+      color: #9d174d;
+      font-weight: 800;
+      font-size: 0.82rem;
+      border: 2px solid #f9a8d4;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: #0369a1;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text-secondary);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #e0f2fe, #fef9c3);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 2px solid #fff;
+      box-shadow: inset 0 2px 10px rgba(14, 165, 233, 0.12);
+    }
+
+    /* ==========================================================================
+       5. KARTU MISI GAME (6 MENU UTAMA)
+       ========================================================================== */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s, border-color 0.22s;
+      overflow: hidden;
+    }
+
+    .mission-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: var(--accent, #38bdf8);
+    }
+
+    .mission-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent, #0284c7);
+    }
+
+    .mission-card:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    .mission-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mission-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      background: var(--accent-soft, #e0f2fe);
+      border: 2px solid var(--accent, #38bdf8);
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-badge.pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .status-badge.done {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #10b981;
+    }
+
+    .status-badge.stage-tag {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .mission-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .mission-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .mission-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1.5px dashed #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    /* ==========================================================================
+       6. KOMPONEN UMUM SUB-HALAMAN (PANEL, TAB, TOMBOL, KARTU MATERI)
+       ========================================================================== */
+    .view-panel {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .view-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .view-header h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      color: var(--text-primary);
+    }
+
+    .view-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    /* Tab Navigasi Materi */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: #38bdf8;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border-color: #0369a1;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Konten Kartu Materi */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .concept-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .concept-card.pink { border-top: 6px solid var(--candy-pink); }
+    .concept-card.blue { border-top: 6px solid var(--candy-blue); }
+    .concept-card.mint { border-top: 6px solid var(--candy-mint); }
+    .concept-card.yellow { border-top: 6px solid var(--candy-yellow); }
+
+    .concept-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .concept-card p {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .formula-box {
+      background: #f0f9ff;
+      border: 2px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-weight: 800;
+      color: #0c4a6e;
+      text-align: center;
+      font-size: 0.98rem;
+    }
+
+    .tip-box {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #713f12;
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .styled-list {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .styled-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Simulasi SVG Interaktif */
+    .sim-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.08);
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sim-header h3 {
+      font-size: 1.12rem;
+      color: #0c4a6e;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-stage {
+      background: linear-gradient(145deg, #f8fafc, #e0f2fe);
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 210px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      gap: 10px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.94);
+    }
+
+    .readout-card {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #14532d;
+      font-size: 0.95rem;
+    }
+
+    .scale-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scale-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .scale-pill.active {
+      background: #f472b6;
+      border-color: #db2777;
+      color: #fff;
+    }
+
+    /* Contoh Kasus & Pembahasan Bertahap */
+    .case-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .case-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .step-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-trigger:hover {
+      background: #e0f2fe;
+    }
+
+    .step-body {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1.5px solid #e2e8f0;
+      color: var(--text-secondary);
+      background: #fff;
+    }
+
+    .step-item.open .step-body {
+      display: block;
+    }
+
+    .step-item.open .step-arrow {
+      transform: rotate(180deg);
+    }
+
+    .step-arrow {
+      transition: transform 0.2s;
+      font-size: 0.85rem;
+    }
+
+    /* Tombol Aksi Utama */
+    .cta-bar {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #fef9c3, #fce7f3);
+      border: 2px solid #f9a8d4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.3);
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.38);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Panduan & Tabel Reward */
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .guide-step-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #fb923c);
+      color: #fff;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .reward-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .reward-table th,
+    .reward-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .reward-table th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 800;
+    }
+
+    /* Placeholder Modular Tahap 2 & 3 */
+    .placeholder-box {
+      text-align: center;
+      padding: 46px 24px;
+      background: linear-gradient(145deg, #f8fafc, #e0f2fe);
+      border: 3px dashed #38bdf8;
+      border-radius: var(--radius-xl);
+      color: var(--text-secondary);
+    }
+
+    .placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .placeholder-box h3 {
+      color: #0c4a6e;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    /* Toast Notifikasi Gamifikasi */
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      border-left: 5px solid #38bdf8;
+      animation: toastIn 0.28s ease-out;
+      max-width: 320px;
+    }
+
+    .toast.success { border-left-color: #34d399; }
+    .toast.gold { border-left-color: #facc15; }
+    .toast.badge { border-left-color: #f472b6; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsif Layar HP & Proyektor */
+    @media (max-width: 820px) {
+      .hero-card,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud-bar {
+        padding: 10px 12px;
+      }
+      .view-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       LATAR BELAKANG ANIMASI HALUS (AWAN + PARTIKEL KANVAS)
+       ====================================================================== -->
+  <div class="bg-scene" aria-hidden="true">
+    <canvas id="bg-particles"></canvas>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ====================================================================
+         HUD GAMIFIKASI PERMANEN
+         ==================================================================== -->
+    <header class="hud-bar" role="banner">
+      <div class="hud-profile">
+        <div class="avatar-badge" id="hud-avatar" aria-hidden="true">P</div>
+        <div class="name-input-wrap">
+          <label for="student-name-input">Nama Penjelajah</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="name-input"
+            placeholder="Ketik namamu..."
+            maxlength="24"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-live="polite">
+        <div class="stat-pill stat-level" title="Level Penjelajah">
+          <span>⭐</span>
+          <span id="hud-level">Lv. 1</span>
+        </div>
+
+        <div class="stat-xp" title="Pengalaman (XP) menuju level berikutnya">
+          <div class="xp-top">
+            <span>XP</span>
+            <span id="hud-xp-text">0 / 100</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" id="hud-xp-fill"></div>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-coins" title="Koin Virtual">
+          <span>🪙</span>
+          <span id="hud-coins">0</span>
+        </div>
+
+        <div class="stat-pill stat-progress" title="Progres Misi Selesai">
+          <span>🗺️</span>
+          <span id="hud-progress">0/6 Misi</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn home-btn" id="btn-home" style="display:none;" aria-label="Kembali ke Beranda">
+          🏠 Beranda
+        </button>
+        <button type="button" class="icon-btn" id="btn-mute" aria-pressed="false" aria-label="Aktifkan atau matikan suara">
+          🔊 Suara
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         VIEW 0: BERANDA & KARTU MISI GAME (6 MENU UTAMA)
+         ==================================================================== -->
+    <main id="view-home" class="spa-view active">
+      <section class="hero-card">
+        <div>
+          <div class="hero-chip">✨ SD Kelas 5 (Fase C) • Matematika &amp; IPAS Numerasi</div>
+          <h1 class="hero-title">Petualangan <span>Pecahan, Rasio &amp; Skala Peta</span></h1>
+          <p class="hero-desc">
+            Selamat datang di Taman Numerasi! Ayo berbelanja cerdas di pasar tradisional, merancang denah rumah impian, dan menjelajahi pulau harta karun sambil mengumpulkan XP, koin, dan lencana juara.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">🛒 Pasar Tradisional</span>
+            <span class="hero-tag">🏡 Desain Denah Rumah</span>
+            <span class="hero-tag">🏝️ Misi Penjelajahan Pulau</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Ilustrasi SVG Tema Petualangan Numerasi -->
+          <svg viewBox="0 0 320 200" width="100%" height="auto">
+            <defs>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+              <linearGradient id="islandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#fb923c" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="132" width="320" height="68" rx="14" fill="url(#seaGrad)" />
+            <ellipse cx="165" cy="140" rx="115" ry="34" fill="url(#islandGrad)" />
+            <ellipse cx="165" cy="134" rx="88" ry="22" fill="#4ade80" />
+            <!-- Rumah Denah -->
+            <rect x="108" y="88" width="46" height="38" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2.5" />
+            <polygon points="102,90 131,64 160,90" fill="#f472b6" stroke="#0f172a" stroke-width="2.5" />
+            <rect x="124" y="104" width="14" height="22" rx="2" fill="#fb923c" />
+            <!-- Bendera Peta -->
+            <line x1="215" y1="70" x2="215" y2="128" stroke="#713f12" stroke-width="4" stroke-linecap="round" />
+            <polygon points="215,72 252,84 215,96" fill="#facc15" stroke="#b45309" stroke-width="2" />
+            <!-- Jalur Putus-putus Skala -->
+            <path d="M 132 132 Q 175 152 215 128" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="6 6" />
+            <!-- Lencana Pecahan & Rasio Melayang -->
+            <g transform="translate(26, 20)">
+              <rect width="68" height="36" rx="12" fill="#fff" stroke="#38bdf8" stroke-width="2.5" />
+              <text x="34" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">3/4 = 6/8</text>
+            </g>
+            <g transform="translate(216, 18)">
+              <rect width="84" height="36" rx="12" fill="#fff" stroke="#f472b6" stroke-width="2.5" />
+              <text x="42" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#be185d">1 : 100</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <h2>🎮 Pilih Kartu Misi Petualanganmu</h2>
+        <span style="font-size:0.9rem; font-weight:700; color:#334155;">Klik kartu mana saja untuk memulai</span>
+      </div>
+
+      <section class="mission-grid" aria-label="Menu Utama Petualangan">
+        <!-- Kartu 1: Materi Ajar -->
+        <button type="button" class="mission-card" data-target="view-materi" style="--accent:#38bdf8; --accent-soft:#e0f2fe;">
+          <div class="mission-top">
+            <div class="mission-icon">📚</div>
+            <span class="status-badge pending" id="badge-status-materi">Belum</span>
+          </div>
+          <h3>1. Materi Ajar Interaktif</h3>
+          <p>Pelajari konsep pecahan, rasio, dan skala peta dengan simulasi SVG hidup, contoh pasar tradisional, dan langkah pembahasan lengkap.</p>
+          <div class="mission-footer">
+            <span>Hadiah: +50 XP • +30 🪙</span>
+            <span>Buka Misi →</span>
+          </div>
+        </button>
+
+        <!-- Kartu 2: Panduan & Cara Main -->
+        <button type="button" class="mission-card" data-target="view-panduan" style="--accent:#f472b6; --accent-soft:#fce7f3;">
+          <div class="mission-top">
+            <div class="mission-icon">🧭</div>
+            <span class="status-badge pending" id="badge-status-panduan">Belum</span>
+          </div>
+          <h3>2. Panduan &amp; Cara Main</h3>
+          <p>Kenali peta petualangan, cara mengumpulkan XP, koin virtual, kenaikan level, serta daftar lencana penjelajah numerasi.</p>
+          <div class="mission-footer">
+            <span>Hadiah: +15 XP • +10 🪙</span>
+            <span>Buka Panduan →</span>
+          </div>
+        </button>
+
+        <!-- Kartu 3: Arena Aktivitas LKPD -->
+        <button type="button" class="mission-card" data-target="view-aktivitas" style="--accent:#34d399; --accent-soft:#d1fae5;">
+          <div class="mission-top">
+            <div class="mission-icon">🧩</div>
+            <span class="status-badge stage-tag" id="badge-status-aktivitas">Tahap 2</span>
+          </div>
+          <h3>3. Arena Aktivitas LKPD</h3>
+          <p>Selesaikan misi praktik interaktif: menimbang belanjaan pasar, menyusun denah rumah berskala, dan memetakan rute pulau.</p>
+          <div class="mission-footer">
+            <span>Wadah Siap Tahap 2</span>
+            <span>Lihat Arena →</span>
+          </div>
+        </button>
+
+        <!-- Kartu 4: Latihan Adaptif -->
+        <button type="button" class="mission-card" data-target="view-latihan" style="--accent:#fb923c; --accent-soft:#ffedd5;">
+          <div class="mission-top">
+            <div class="mission-icon">⚡</div>
+            <span class="status-badge stage-tag" id="badge-status-latihan">Tahap 3</span>
+          </div>
+          <h3>4. Latihan Adaptif</h3>
+          <p>Uji ketangkasan berhitung pecahan, rasio, dan skala peta dengan tingkat kesulitan yang menyesuaikan kemampuanmu.</p>
+          <div class="mission-footer">
+            <span>Wadah Siap Tahap 3</span>
+            <span>Lihat Latihan →</span>
+          </div>
+        </button>
+
+        <!-- Kartu 5: Asesmen Sumatif AKM -->
+        <button type="button" class="mission-card" data-target="view-asesmen" style="--accent:#a78bfa; --accent-soft:#ede9fe;">
+          <div class="mission-top">
+            <div class="mission-icon">🏆</div>
+            <span class="status-badge stage-tag" id="badge-status-asesmen">Tahap 3</span>
+          </div>
+          <h3>5. Asesmen Sumatif AKM</h3>
+          <p>Tantangan evaluasi akhir bergaya AKM Numerasi berbasis cerita kontekstual lengkap dengan analisis skor otomatis.</p>
+          <div class="mission-footer">
+            <span>Wadah Siap Tahap 3</span>
+            <span>Lihat Asesmen →</span>
+          </div>
+        </button>
+
+        <!-- Kartu 6: Ruang Koleksi & Skor -->
+        <button type="button" class="mission-card" data-target="view-koleksi" style="--accent:#eab308; --accent-soft:#fef9c3;">
+          <div class="mission-top">
+            <div class="mission-icon">🎖️</div>
+            <span class="status-badge stage-tag" id="badge-status-koleksi">Tahap 3</span>
+          </div>
+          <h3>6. Ruang Koleksi &amp; Skor</h3>
+          <p>Pamerkan koleksi lencana prestasimu, lihat riwayat skor terbaik, dan pantau papan peringkat penjelajah kelas.</p>
+          <div class="mission-footer">
+            <span>Wadah Siap Tahap 3</span>
+            <span>Lihat Koleksi →</span>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         VIEW 1: MATERI AJAR INTERAKTIF (DIISI PENUH DI TAHAP 1)
+         ==================================================================== -->
+    <section id="view-materi" class="spa-view" aria-labelledby="materi-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="materi-title">📚 Materi Ajar: Pecahan, Rasio &amp; Skala Peta</h2>
+            <p class="view-subtitle">Jelajahi keempat tab di bawah ini secara berurutan agar kamu siap menaklukkan seluruh misi!</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+
+        <!-- Navigasi Sub-Bab / Tab Interaktif -->
+        <div class="tab-bar" role="tablist" aria-label="Sub-bab Materi Ajar">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-konsep">1. Konsep Inti</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-svg">2. Ilustrasi SVG Dinamis</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-kasus">3. Contoh Kasus Nyata</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pembahasan">4. Pembahasan Bertahap</button>
+        </div>
+
+        <!-- TAB 1: KONSEP INTI -->
+        <div id="tab-konsep" class="tab-panel active" role="tabpanel">
+          <div class="concept-grid">
+            <!-- Konsep 1: Pecahan -->
+            <article class="concept-card pink">
+              <h3>🍰 A. Pecahan dalam Kehidupan Sehari-hari</h3>
+              <p>
+                <strong>Pecahan</strong> menyatakan bagian dari keseluruhan yang dibagi sama besar. Ditulis dalam bentuk <strong>a / b</strong>, dengan <strong>a</strong> sebagai <em>pembilang</em> (bagian yang diambil) dan <strong>b</strong> sebagai <em>penyebut</em> (jumlah seluruh potongan sama besar, b ≠ 0).
+              </p>
+              <div class="formula-box">
+                Pecahan Senilai: (a × k) / (b × k) = a / b
+              </div>
+              <ul class="styled-list">
+                <li><strong>Membandingkan Pecahan:</strong> Samakan penyebutnya terlebih dahulu (gunakan KPK), lalu bandingkan pembilangnya. Contoh: 2/3 &gt; 3/5 karena 10/15 &gt; 9/15.</li>
+                <li><strong>Pecahan Campuran:</strong> Gabungan bilangan bulat dan pecahan, misalnya membeli <strong>1 ½ kg</strong> beras atau <strong>2 ¼ kg</strong> gula di pasar.</li>
+                <li><strong>Penjumlahan &amp; Pengurangan:</strong> Penyebut harus sama dulu sebelum pembilang dijumlahkan atau dikurangkan.</li>
+              </ul>
+              <div class="tip-box">
+                💡 <strong>Ingat Cepat:</strong> Semakin besar penyebut saat pembilangnya sama (misal 1/2 vs 1/8), semakin kecil ukuran setiap potongannya!
+              </div>
+            </article>
+
+            <!-- Konsep 2: Rasio -->
+            <article class="concept-card blue">
+              <h3>⚖️ B. Rasio (Perbandingan Dua Besaran)</h3>
+              <p>
+                <strong>Rasio</strong> adalah cara membandingkan dua nilai atau jumlah benda dengan satuan yang sejenis. Rasio ditulis menggunakan tanda titik dua <strong>(a : b)</strong> dan dibaca <em>"a berbanding b"</em>.
+              </p>
+              <div class="formula-box">
+                Rasio Sederhana = Bagi kedua bilangan dengan FPB-nya
+              </div>
+              <ul class="styled-list">
+                <li><strong>Urutan itu Penting!</strong> Rasio apel : jeruk = 2 : 3 <em>berbeda</em> dengan 3 : 2. Selalu perhatikan benda mana yang disebut lebih dulu.</li>
+                <li><strong>Rasio Senilai:</strong> Jika perbandingan sirup dan air adalah 1 : 4, maka untuk 2 gelas sirup dibutuhkan 8 gelas air (keduanya dikali 2).</li>
+                <li><strong>Mencari Nilai Bagian:</strong> Jika diketahui jumlah total dan rasio, bagi total dengan jumlah angka rasio untuk menemukan nilai 1 bagian.</li>
+              </ul>
+              <div class="tip-box">
+                💡 <strong>Contoh Pasar:</strong> Di lapak buah ada 6 mangga dan 9 jeruk. Karena FPB(6, 9) = 3, rasio paling sederhananya adalah <strong>2 : 3</strong>.
+              </div>
+            </article>
+
+            <!-- Konsep 3: Skala Peta & Denah -->
+            <article class="concept-card mint">
+              <h3>🗺️ C. Skala Peta &amp; Denah Bangunan</h3>
+              <p>
+                <strong>Skala</strong> adalah bentuk khusus dari rasio yang membandingkan <strong>Jarak pada Peta/Denah (JP)</strong> dengan <strong>Jarak Sebenarnya (JS)</strong> dalam satuan yang sama (biasanya sentimeter/cm).
+              </p>
+              <div class="formula-box">
+                Skala = JP : JS &nbsp;|&nbsp; JS = JP × Penyebut Skala &nbsp;|&nbsp; JP = JS ÷ Penyebut Skala
+              </div>
+              <ul class="styled-list">
+                <li><strong>Arti Skala 1 : 100:</strong> Setiap 1 cm pada denah rumah mewakili 100 cm (= 1 meter) panjang sebenarnya.</li>
+                <li><strong>Arti Skala 1 : 100.000:</strong> Setiap 1 cm pada peta pulau mewakili 100.000 cm (= 1 kilometer) jarak sebenarnya.</li>
+                <li><strong>Konversi Satuan Wajib Ingat:</strong><br/>1 meter (m) = <strong>100 cm</strong> &nbsp;•&nbsp; 1 kilometer (km) = <strong>100.000 cm</strong>.</li>
+              </ul>
+              <div class="tip-box">
+                💡 <strong>Trik Tangga Satuan:</strong> Dari cm ke meter hapus 2 nol (÷ 100). Dari cm ke kilometer hapus 5 nol (÷ 100.000).
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: ILUSTRASI SVG DINAMIS -->
+        <div id="tab-svg" class="tab-panel" role="tabpanel">
+          <p style="margin-bottom:16px; color:var(--text-secondary);">
+            Cobalah ubah tombol atau geser penanda pada 3 simulasi visual di bawah ini untuk melihat langsung hubungan angka dan gambarnya!
+          </p>
+
+          <!-- Simulasi SVG 1: Pecahan Kue Martabak Pasar -->
+          <div class="sim-box">
+            <div class="sim-header">
+              <h3>🥧 Simulasi 1: Pecahan Kue Martabak Pasar Tradisional</h3>
+              <span class="status-badge done">Interaktif</span>
+            </div>
+            <div class="sim-grid">
+              <div class="svg-stage" id="svg-fraction-stage">
+                <svg id="svg-fraction" viewBox="0 0 220 220" width="210" height="210" aria-label="Diagram lingkaran pecahan"></svg>
+              </div>
+              <div class="control-group">
+                <div class="stepper-row">
+                  <span><strong>Pembilang (Potongan Diambil)</strong></span>
+                  <div class="stepper-controls">
+                    <button type="button" class="mini-btn" id="frac-num-dec" aria-label="Kurangi pembilang">−</button>
+                    <strong id="frac-num-val" style="min-width:26px; text-align:center;">3</strong>
+                    <button type="button" class="mini-btn" id="frac-num-inc" aria-label="Tambah pembilang">+</button>
+                  </div>
+                </div>
+                <div class="stepper-row">
+                  <span><strong>Penyebut (Total Potongan)</strong></span>
+                  <div class="stepper-controls">
+                    <button type="button" class="mini-btn" id="frac-den-dec" aria-label="Kurangi penyebut">−</button>
+                    <strong id="frac-den-val" style="min-width:26px; text-align:center;">6</strong>
+                    <button type="button" class="mini-btn" id="frac-den-inc" aria-label="Tambah penyebut">+</button>
+                  </div>
+                </div>
+                <div class="readout-card" id="frac-readout">
+                  Memuat hasil pecahan...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi SVG 2: Rasio Keranjang Buah -->
+          <div class="sim-box">
+            <div class="sim-header">
+              <h3>🍎🍊 Simulasi 2: Rasio Keranjang Buah di Pasar</h3>
+              <span class="status-badge done">Interaktif</span>
+            </div>
+            <div class="sim-grid">
+              <div class="svg-stage" id="svg-ratio-stage">
+                <svg id="svg-ratio" viewBox="0 0 300 180" width="100%" height="180" aria-label="Ilustrasi rasio apel dan jeruk"></svg>
+              </div>
+              <div class="control-group">
+                <div class="stepper-row">
+                  <span><strong>🍎 Jumlah Apel</strong></span>
+                  <div class="stepper-controls">
+                    <button type="button" class="mini-btn" id="ratio-a-dec" aria-label="Kurangi apel">−</button>
+                    <strong id="ratio-a-val" style="min-width:26px; text-align:center;">4</strong>
+                    <button type="button" class="mini-btn" id="ratio-a-inc" aria-label="Tambah apel">+</button>
+                  </div>
+                </div>
+                <div class="stepper-row">
+                  <span><strong>🍊 Jumlah Jeruk</strong></span>
+                  <div class="stepper-controls">
+                    <button type="button" class="mini-btn" id="ratio-b-dec" aria-label="Kurangi jeruk">−</button>
+                    <strong id="ratio-b-val" style="min-width:26px; text-align:center;">6</strong>
+                    <button type="button" class="mini-btn" id="ratio-b-inc" aria-label="Tambah jeruk">+</button>
+                  </div>
+                </div>
+                <div class="readout-card" id="ratio-readout">
+                  Memuat hasil rasio...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi SVG 3: Skala Peta Penjelajahan Pulau (Pointer Events Drag) -->
+          <div class="sim-box">
+            <div class="sim-header">
+              <h3>🏝️ Simulasi 3: Penggaris Skala Peta Pulau &amp; Denah</h3>
+              <span class="status-badge done">Geser Pin Penjelajah!</span>
+            </div>
+            <div class="sim-grid">
+              <div class="svg-stage" id="svg-scale-stage" title="Seret pin penjelajah di peta">
+                <svg id="svg-scale" viewBox="0 0 340 190" width="100%" height="190" aria-label="Peta interaktif skala jarak">
+                  <rect x="0" y="0" width="340" height="190" rx="12" fill="#e0f2fe" />
+                  <!-- Pulau -->
+                  <path d="M24,132 Q90,72 180,96 T316,120 L316,174 L24,174 Z" fill="#bef264" stroke="#65a30d" stroke-width="2" />
+                  <!-- Grid Penggaris -->
+                  <line x1="40" y1="150" x2="300" y2="150" stroke="#0f172a" stroke-width="3" />
+                  <g id="scale-ticks"></g>
+                  <!-- Dermaga (Titik 0) -->
+                  <circle cx="40" cy="112" r="9" fill="#0284c7" stroke="#fff" stroke-width="2.5" />
+                  <text x="40" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">Dermaga</text>
+                  <!-- Garis Rute Dinamis -->
+                  <line id="scale-route-line" x1="40" y1="112" x2="170" y2="112" stroke="#f43f5e" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round" />
+                  <!-- Pin Penjelajah yang Bisa Diseret -->
+                  <g id="scale-drag-pin" style="cursor:grab;">
+                    <circle cx="170" cy="112" r="15" fill="#f472b6" stroke="#fff" stroke-width="3" />
+                    <text x="170" y="117" text-anchor="middle" font-size="14">🧭</text>
+                    <rect id="scale-pin-label-bg" x="142" y="64" width="56" height="24" rx="8" fill="#0f172a" />
+                    <text id="scale-pin-label" x="170" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">5 cm</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="control-group">
+                <div>
+                  <label for="scale-range" style="font-weight:800; font-size:0.9rem; display:block; margin-bottom:6px;">
+                    Jarak di Peta (JP): <span id="scale-cm-text" style="color:#0284c7;">5 cm</span> (bisa geser pin di peta atau slider)
+                  </label>
+                  <input type="range" id="scale-range" min="1" max="10" value="5" style="width:100%; accent-color:#0284c7;" />
+                </div>
+                <div>
+                  <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px;">Pilih Skala Peta / Denah:</div>
+                  <div class="scale-btn-row" id="scale-btn-group">
+                    <button type="button" class="scale-pill active" data-scale="100">1 : 100 (Denah Rumah)</button>
+                    <button type="button" class="scale-pill" data-scale="10000">1 : 10.000 (Peta Desa)</button>
+                    <button type="button" class="scale-pill" data-scale="100000">1 : 100.000 (Peta Pulau)</button>
+                  </div>
+                </div>
+                <div class="readout-card" id="scale-readout">
+                  Memuat perhitungan skala...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CONTOH KASUS NYATA -->
+        <div id="tab-kasus" class="tab-panel" role="tabpanel">
+          <div class="case-card">
+            <span class="case-badge" style="background:#fce7f3; color:#9d174d;">Kasus 1 • Pasar Tradisional (Pecahan)</span>
+            <h3>🛒 Misi Belanja Kue &amp; Bahan Masak Bersama Ibu</h3>
+            <p>
+              Pagi hari, Raka menemani Ibu ke Pasar Tradisional. Ibu membeli <strong>3/4 kg</strong> tepung terigu untuk membuat kue bolu dan <strong>1/2 kg</strong> tepung terigu tambahan untuk gorengan pisang. Saat sampai di rumah, Ibu menggunakan <strong>5/8 kg</strong> tepung untuk memanggang bolu pertama.
+            </p>
+            <p style="margin-top:8px; font-weight:800; color:#0c4a6e;">
+              Pertanyaan Masalah: Berapa kg total tepung yang dibeli Ibu, dan berapa kg sisa tepung setelah digunakan untuk bolu pertama?
+            </p>
+          </div>
+
+          <div class="case-card">
+            <span class="case-badge" style="background:#e0f2fe; color:#075985;">Kasus 2 • Pasar Tradisional (Rasio)</span>
+            <h3>🥤 Meracik Es Jeruk Madu di Kios Pak Budi</h3>
+            <p>
+              Untuk membuat Es Jeruk Madu yang pas rasanya, Pak Budi selalu memakai rasio <strong>perasan jeruk : air matang = 2 : 5</strong>. Siang ini ada rombongan wisatawan datang sehingga Pak Budi menyiapkan <strong>6 gelas perasan jeruk</strong>.
+            </p>
+            <p style="margin-top:8px; font-weight:800; color:#0c4a6e;">
+              Pertanyaan Masalah: Berapa gelas air matang yang harus dicampurkan Pak Budi agar rasanya tetap sama enaknya?
+            </p>
+          </div>
+
+          <div class="case-card">
+            <span class="case-badge" style="background:#d1fae5; color:#065f46;">Kasus 3 • Denah Rumah &amp; Penjelajahan Pulau (Skala)</span>
+            <h3>🏡🏝️ Mengukur Ruang Belajar &amp; Rute Pulau</h3>
+            <p>
+              <strong>Bagian A (Denah Rumah):</strong> Pada denah rumah berskala <strong>1 : 100</strong>, panjang ruang belajar Nadia terukur <strong>4 cm</strong> dan lebarnya <strong>3 cm</strong>.<br/>
+              <strong>Bagian B (Peta Pulau):</strong> Pada peta Pulau Ceria berskala <strong>1 : 50.000</strong>, jarak dari Dermaga ke Mercusuar adalah <strong>6 cm</strong>.
+            </p>
+            <p style="margin-top:8px; font-weight:800; color:#0c4a6e;">
+              Pertanyaan Masalah: Berapa meter ukuran sebenarnya ruang belajar Nadia, dan berapa kilometer jarak dari Dermaga ke Mercusuar?
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 4: PEMBAHASAN BERTAHAP -->
+        <div id="tab-pembahasan" class="tab-panel" role="tabpanel">
+          <p style="margin-bottom:14px; color:var(--text-secondary);">
+            Klik setiap kartu langkah di bawah ini untuk membuka alur penyelesaian masalah dari <strong>Tab Contoh Kasus Nyata</strong> secara bertahap.
+          </p>
+
+          <div class="step-accordion">
+            <!-- Pembahasan Kasus 1 -->
+            <div class="step-item open">
+              <button type="button" class="step-trigger">
+                <span>🛒 Pembahasan Kasus 1: Total &amp; Sisa Tepung Ibu (Pecahan)</span>
+                <span class="step-arrow">▼</span>
+              </button>
+              <div class="step-body">
+                <ol class="styled-list">
+                  <li><strong>Diketahui:</strong> Beli awal = 3/4 kg, beli tambahan = 1/2 kg, dipakai = 5/8 kg.</li>
+                  <li><strong>Langkah 1 (Total Tepung):</strong> Samakan penyebut 4 dan 2 menjadi 4.<br/>
+                    3/4 + 1/2 = 3/4 + 2/4 = <strong>5/4 kg</strong> (atau <strong>1 ¼ kg</strong>).</li>
+                  <li><strong>Langkah 2 (Sisa Tepung):</strong> Kurangi 5/4 kg dengan 5/8 kg. Samakan penyebut menjadi 8.<br/>
+                    5/4 − 5/8 = 10/8 − 5/8 = <strong>5/8 kg</strong>.</li>
+                  <li><strong>Kesimpulan:</strong> Total tepung Ibu adalah <strong>1 ¼ kg</strong>, dan sisa tepung setelah membuat bolu adalah <strong>5/8 kg</strong>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Pembahasan Kasus 2 -->
+            <div class="step-item">
+              <button type="button" class="step-trigger">
+                <span>🥤 Pembahasan Kasus 2: Resep Es Jeruk Pak Budi (Rasio)</span>
+                <span class="step-arrow">▼</span>
+              </button>
+              <div class="step-body">
+                <ol class="styled-list">
+                  <li><strong>Diketahui:</strong> Rasio jeruk : air = 2 : 5. Perasan jeruk yang disiapkan = 6 gelas.</li>
+                  <li><strong>Langkah 1 (Cari Faktor Pengali):</strong> Bandingkan jumlah jeruk baru dengan angka rasio jeruk.<br/>
+                    6 ÷ 2 = <strong>3</strong> (artinya resep diperbesar 3 kali lipat).</li>
+                  <li><strong>Langkah 2 (Hitung Air Matang):</strong> Kalikan angka rasio air dengan faktor pengali yang sama.<br/>
+                    5 × 3 = <strong>15 gelas</strong>.</li>
+                  <li><strong>Kesimpulan:</strong> Pak Budi harus mencampurkan <strong>15 gelas air matang</strong> agar rasio tetap 6 : 15 (= 2 : 5).</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Pembahasan Kasus 3 -->
+            <div class="step-item">
+              <button type="button" class="step-trigger">
+                <span>🏡🏝️ Pembahasan Kasus 3: Ukuran Denah &amp; Jarak Pulau (Skala)</span>
+                <span class="step-arrow">▼</span>
+              </button>
+              <div class="step-body">
+                <p><strong>Bagian A — Denah Ruang Belajar (Skala 1 : 100):</strong></p>
+                <ol class="styled-list">
+                  <li>Panjang sebenarnya = 4 cm × 100 = 400 cm = <strong>4 meter</strong>.</li>
+                  <li>Lebar sebenarnya = 3 cm × 100 = 300 cm = <strong>3 meter</strong>.</li>
+                  <li>Jadi ukuran ruang belajar Nadia adalah <strong>4 m × 3 m</strong>.</li>
+                </ol>
+                <p style="margin-top:8px;"><strong>Bagian B — Peta Pulau Ceria (Skala 1 : 50.000):</strong></p>
+                <ol class="styled-list">
+                  <li>Jarak sebenarnya (cm) = 6 cm × 50.000 = <strong>300.000 cm</strong>.</li>
+                  <li>Ubah ke kilometer (bagi 100.000): 300.000 ÷ 100.000 = <strong>3 km</strong>.</li>
+                  <li>Jadi jarak sebenarnya dari Dermaga ke Mercusuar adalah <strong>3 kilometer</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Penyelesaian Materi -->
+        <div class="cta-bar">
+          <div>
+            <strong style="font-size:1.02rem; color:#0f172a;">Sudah paham materi pecahan, rasio, dan skala peta?</strong>
+            <div style="font-size:0.88rem; color:#475569;">Tandai selesai membaca untuk mengklaim <strong>+50 XP</strong>, <strong>+30 Koin</strong>, dan Lencana <em>Pembaca Tekun</em>!</div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-complete-materi">
+            ✅ Tandai Selesai Membaca
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: PANDUAN & CARA MAIN (DIISI PENUH DI TAHAP 1)
+         ==================================================================== -->
+    <section id="view-panduan" class="spa-view" aria-labelledby="panduan-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="panduan-title">🧭 Panduan &amp; Cara Main Petualangan Numerasi</h2>
+            <p class="view-subtitle">Ikuti langkah mudah berikut agar petualangan belajarmu makin seru dan skor maksimal!</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+
+        <h3 style="margin-bottom:12px;">🗺️ Alur Petualangan 4 Langkah</h3>
+        <div class="guide-steps">
+          <div class="guide-step-card">
+            <div class="step-num">1</div>
+            <h4>Tulis Namamu di HUD</h4>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Ketik namamu pada kotak <strong>Nama Penjelajah</strong> di bar paling atas. Progresmu tersimpan otomatis di perangkat ini.</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="step-num">2</div>
+            <h4>Kuasai Materi Ajar</h4>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Buka menu <strong>Materi Ajar</strong>, coba 3 simulasi SVG interaktifnya, lalu klik tombol <em>Tandai Selesai Membaca</em>.</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="step-num">3</div>
+            <h4>Taklukkan LKPD &amp; Latihan</h4>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Selesaikan tantangan simulasi pasar, denah, dan pulau di <strong>Arena LKPD</strong> serta asah ketangkasan di <strong>Latihan Adaptif</strong>.</p>
+          </div>
+          <div class="guide-step-card">
+            <div class="step-num">4</div>
+            <h4>Raih Lencana &amp; Gelar Juara</h4>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Ikuti <strong>Asesmen AKM</strong> untuk mendapatkan nilai akhir dan pamerkan koleksimu di <strong>Ruang Koleksi &amp; Skor</strong>.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:12px;">🏆 Aturan Perolehan XP, Level, Koin &amp; Lencana</h3>
+        <table class="reward-table">
+          <thead>
+            <tr>
+              <th>Aktivitas / Pencapaian</th>
+              <th>Hadiah XP</th>
+              <th>Hadiah Koin</th>
+              <th>Lencana Khusus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Membaca Panduan Petualangan</td>
+              <td><strong>+15 XP</strong></td>
+              <td><strong>+10 🪙</strong></td>
+              <td>🧭 Penjelajah Siaga</td>
+            </tr>
+            <tr>
+              <td>Menyelesaikan Materi Ajar Interaktif</td>
+              <td><strong>+50 XP</strong></td>
+              <td><strong>+30 🪙</strong></td>
+              <td>📚 Pembaca Tekun</td>
+            </tr>
+            <tr>
+              <td>Menyelesaikan Misi Arena LKPD (Tahap 2)</td>
+              <td><strong>+80 XP</strong></td>
+              <td><strong>+50 🪙</strong></td>
+              <td>🧩 Arsitek &amp; Navigator Cilik</td>
+            </tr>
+            <tr>
+              <td>Menjawab Benar Latihan Adaptif (Tahap 3)</td>
+              <td><strong>+15 XP / soal</strong></td>
+              <td><strong>+10 🪙 / soal</strong></td>
+              <td>⚡ Master Berhitung</td>
+            </tr>
+            <tr>
+              <td>Menyelesaikan Asesmen Sumatif AKM (Tahap 3)</td>
+              <td><strong>+100 XP</strong></td>
+              <td><strong>+75 🪙</strong></td>
+              <td>🏆 Juara Numerasi Fase C</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box" style="margin-bottom:20px;">
+          ⭐ <strong>Sistem Kenaikan Level:</strong> Setiap mengumpulkan kelipatan <strong>100 XP</strong>, level penjelajahmu otomatis naik! Kamu juga bisa menyalakan atau mematikan efek suara kapan saja lewat tombol <strong>🔊 Suara</strong> di kanan atas.
+        </div>
+
+        <div class="cta-bar">
+          <div>
+            <strong style="font-size:1.02rem;">Siap memulai petualangan numerasi?</strong>
+            <div style="font-size:0.88rem; color:#475569;">Klaim bonus perkenalan <strong>+15 XP</strong>, <strong>+10 Koin</strong>, dan Lencana <em>Penjelajah Siaga</em>.</div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-complete-panduan">
+            🚀 Aku Siap Berpetualang!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WADAH MODULAR TAHAP 2 & TAHAP 3
+         ==================================================================== -->
+
+    <!-- [SLOT TAHAP 2: ARENA AKTIVITAS LKPD] -->
+    <section id="view-aktivitas" class="spa-view" aria-labelledby="aktivitas-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="aktivitas-title">🧩 Arena Aktivitas LKPD Interaktif</h2>
+            <p class="view-subtitle">Simulasi Problem Based Learning: Pasar Tradisional, Denah Rumah, dan Penjelajahan Pulau.</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+        <div class="placeholder-box" id="lkpd-mount">
+          <div class="placeholder-icon">🛠️</div>
+          <h3>Siap diisi pada Tahap berikutnya (Tahap 2)</h3>
+          <p>Kontainer modular <code>#view-aktivitas</code> telah terhubung dengan <code>AppState</code>, HUD Gamifikasi, dan Audio Web API.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SLOT TAHAP 3: LATIHAN ADAPTIF] -->
+    <section id="view-latihan" class="spa-view" aria-labelledby="latihan-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="latihan-title">⚡ Latihan Adaptif Numerasi</h2>
+            <p class="view-subtitle">Bank soal adaptif Pecahan, Rasio, dan Skala Peta dengan umpan balik langsung.</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+        <div class="placeholder-box" id="latihan-mount">
+          <div class="placeholder-icon">🎯</div>
+          <h3>Siap diisi pada Tahap berikutnya (Tahap 3)</h3>
+          <p>Kontainer modular <code>#view-latihan</code> siap menerima modul soal adaptif dan sistem skor otomatis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SLOT TAHAP 3: ASESMEN SUMATIF AKM] -->
+    <section id="view-asesmen" class="spa-view" aria-labelledby="asesmen-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="asesmen-title">🏆 Asesmen Sumatif AKM Numerasi</h2>
+            <p class="view-subtitle">Evaluasi berbasis stimulus kontekstual dengan laporan capaian siswa.</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+        <div class="placeholder-box" id="asesmen-mount">
+          <div class="placeholder-icon">📋</div>
+          <h3>Siap diisi pada Tahap berikutnya (Tahap 3)</h3>
+          <p>Kontainer modular <code>#view-asesmen</code> siap diisi paket soal AKM dan rekap nilai otomatis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SLOT TAHAP 3: RUANG KOLEKSI & PAPAN PERINGKAT] -->
+    <section id="view-koleksi" class="spa-view" aria-labelledby="koleksi-title">
+      <div class="view-panel">
+        <div class="view-header">
+          <div>
+            <h2 id="koleksi-title">🎖️ Ruang Koleksi Lencana &amp; Skor</h2>
+            <p class="view-subtitle">Etalase lencana prestasi, riwayat nilai, dan papan peringkat kelas.</p>
+          </div>
+          <button type="button" class="icon-btn" data-nav="view-home">← Kembali ke Menu</button>
+        </div>
+        <div class="placeholder-box" id="koleksi-mount">
+          <div class="placeholder-icon">🏅</div>
+          <h3>Siap diisi pada Tahap berikutnya (Tahap 3)</h3>
+          <p>Kontainer modular <code>#view-koleksi</code> akan menampilkan seluruh lencana yang kamu kumpulkan dari <code>AppState.badges</code>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Wadah Toast Notifikasi -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       1. STATE GLOBAL TERPUSAT (SIAP DISAMBUNGKAN DI TAHAP 2 & TAHAP 3)
+       ======================================================================== */
+    const STORAGE_KEY = "mpi_numerasi_sd5_state_v1";
+
+    const DEFAULT_STATE = {
+      studentName: "Penjelajah Cilik",
+      xp: 0,
+      level: 1,
+      coins: 0,
+      muted: false,
+      completedMissions: {
+        materi: false,
+        panduan: false,
+        aktivitas: false,
+        latihan: false,
+        asesmen: false,
+        koleksi: false
+      },
+      badges: [], // [{ id, label, icon, unlockedAt }]
+      scores: {
+        lkpd: 0,
+        latihan: 0,
+        asesmen: 0
+      },
+      currentView: "view-home"
+    };
+
+    const AppState = structuredClone ? structuredClone(DEFAULT_STATE) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(AppState));
+      } catch (err) {
+        console.warn("Penyimpanan localStorage tidak tersedia:", err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          AppState.studentName = typeof parsed.studentName === "string" ? parsed.studentName : DEFAULT_STATE.studentName;
+          AppState.xp = Number(parsed.xp) || 0;
+          AppState.level = Math.max(1, Math.floor(AppState.xp / 100) + 1);
+          AppState.coins = Number(parsed.coins) || 0;
+          AppState.muted = Boolean(parsed.muted);
+          AppState.completedMissions = Object.assign({}, DEFAULT_STATE.completedMissions, parsed.completedMissions || {});
+          AppState.badges = Array.isArray(parsed.badges) ? parsed.badges : [];
+          AppState.scores = Object.assign({}, DEFAULT_STATE.scores, parsed.scores || {});
+        }
+      } catch (err) {
+        console.warn("Gagal membaca localStorage:", err);
+      }
+    }
+
+    /* ========================================================================
+       2. SISTEM EFEK SUARA RINGAN VIA WEB AUDIO API (ZERO EXTERNAL FILE)
+       ======================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+
+      function getCtx() {
+        if (AppState.muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, duration, type = "sine", volume = 0.09, delay = 0) {
+        const audio = getCtx();
+        if (!audio) return;
+        const now = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        playClick() {
+          tone(540, 0.07, "triangle", 0.07);
+        },
+        playCorrect() {
+          tone(523.25, 0.12, "sine", 0.1, 0);
+          tone(659.25, 0.12, "sine", 0.1, 0.09);
+          tone(783.99, 0.2, "triangle", 0.1, 0.18);
+        },
+        playWrong() {
+          tone(280, 0.14, "sawtooth", 0.06, 0);
+          tone(210, 0.2, "sawtooth", 0.06, 0.12);
+        },
+        playLevelUp() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            tone(f, 0.16, "triangle", 0.1, i * 0.08);
+          });
+        }
+      };
+    })();
+
+    /* ========================================================================
+       3. FUNGSI GAMIFIKASI GLOBAL (XP, KOIN, LENCANA, TOAST, RENDER HUD)
+       ======================================================================== */
+    function showToast(message, variant = "success") {
+      const
+
+<!-- Tombol Home Otomatis Rumah Media Pembelajaran Interaktif -->
+<style>
+  #rmpi-auto-home-bar{position:fixed;bottom:14px;left:14px;z-index:999999;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif;}
+  #rmpi-auto-home-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#ffffff!important;font-weight:800;font-size:13px;text-decoration:none!important;border:2.5px solid #ffffff;box-shadow:0 6px 16px rgba(15,23,42,0.28);cursor:pointer;transition:transform 0.15s;}
+  #rmpi-auto-home-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  #rmpi-auto-author-tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.95);color:#1e293b;font-weight:800;font-size:11.5px;border:2px solid #fde047;box-shadow:0 4px 12px rgba(15,23,42,0.16);}
+  @media print{#rmpi-auto-home-bar{display:none!important;}}
+</style>
+<div id="rmpi-auto-home-bar" class="no-print">
+  <a id="rmpi-auto-home-btn" href="../index.html" onclick="if(window.parent&&window.parent!==window){window.parent.postMessage({type:'RMPI_KEMBALI_HOME'},'*');return false;}">🏠 Beranda Media</a>
+  <span id="rmpi-auto-author-tag">✍️ Nur Fitri,SE • SDN Asemrowo II Surabaya</span>
+</div>
