@@ -1,0 +1,4170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Warung Madura Pulau Harta — Petualangan Pengukuran Berat (SD Kelas 3)</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & RESET (EKSPEDISI SAMUDRA & PULAU HARTA)
+       ========================================================================== */
+    :root {
+      --ocean-deep: #023e6b;
+      --ocean-mid: #0369a1;
+      --ocean-teal: #0d9488;
+      --ocean-light: #e0f2fe;
+      --sand-gold: #f59e0b;
+      --sand-bright: #fbbf24;
+      --sand-pale: #fef9e7;
+      --coral-red: #ef4444;
+      --coral-dark: #b91c1c;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --purple-gem: #7c3aed;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --border-soft: #cbd5e1;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 10px 25px rgba(2, 62, 107, 0.22);
+      --font-main: 'Trebuchet MS', 'Segoe UI', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background: linear-gradient(180deg, #023e6b 0%, #0369a1 45%, #0d9488 100%);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       2. LATAR BELAKANG SAMUDRA ANIMASI (CANVAS GELEMBUNG & OMBAK)
+       ========================================================================== */
+    #ocean-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ocean-waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+
+    .wave-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      animation: waveMove 14s linear infinite;
+    }
+
+    .wave-svg.wave-2 {
+      bottom: -8px;
+      opacity: 0.6;
+      animation: waveMove 20s linear infinite reverse;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       3. HUD GAMIFIKASI PERMANEN (TOP BAR)
+       ========================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 47, 84, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid var(--sand-bright);
+      color: #ffffff;
+      padding: 10px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .hud-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sand-bright), var(--sand-gold));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 3px 0 #b45309;
+      flex-shrink: 0;
+    }
+
+    .hud-title-wrap h1 {
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: #fef08a;
+      letter-spacing: 0.3px;
+    }
+
+    .hud-title-wrap small {
+      font-size: 0.78rem;
+      color: #bae6fd;
+      display: block;
+    }
+
+    .hud-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hud-player label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .hud-player input {
+      width: 135px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid #7dd3fc;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hud-player input:focus {
+      outline: 3px solid var(--sand-bright);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .xp-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 115px;
+    }
+
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #e0f2fe;
+      margin-bottom: 3px;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0ea5e9;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0369a1;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .icon-btn.muted {
+      background: #64748b;
+      box-shadow: 0 3px 0 #334155;
+    }
+
+    .icon-btn.home-btn {
+      background: var(--sand-gold);
+      color: #1e293b;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    /* ==========================================================================
+       4. KONTAINER UTAMA & SISTEM VIEW SPA
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. BERANDA: HERO & KARTU MISI (GAME MISSION CARDS)
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 100%);
+      border: 4px solid var(--sand-bright);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--ocean-deep);
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.75rem;
+      color: var(--ocean-deep);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-mascot {
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      position: relative;
+      background: var(--surface);
+      border: 4px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 0 rgba(2, 62, 107, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--sand-bright);
+      box-shadow: 0 14px 0 rgba(2, 62, 107, 0.28);
+    }
+
+    .mission-card:active {
+      transform: translateY(-1px);
+    }
+
+    .mission-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mission-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .bg-m1 { background: #dbeafe; }
+    .bg-m2 { background: #fef3c7; }
+    .bg-m3 { background: #ccfbf1; }
+    .bg-m4 { background: #ede9fe; }
+    .bg-m5 { background: #fee2e2; }
+    .bg-m6 { background: #dcfce7; }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .status-belum {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .status-selesai {
+      background: #d1fae5;
+      color: #047857;
+      border: 2px solid #34d399;
+    }
+
+    .mission-card h3 {
+      font-size: 1.25rem;
+      color: var(--ocean-deep);
+    }
+
+    .mission-card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .mission-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 2px dashed #e2e8f0;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ocean-mid);
+    }
+
+    /* ==========================================================================
+       6. KOMPONEN UMUM: PANEL, TOMBOL BESAR RAMAH ANAK, TTS
+       ========================================================================== */
+    .panel-card {
+      background: var(--surface);
+      border: 4px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 3px solid #e0f2fe;
+    }
+
+    .panel-header h2 {
+      font-size: 1.6rem;
+      color: var(--ocean-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-game {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-game:hover { filter: brightness(1.04); }
+    .btn-game:active { transform: translateY(3px); }
+    .btn-game:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0369a1;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      color: #1e293b;
+      box-shadow: 0 5px 0 #b45309;
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #34d399, #10b981);
+      color: #064e3b;
+      box-shadow: 0 5px 0 #047857;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 5px 0 #94a3b8;
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #f87171, #ef4444);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #b91c1c;
+    }
+
+    .btn-tts {
+      background: linear-gradient(180deg, #a78bfa, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #5b21b6;
+    }
+
+    .btn-tts.speaking {
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      box-shadow: 0 5px 0 #9f1239;
+    }
+
+    /* ==========================================================================
+       7. MENU MATERI AJAR INTERAKTIF (5 TAB)
+       ========================================================================== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1 1 150px;
+      border: 3px solid #bae6fd;
+      background: #f0f9ff;
+      color: var(--ocean-deep);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--ocean-deep);
+      color: #fef08a;
+      border-color: var(--sand-bright);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .story-box {
+      background: var(--sand-pale);
+      border-left: 8px solid var(--sand-gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      font-size: 1.06rem;
+    }
+
+    .story-box strong {
+      color: #92400e;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .concept-card {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .concept-card.highlight-blue {
+      background: #f0f9ff;
+      border-color: #38bdf8;
+    }
+
+    .concept-card.highlight-gold {
+      background: #fffbeb;
+      border-color: #fbbf24;
+    }
+
+    .concept-card.highlight-teal {
+      background: #f0fdfa;
+      border-color: #2dd4bf;
+    }
+
+    .concept-card h4 {
+      font-size: 1.15rem;
+      color: var(--ocean-deep);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .formula-banner {
+      background: linear-gradient(135deg, #023e6b, #0369a1);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+
+    .formula-item {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .formula-item .big-eq {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fef08a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       8. ILUSTRASI SVG DINAMIS: TIMBANGAN WARUNG MADURA & TANGGA SATUAN
+       ========================================================================== */
+    .scale-lab {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .scale-stage {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9e7 100%);
+      border: 4px solid #38bdf8;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .scale-readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .readout-box {
+      background: #0f172a;
+      color: #34d399;
+      border: 3px solid #38bdf8;
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .readout-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: #bae6fd;
+    }
+
+    .readout-box strong {
+      font-size: 1.2rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .pan-items-list {
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .pan-chip {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .goods-shelf {
+      background: #fffbeb;
+      border: 4px solid #fbbf24;
+      border-radius: 22px;
+      padding: 18px;
+      touch-action: none;
+    }
+
+    .goods-shelf h4 {
+      color: #92400e;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .goods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .good-btn {
+      background: #ffffff;
+      border: 3px solid #fcd34d;
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      box-shadow: 0 4px 0 #d97706;
+      transition: transform 0.12s ease;
+    }
+
+    .good-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #d97706;
+    }
+
+    .good-btn .good-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .good-btn .good-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .good-btn .good-weight {
+      display: inline-block;
+      margin-top: 4px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .ladder-box {
+      margin-top: 22px;
+      background: #f0fdfa;
+      border: 4px solid #2dd4bf;
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .ladder-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .ladder-step {
+      background: #ffffff;
+      border: 3px solid #0d9488;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .ladder-step:hover, .ladder-step.active {
+      background: #0d9488;
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .ladder-step strong {
+      font-size: 1.35rem;
+      display: block;
+    }
+
+    .ladder-info {
+      background: #ffffff;
+      border: 3px dashed #0d9488;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       9. CONTOH KASUS, PEMBAHASAN BERTAHAP & FAKTA UNIK
+       ========================================================================== */
+    .case-card {
+      background: #ffffff;
+      border: 3px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: #0ea5e9;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-box.revealed {
+      background: #f0fdf4;
+      border-color: #34d399;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ocean-deep);
+      color: #fef08a;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 3px solid #fbbf24;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .fact-card .fact-emoji {
+      font-size: 2.3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .fact-card h4 {
+      color: #92400e;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-complete-bar {
+      margin-top: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 4px solid #10b981;
+      border-radius: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       10. PANDUAN & UJI COBA INTERAKSI
+       ========================================================================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 16px 0 22px;
+    }
+
+    .guide-item {
+      background: #f8fafc;
+      border: 3px solid #bae6fd;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .guide-item h4 {
+      color: var(--ocean-deep);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .trial-arena {
+      background: linear-gradient(135deg, #fef9e7, #e0f2fe);
+      border: 4px dashed var(--sand-gold);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .trial-feedback {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #047857;
+      min-height: 28px;
+    }
+
+    /* ==========================================================================
+       11. ARENA AKTIVITAS LKPD (TAHAP 2)
+       ========================================================================== */
+    .lkpd-progress-bar {
+      background: #f0f9ff;
+      border: 3px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lkpd-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .lkpd-tab-btn {
+      border: 3px solid #bae6fd;
+      background: #f8fafc;
+      color: var(--ocean-deep);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .lkpd-tab-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+
+    .lkpd-tab-btn.active {
+      background: var(--ocean-deep);
+      color: #fef08a;
+      border-color: var(--sand-bright);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .lkpd-tab-btn.done-tab {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .lkpd-tab-btn.active.done-tab {
+      background: #047857;
+      color: #fef08a;
+      border-color: #fbbf24;
+    }
+
+    .lkpd-mission-panel {
+      display: none;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .lkpd-mission-panel.active {
+      display: block;
+    }
+
+    .mission-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .mission-feedback.show {
+      display: block;
+    }
+
+    .mission-feedback.fb-ok {
+      background: #d1fae5;
+      border: 3px solid #10b981;
+      color: #065f46;
+    }
+
+    .mission-feedback.fb-err {
+      background: #fee2e2;
+      border: 3px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .mission-feedback.fb-info {
+      background: #e0f2fe;
+      border: 3px solid #38bdf8;
+      color: #075985;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    .dnd-source-tray {
+      background: #fffbeb;
+      border: 3px dashed #f59e0b;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      min-height: 100px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .dnd-card {
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ocean-deep);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 #0369a1;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .dnd-card:active { cursor: grabbing; }
+
+    .dnd-card.selected {
+      background: #fef08a;
+      border-color: #d97706;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.5);
+    }
+
+    .dnd-zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .dnd-zone {
+      background: #f0f9ff;
+      border: 4px dashed #38bdf8;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .dnd-zone.zone-hover {
+      background: #fef9c3;
+      border-color: #f59e0b;
+      transform: scale(1.02);
+    }
+
+    .dnd-zone-header {
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #bae6fd;
+    }
+
+    .dnd-zone-header strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--ocean-deep);
+    }
+
+    .dnd-zone-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .dnd-zone-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      flex-grow: 1;
+      align-content: flex-start;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .lab-visual-box {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fffbeb 100%);
+      border: 4px solid #0ea5e9;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .lab-controls-box {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .slider-group {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      touch-action: none;
+    }
+
+    .slider-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ocean-deep);
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      height: 12px;
+      accent-color: #0284c7;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .lab-target-badge {
+      background: #023e6b;
+      color: #fef08a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .match-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f0fdfa;
+      border: 3px solid #2dd4bf;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: var(--ocean-deep);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .match-card {
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: 16px;
+      padding: 16px 10px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--ocean-deep);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #0284c7;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .match-card:hover {
+      transform: translateY(-3px);
+      background: #f0f9ff;
+    }
+
+    .match-card.selected {
+      background: #fef08a;
+      border-color: #d97706;
+      box-shadow: 0 5px 0 #b45309;
+      transform: scale(1.04);
+    }
+
+    .match-card.matched {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+      box-shadow: 0 3px 0 #047857;
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .match-card.wrong-shake {
+      background: #fee2e2;
+      border-color: #ef4444;
+      animation: shakeCard 0.35s ease;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .hold-arena {
+      background: linear-gradient(180deg, #fffbeb 0%, #e0f2fe 100%);
+      border: 4px solid #f59e0b;
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .hold-meter-wrap {
+      max-width: 560px;
+      margin: 16px auto;
+      position: relative;
+    }
+
+    .hold-meter-track {
+      position: relative;
+      height: 36px;
+      background: #e2e8f0;
+      border: 3px solid #023e6b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hold-target-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(16, 185, 129, 0.38);
+      border-left: 3px dashed #047857;
+      border-right: 3px dashed #047857;
+      z-index: 2;
+    }
+
+    .hold-meter-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24, #f59e0b);
+      z-index: 1;
+      transition: width 0.03s linear;
+    }
+
+    .hold-readout {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--ocean-deep);
+      font-family: 'Courier New', monospace;
+      margin: 10px 0;
+    }
+
+    .btn-hold-pour {
+      width: 100%;
+      max-width: 340px;
+      min-height: 70px;
+      font-size: 1.2rem;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      color: #1e293b;
+      box-shadow: 0 7px 0 #b45309;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn-hold-pour.pouring {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #b45309;
+      background: linear-gradient(180deg, #34d399, #10b981);
+      color: #064e3b;
+    }
+
+    /* ==========================================================================
+       12. STYLE KHUSUS TAHAP 3: LATIHAN ADAPTIF, ASESMEN AKM & KOLEKSI
+       ========================================================================== */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f0f9ff;
+      border: 3px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .diff-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .diff-mudah { background: #dcfce7; color: #166534; border: 2px solid #4ade80; }
+    .diff-sedang { background: #fef3c7; color: #92400e; border: 2px solid #fbbf24; }
+    .diff-hots { background: #fee2e2; color: #991b1b; border: 2px solid #f87171; }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #bae6fd;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .quiz-opt-btn {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .quiz-opt-btn.opt-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .step-explain-box {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 3px solid #fbbf24;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-explain-box h4 {
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    .step-explain-box ol {
+      padding-left: 22px;
+      color: var(--text-main);
+    }
+
+    .step-explain-box li {
+      margin-bottom: 5px;
+    }
+
+    /* Asesmen AKM */
+    .stimulus-box {
+      background: linear-gradient(135deg, #fffdf5, #e0f2fe);
+      border: 4px solid #38bdf8;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .stimulus-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.96rem;
+    }
+
+    .stimulus-table th, .stimulus-table td {
+      border: 2px solid #bae6fd;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .stimulus-table th {
+      background: var(--ocean-deep);
+      color: #fef08a;
+    }
+
+    .akm-item {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .akm-type-tag {
+      display: inline-block;
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .akm-radio-list, .akm-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .akm-choice-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .akm-choice-label:hover {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+
+    .akm-choice-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: #0284c7;
+      flex-shrink: 0;
+    }
+
+    .akm-match-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+
+    .akm-select, .akm-input-num {
+      padding: 10px 12px;
+      border: 3px solid #38bdf8;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .akm-input-num {
+      max-width: 180px;
+    }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #023e6b;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .timer-display {
+      font-family: 'Courier New', monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fef08a;
+    }
+
+    /* Sertifikat Digital */
+    .certificate-box {
+      background: linear-gradient(135deg, #fffdf5 0%, #fef9c3 50%, #e0f2fe 100%);
+      border: 8px double #d97706;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      margin: 22px 0;
+      position: relative;
+    }
+
+    .certificate-box h3 {
+      font-size: 1.7rem;
+      color: var(--ocean-deep);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cert-name {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #b45309;
+      margin: 12px 0;
+      border-bottom: 3px dashed #f59e0b;
+      display: inline-block;
+      padding: 0 24px 4px;
+    }
+
+    .cert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid #fcd34d;
+      font-weight: 800;
+      color: var(--ocean-deep);
+    }
+
+    /* Ruang Koleksi & Papan Peringkat */
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary-stat-card {
+      background: linear-gradient(180deg, #f0f9ff, #ffffff);
+      border: 3px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .summary-stat-card span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .summary-stat-card strong {
+      font-size: 1.6rem;
+      color: var(--ocean-deep);
+    }
+
+    .badge-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .badge-card {
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      border: 3px solid #cbd5e1;
+      background: #f1f5f9;
+      opacity: 0.65;
+      filter: grayscale(0.8);
+      transition: transform 0.2s ease;
+    }
+
+    .badge-card.unlocked {
+      background: linear-gradient(180deg, #fffbeb, #ffffff);
+      border-color: #fbbf24;
+      opacity: 1;
+      filter: none;
+      box-shadow: 0 6px 0 #d97706;
+    }
+
+    .badge-card .b-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .badge-card h4 {
+      color: var(--ocean-deep);
+      margin-bottom: 4px;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 11px 14px;
+      border-bottom: 2px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .leaderboard-table th {
+      background: var(--ocean-deep);
+      color: #fef08a;
+    }
+
+    /* ==========================================================================
+       13. TOAST NOTIFIKASI GAMIFIKASI
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 330px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      border: 3px solid var(--sand-bright);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      animation: toastPop 0.3s ease;
+    }
+
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       14. RESPONSIF & MODE CETAK (WINDOW.PRINT)
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .hero-banner { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-mascot { margin: 0 auto; }
+      .scale-lab, .lab-grid { grid-template-columns: 1fr; }
+      .akm-match-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .hud-player input { width: 110px; }
+      .hero-banner h2 { font-size: 1.4rem; }
+      .panel-card { padding: 16px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      #ocean-bg-canvas, .ocean-waves, .hud-header, .toast-container, .no-print, .panel-header button {
+        display: none !important;
+      }
+      .app-container { padding: 0; max-width: 100%; }
+      .panel-card { border: none; box-shadow: none; padding: 0; }
+      .certificate-box { border: 6px double #b45309; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar Belakang Gelembung Samudra (Canvas Ringan) -->
+  <canvas id="ocean-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ombak Lembut SVG -->
+  <div class="ocean-waves" aria-hidden="true">
+    <svg class="wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,45 C150,95 350,0 600,50 C850,100 1050,10 1200,45 L1200,120 L0,120 Z" fill="#38bdf8"></path>
+    </svg>
+    <svg class="wave-svg wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,65 C200,15 400,105 600,60 C800,15 1000,105 1200,65 L1200,120 L0,120 Z" fill="#fef3c7"></path>
+    </svg>
+  </div>
+
+  <!-- ========================================================================
+       HUD GAMIFIKASI PERMANEN
+       ======================================================================== -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="hud-brand" onclick="navigateTo('view-home')" role="button" tabindex="0" aria-label="Kembali ke Peta Misi">
+        <div class="hud-logo">🏝️</div>
+        <div class="hud-title-wrap">
+          <h1>Warung Madura Pulau Harta</h1>
+          <small>Matematika SD Kelas 3 • Pengukuran Berat</small>
+        </div>
+      </div>
+
+      <div class="hud-player">
+        <label for="player-name-input">Bos:</label>
+        <input id="player-name-input" type="text" maxlength="18" placeholder="Nama kamu..." aria-label="Nama Siswa" />
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Level dan Poin Pengalaman">
+          <span>⭐ Lv.<strong id="hud-level">1</strong></span>
+          <div class="xp-wrap">
+            <div class="xp-label">
+              <span>XP</span>
+              <span id="hud-xp-text">0 / 100</span>
+            </div>
+            <div class="xp-track">
+              <div class="xp-fill" id="hud-xp-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-pill" title="Koin Harta Warung">
+          <span>🪙</span>
+          <strong id="hud-coins">0</strong>
+        </div>
+
+        <div class="stat-pill" title="Progres Misi Selesai">
+          <span>🗺️</span>
+          <strong id="hud-progress">0/6</strong>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="icon-btn home-btn" onclick="navigateTo('view-home')" title="Peta Misi Utama">🏠 Peta</button>
+        <button class="icon-btn" id="btn-mute" onclick="toggleMute()" title="Matikan atau Nyalakan Suara">🔊 Suara</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       KONTAINER UTAMA SPA
+       ======================================================================== -->
+  <main class="app-container">
+
+    <!-- ==================== VIEW 0: BERANDA / PETA MISI ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-badge">⚓ EKSPEDISI SAMUDRA • BOS WARUNG MADURA</span>
+          <h2>Halo, Bos <span id="hero-player-name">Cilik</span>! Ayo Timbang Barang Dagangan!</h2>
+          <p>
+            Selamat datang di <strong>Warung Madura Pulau Harta</strong>! Kapal-kapal nelayan dan penjelajah samudra datang membeli beras, gula, telur, dan tepung.
+            Yuk belajar <strong>mengukur berat dengan satuan baku (kg, ons, gram)</strong> agar jualanmu laris dan kamu mengumpulkan banyak koin harta!
+          </p>
+          <div class="hero-actions">
+            <button class="btn-game btn-gold" onclick="navigateTo('view-materi')">📖 Mulai Belajar Materi</button>
+            <button class="btn-game btn-success" onclick="navigateTo('view-aktivitas')">⚖️ Main Arena Aktivitas LKPD</button>
+            <button class="btn-game btn-tts" id="tts-home" onclick="toggleSpeak(this, 'Halo Bos Cilik! Selamat datang di Warung Madura Pulau Harta. Di sini kamu akan belajar mengukur berat barang dagangan memakai satuan kilogram, ons, dan gram. Pilih kartu misi di bawah untuk mulai berpetualang!')">
+              🔈 Bacakan Sambutan
+            </button>
+          </div>
+        </div>
+
+        <svg class="hero-mascot" viewBox="0 0 180 180" aria-label="Ilustrasi Warung Madura Pulau Harta">
+          <circle cx="90" cy="90" r="84" fill="#e0f2fe" stroke="#0284c7" stroke-width="5"/>
+          <path d="M18,132 Q90,104 162,132 Q145,168 90,170 Q35,168 18,132 Z" fill="#fcd34d"/>
+          <path d="M36,84 L90,42 L144,84 Z" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+          <rect x="44" y="84" width="92" height="50" rx="8" fill="#ffffff" stroke="#023e6b" stroke-width="4"/>
+          <rect x="52" y="66" width="76" height="20" rx="6" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+          <text x="90" y="80" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">WARUNG 24J</text>
+          <rect x="68" y="106" width="44" height="26" rx="6" fill="#0d9488"/>
+          <circle cx="90" cy="119" r="10" fill="#ffffff"/>
+          <line x1="90" y1="119" x2="96" y2="113" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M64,104 L116,104 L108,96 L72,96 Z" fill="#f59e0b"/>
+          <circle cx="144" cy="40" r="14" fill="#fbbf24"/>
+        </svg>
+      </div>
+
+      <!-- 6 Kartu Misi Game -->
+      <div class="mission-grid">
+        <button class="mission-card" onclick="navigateTo('view-materi')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m1">📘</div>
+            <span class="status-badge status-belum" id="badge-status-materi">Belum</span>
+          </div>
+          <h3>1. Materi Ajar Interaktif</h3>
+          <p>Pelajari satuan kg, ons, dan gram, lalu coba langsung timbangan Warung Madura!</p>
+          <div class="mission-footer">
+            <span>🎁 +50 XP • +30 Koin</span>
+            <span>Buka Misi ➜</span>
+          </div>
+        </button>
+
+        <button class="mission-card" onclick="navigateTo('view-panduan')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m2">🧭</div>
+            <span class="status-badge status-belum" id="badge-status-panduan">Belum</span>
+          </div>
+          <h3>2. Panduan & Cara Main</h3>
+          <p>Kenali tombol game, cara dapat koin & lencana, serta uji coba timbang cepat!</p>
+          <div class="mission-footer">
+            <span>🎁 +20 XP • +15 Koin</span>
+            <span>Buka Misi ➜</span>
+          </div>
+        </button>
+
+        <button class="mission-card" onclick="navigateTo('view-aktivitas')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m3">⚖️</div>
+            <span class="status-badge status-belum" id="badge-status-aktivitas">Belum</span>
+          </div>
+          <h3>3. Arena Aktivitas LKPD</h3>
+          <p>4 Misi seru Warung Madura: Seret barang, Lab Slider, Cocokkan Kartu, & Tuang Beras!</p>
+          <div class="mission-footer">
+            <span>🎁 +160 XP • +110 Koin</span>
+            <span>Main Sekarang ➜</span>
+          </div>
+        </button>
+
+        <button class="mission-card" onclick="navigateTo('view-latihan')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m4">🎯</div>
+            <span class="status-badge status-belum" id="badge-status-latihan">Belum</span>
+          </div>
+          <h3>4. Latihan Adaptif</h3>
+          <p>5 Soal bertingkat (Mudah, Sedang, HOTS) lengkap dengan pembahasan langkah demi langkah!</p>
+          <div class="mission-footer">
+            <span>🎁 +125 XP • +75 Koin</span>
+            <span>Mulai Latihan ➜</span>
+          </div>
+        </button>
+
+        <button class="mission-card" onclick="navigateTo('view-asesmen')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m5">🏆</div>
+            <span class="status-badge status-belum" id="badge-status-asesmen">Belum</span>
+          </div>
+          <h3>5. Asesmen Sumatif AKM</h3>
+          <p>Uji kemampuanmu lewat 5 soal AKM berbasis tabel, sertifikat digital, cetak & rekap CSV!</p>
+          <div class="mission-footer">
+            <span>🎁 Sertifikat + 100 XP</span>
+            <span>Mulai Ujian ➜</span>
+          </div>
+        </button>
+
+        <button class="mission-card" onclick="navigateTo('view-koleksi')">
+          <div class="mission-card-top">
+            <div class="mission-icon bg-m6">💎</div>
+            <span class="status-badge status-belum" id="badge-status-koleksi">Koleksi</span>
+          </div>
+          <h3>6. Ruang Koleksi & Skor</h3>
+          <p>Lihat galeri lencana harta karun, ringkasan belajar, dan papan peringkat lokal!</p>
+          <div class="mission-footer">
+            <span>🏅 6 Lencana Harta</span>
+            <span>Lihat Koleksi ➜</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: MATERI AJAR INTERAKTIF ==================== -->
+    <section id="view-materi" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>📘 Materi Ajar: Pengukuran Berat</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-game btn-tts" id="tts-materi-btn" onclick="speakCurrentMateriTab()">🔈 Bacakan Tab Ini</button>
+            <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="openMateriTab('tab-konsep', this)">💡 Konsep Inti</button>
+          <button class="tab-btn" onclick="openMateriTab('tab-ilustrasi', this)">⚖️ Ilustrasi Timbangan</button>
+          <button class="tab-btn" onclick="openMateriTab('tab-kasus', this)">🏪 Contoh Kasus Nyata</button>
+          <button class="tab-btn" onclick="openMateriTab('tab-pembahasan', this)">🪜 Pembahasan Bertahap</button>
+          <button class="tab-btn" onclick="openMateriTab('tab-fakta', this)">🌟 Fakta Unik</button>
+        </div>
+
+        <!-- TAB 1: KONSEP INTI -->
+        <div id="tab-konsep" class="tab-content active">
+          <div class="story-box">
+            <strong>📖 Cerita di Dermaga Pulau Harta:</strong><br/>
+            Pagi ini kapal nelayan baru saja bersandar. Ibu Sinta datang ke Warung Madura milikmu dan berkata,
+            <em>"Bos, saya mau beli beras 1 kilogram dan gula pasir 500 gram, ya!"</em>
+            Agar tidak salah memberi barang, seorang Bos Warung harus pandai memakai <strong>timbangan</strong> dan mengenal <strong>satuan berat baku</strong>!
+          </div>
+
+          <h3 style="color:var(--ocean-deep); margin-bottom:10px;">1. Apa Itu Berat Benda dan Satuan Baku?</h3>
+          <p style="margin-bottom:14px;">
+            <strong>Berat benda</strong> menunjukkan seberapa berat suatu barang saat kita angkat atau timbang.
+            Dulu orang membandingkan berat dengan batu atau biji-bijian, tetapi hasilnya bisa berbeda-beda (tidak baku).
+            Supaya semua orang di seluruh dunia mendapatkan hasil yang <strong>sama dan adil</strong>, kita menggunakan <strong>Satuan Berat Baku</strong>.
+          </p>
+
+          <div class="concept-grid">
+            <div class="concept-card highlight-blue">
+              <h4>📦 Kilogram (kg)</h4>
+              <p>Dipakai untuk menimbang benda yang <strong>cukup berat</strong>.</p>
+              <p style="margin-top:6px;"><strong>Contoh di warung:</strong> 1 karung beras, 1 kg telur, 2 kg buah jeruk, 1 kg tepung terigu.</p>
+            </div>
+            <div class="concept-card highlight-gold">
+              <h4>🥣 Ons / Hektogram (hg)</h4>
+              <p>Sering sekali dipakai di pasar dan Warung Madura untuk benda <strong>sedang</strong>.</p>
+              <p style="margin-top:6px;"><strong>Contoh di warung:</strong> 2 ons cabai, 5 ons gula pasir, 3 ons bawang merah.</p>
+            </div>
+            <div class="concept-card highlight-teal">
+              <h4>🧂 Gram (g)</h4>
+              <p>Dipakai untuk menimbang benda yang <strong>ringan</strong> atau kemasan kecil.</p>
+              <p style="margin-top:6px;"><strong>Contoh di warung:</strong> 50 g merica, 100 g kopi bubuk, 250 g mentega, 500 g gula.</p>
+            </div>
+          </div>
+
+          <h3 style="color:var(--ocean-deep); margin:18px 0 10px;">2. Hubungan Antar Satuan Berat (Wajib Hafal Bos!)</h3>
+          <div class="formula-banner">
+            <div class="formula-item">
+              <span class="big-eq">1 kg = 1.000 gram</span>
+              <span>Kilogram ke gram dikali 1.000</span>
+            </div>
+            <div class="formula-item">
+              <span class="big-eq">1 kg = 10 ons</span>
+              <span>Kilogram ke ons (hg) dikali 10</span>
+            </div>
+            <div class="formula-item">
+              <span class="big-eq">1 ons = 100 gram</span>
+              <span>Ons ke gram dikali 100</span>
+            </div>
+          </div>
+
+          <h3 style="color:var(--ocean-deep); margin:18px 0 10px;">3. Mengenal Alat Ukur Berat (Timbangan)</h3>
+          <div class="concept-grid">
+            <div class="concept-card">
+              <h4>🦆 Timbangan Pasar (Bebek)</h4>
+              <p>Menggunakan <strong>anak timbangan besi</strong> (1 kg, 500 g, 200 g, 100 g). Barang seimbang jika kedua paruh bebek sejajar.</p>
+            </div>
+            <div class="concept-card">
+              <h4>⏲️ Timbangan Kue (Jarum)</h4>
+              <p>Memiliki jarum yang berputar menunjuk angka gram atau kilogram. Sangat cocok untuk gula, tepung, dan telur.</p>
+            </div>
+            <div class="concept-card">
+              <h4>📟 Timbangan Digital</h4>
+              <p>Langsung menampilkan angka berat di layar secara otomatis dan sangat teliti. Banyak dipakai di warung modern.</p>
+            </div>
+            <div class="concept-card">
+              <h4>🏋️ Timbangan Duduk</h4>
+              <p>Ukurannya besar dan kuat, dipakai untuk menimbang karung beras 25 kg atau 50 kg yang datang dari kapal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ILUSTRASI SVG DINAMIS -->
+        <div id="tab-ilustrasi" class="tab-content">
+          <div class="story-box">
+            <strong>⚖️ Ayo Coba Timbangan Warung Madura!</strong><br/>
+            Tekan barang dagangan di rak sebelah kanan untuk menaruhnya di atas piring timbangan. Lihat bagaimana <strong>jarum timbangan bergerak</strong> dan perhatikan angka <strong>gram, ons, dan kilogram</strong> berubah bersamaan! (Kapasitas maksimal timbangan: 2.000 gram = 2 kg).
+          </div>
+
+          <div class="scale-lab">
+            <div class="scale-stage" id="interactive-scale-stage">
+              <svg id="warung-scale-svg" viewBox="0 0 320 275" style="width:100%; max-width:320px; height:auto;">
+                <path d="M55,62 L265,62 L240,86 L80,86 Z" fill="#f59e0b" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="148" y="86" width="24" height="24" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+                <rect x="65" y="108" width="190" height="142" rx="26" fill="#0d9488" stroke="#023e6b" stroke-width="5"/>
+                <rect x="48" y="242" width="224" height="18" rx="9" fill="#023e6b"/>
+                <circle cx="160" cy="178" r="56" fill="#ffffff" stroke="#fbbf24" stroke-width="6"/>
+                <text x="160" y="136" text-anchor="middle" font-size="11" font-weight="900" fill="#023e6b">0 / 2 kg</text>
+                <text x="202" y="182" text-anchor="middle" font-size="11" font-weight="900" fill="#023e6b">500g</text>
+                <text x="160" y="226" text-anchor="middle" font-size="11" font-weight="900" fill="#023e6b">1 kg</text>
+                <text x="119" y="182" text-anchor="middle" font-size="10" font-weight="900" fill="#023e6b">1,5kg</text>
+                <line x1="160" y1="124" x2="160" y2="128" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="214" y1="178" x2="210" y2="178" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="160" y1="232" x2="160" y2="228" stroke="#0f172a" stroke-width="2.5"/>
+                <line x1="106" y1="178" x2="110" y2="178" stroke="#0f172a" stroke-width="2.5"/>
+                <g id="scale-needle" transform="rotate(0 160 178)" style="transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);">
+                  <line x1="160" y1="178" x2="160" y2="134" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="160,127 154,139 166,139" fill="#ef4444"/>
+                </g>
+                <circle cx="160" cy="178" r="8" fill="#023e6b"/>
+                <text id="scale-pan-emojis" x="160" y="52" text-anchor="middle" font-size="30"></text>
+              </svg>
+
+              <div class="pan-items-list" id="pan-items-list">
+                <span style="color:#64748b; font-size:0.9rem; font-weight:700;">Piring masih kosong. Pilih barang di kanan!</span>
+              </div>
+
+              <div class="scale-readout-grid">
+                <div class="readout-box">
+                  <span>Gram (g)</span>
+                  <strong id="readout-g">0 g</strong>
+                </div>
+                <div class="readout-box">
+                  <span>Ons (hg)</span>
+                  <strong id="readout-ons">0 ons</strong>
+                </div>
+                <div class="readout-box">
+                  <span>Kilogram (kg)</span>
+                  <strong id="readout-kg">0 kg</strong>
+                </div>
+              </div>
+
+              <p id="scale-explain-text" style="margin-top:12px; font-weight:800; color:var(--ocean-deep); font-size:0.96rem;">
+                Taruh barang untuk melihat hubungan gram, ons, dan kilogram!
+              </p>
+            </div>
+
+            <div class="goods-shelf">
+              <h4>🏪 Rak Barang Warung Madura (Klik untuk Timbang)</h4>
+              <div class="goods-grid">
+                <button class="good-btn" onclick="addScaleItem('Beras', '🌾', 1000)">
+                  <span class="good-emoji">🌾</span>
+                  <span class="good-name">Beras Pulen</span>
+                  <span class="good-weight">1 kg (1.000 g)</span>
+                </button>
+                <button class="good-btn" onclick="addScaleItem('Gula', '🍬', 500)">
+                  <span class="good-emoji">🍬</span>
+                  <span class="good-name">Gula Pasir</span>
+                  <span class="good-weight">500 g (5 ons)</span>
+                </button>
+                <button class="good-btn" onclick="addScaleItem('Telur', '🥚', 250)">
+                  <span class="good-emoji">🥚</span>
+                  <span class="good-name">Telur Ayam</span>
+                  <span class="good-weight">250 g</span>
+                </button>
+                <button class="good-btn" onclick="addScaleItem('Tepung', '🥟', 200)">
+                  <span class="good-emoji">🥟</span>
+                  <span class="good-name">Tepung Terigu</span>
+                  <span class="good-weight">200 g (2 ons)</span>
+                </button>
+                <button class="good-btn" onclick="addScaleItem('Kopi', '☕', 100)">
+                  <span class="good-emoji">☕</span>
+                  <span class="good-name">Kopi Bubuk</span>
+                  <span class="good-weight">100 g (1 ons)</span>
+                </button>
+                <button class="good-btn" onclick="addScaleItem('Bawang', '🧄', 50)">
+                  <span class="good-emoji">🧄</span>
+                  <span class="good-name">Bawang Putih</span>
+                  <span class="good-weight">50 g</span>
+                </button>
+              </div>
+              <button class="btn-game btn-danger" style="width:100%;" onclick="clearScale()">🗑️ Kosongkan Timbangan</button>
+            </div>
+          </div>
+
+          <div class="ladder-box">
+            <h4 style="color:var(--ocean-deep); font-size:1.15rem; margin-bottom:6px;">🪜 Tangga Satuan Berat Interaktif (Klik Setiap Anak Tangga!)</h4>
+            <p style="font-size:0.95rem; color:var(--text-muted);">Turun 1 tangga = dikali 10 (tambah satu nol). Naik 1 tangga = dibagi 10 (hapus satu nol).</p>
+            <div class="ladder-steps">
+              <button class="ladder-step active" onclick="selectLadder('kg', this)">
+                <strong>kg</strong>
+                <span>Kilogram</span>
+              </button>
+              <button class="ladder-step" onclick="selectLadder('hg', this)">
+                <strong>hg (ons)</strong>
+                <span>Hektogram</span>
+              </button>
+              <button class="ladder-step" onclick="selectLadder('dag', this)">
+                <strong>dag</strong>
+                <span>Dekagram</span>
+              </button>
+              <button class="ladder-step" onclick="selectLadder('g', this)">
+                <strong>g</strong>
+                <span>Gram</span>
+              </button>
+            </div>
+            <div class="ladder-info" id="ladder-info">
+              📌 <strong>Kilogram (kg)</strong> adalah tangga tertinggi di sini. Turun 1 langkah ke <strong>ons (hg)</strong> dikali 10 (1 kg = 10 ons). Turun 3 langkah ke <strong>gram (g)</strong> dikali 1.000 (1 kg = 1.000 g).
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CONTOH KASUS NYATA -->
+        <div id="tab-kasus" class="tab-content">
+          <div class="story-box">
+            <strong>🏪 Kejadian Nyata Sehari-hari di Warung Madura Pulau Harta</strong><br/>
+            Yuk lihat 3 masalah nyata yang sering dialami Bos Warung saat melayani pelanggan!
+          </div>
+
+          <div class="case-card">
+            <span class="case-tag">Kasus 1 • Membeli Dua Barang Berbeda Satuan</span>
+            <h4 style="margin-bottom:6px; color:var(--ocean-deep);">Belanjaan Pak Nelayan</h4>
+            <p>Pak Budi membeli <strong>2 kg beras</strong> dan <strong>500 gram gula pasir</strong> untuk bekal melaut. Berapa gram berat seluruh belanjaan Pak Budi?</p>
+            <p style="margin-top:8px; background:#f0f9ff; padding:10px 14px; border-radius:12px;">
+              <strong>💡 Penyelesaian:</strong> Ubah dulu 2 kg menjadi gram → 2 × 1.000 g = <strong>2.000 g</strong>.<br/>
+              Lalu jumlahkan: 2.000 g + 500 g = <strong>2.500 gram</strong> (atau 2 kg lebih 500 gram).
+            </p>
+          </div>
+
+          <div class="case-card">
+            <span class="case-tag" style="background:#0d9488;">Kasus 2 • Memakai Anak Timbangan Pasar</span>
+            <h4 style="margin-bottom:6px; color:var(--ocean-deep);">Menimbang Telur 1 Kilogram</h4>
+            <p>Ibu Rina ingin membeli <strong>1 kg telur</strong>. Ternyata anak timbangan 1 kg sedang dipinjam, yang ada hanya anak timbangan <strong>500 gram</strong>. Berapa buah anak timbangan 500 gram yang harus dipasang?</p>
+            <p style="margin-top:8px; background:#f0fdfa; padding:10px 14px; border-radius:12px;">
+              <strong>💡 Penyelesaian:</strong> Ingat bahwa 1 kg = 1.000 gram.<br/>
+              500 g + 500 g = 1.000 g. Jadi Bos Warung cukup memasang <strong>2 buah anak timbangan 500 gram</strong>!
+            </p>
+          </div>
+
+          <div class="case-card">
+            <span class="case-tag" style="background:#f59e0b; color:#1e293b;">Kasus 3 • Mengemas Ulang Stok Warung</span>
+            <h4 style="margin-bottom:6px; color:var(--ocean-deep);">Membagi Tepung ke Kantong Kecil</h4>
+            <p>Warungmu punya persediaan <strong>3 kg tepung terigu</strong>. Kamu ingin membungkusnya ke dalam kantong-kantong kecil seberat <strong>5 ons</strong> per bungkus. Berapa bungkus yang didapat?</p>
+            <p style="margin-top:8px; background:#fffbeb; padding:10px 14px; border-radius:12px;">
+              <strong>💡 Penyelesaian:</strong> Ubah 3 kg ke ons → 3 × 10 ons = <strong>30 ons</strong>.<br/>
+              Lalu bagi: 30 ons ÷ 5 ons = <strong>6 bungkus tepung</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 4: PEMBAHASAN BERTAHAP -->
+        <div id="tab-pembahasan" class="tab-content">
+          <div class="story-box">
+            <strong>🪜 Belajar Pelan-Pelan Langkah Demi Langkah!</strong><br/>
+            Klik tombol <strong>"Buka Langkah Berikutnya"</strong> untuk melihat cara mudah menghitung berat gabungan tanpa bingung.
+          </div>
+
+          <div class="case-card" style="background:#fffbeb; border-color:#fbbf24;">
+            <strong style="color:#92400e;">🎯 Soal Latihan Contoh:</strong>
+            <p style="font-size:1.08rem; margin-top:4px;">
+              Di keranjang belanja Kak Siti ada <strong>1 kg apel</strong>, <strong>4 ons jeruk</strong>, dan <strong>200 gram anggur</strong>.
+              Berapa <strong>gram</strong> total berat buah di keranjang Kak Siti?
+            </p>
+          </div>
+
+          <div class="stepper-controls">
+            <button class="btn-game btn-primary" onclick="nextStepGuide()">➡️ Buka Langkah Berikutnya</button>
+            <button class="btn-game btn-secondary" onclick="resetStepGuide()">🔄 Ulangi dari Awal</button>
+          </div>
+
+          <div id="step-guide-container">
+            <div class="step-box revealed" data-step="1">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Tentukan satuan yang diminta soal!</strong>
+                <p>Soal bertanya: <em>"Berapa <strong>gram</strong> total berat buah?"</em> Artinya, semua berat harus kita ubah ke satuan <strong>gram (g)</strong> dulu.</p>
+              </div>
+            </div>
+            <div class="step-box" data-step="2" style="display:none;">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Ubah 1 kg apel ke gram!</strong>
+                <p>Karena 1 kg = 1.000 gram, maka berat apel = <strong>1.000 gram</strong>.</p>
+              </div>
+            </div>
+            <div class="step-box" data-step="3" style="display:none;">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Ubah 4 ons jeruk ke gram!</strong>
+                <p>Karena 1 ons = 100 gram, maka 4 ons = 4 × 100 gram = <strong>400 gram</strong>.</p>
+              </div>
+            </div>
+            <div class="step-box" data-step="4" style="display:none;">
+              <div class="step-num">4</div>
+              <div>
+                <strong>Jumlahkan semuanya karena satuannya sudah sama!</strong>
+                <p>1.000 g (apel) + 400 g (jeruk) + 200 g (anggur) = <strong>1.600 gram</strong>! 🎉<br/>
+                <em>(Hebat! 1.600 gram juga sama dengan 1 kg lebih 600 gram.)</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: FAKTA UNIK -->
+        <div id="tab-fakta" class="tab-content">
+          <div class="story-box">
+            <strong>🌟 Tahukah Kamu? Fakta Seru Tentang Berat di Warung & Samudra!</strong>
+          </div>
+
+          <div class="fact-grid">
+            <div class="fact-card">
+              <span class="fact-emoji">💧</span>
+              <h4>1 Liter Air ≈ 1 Kilogram!</h4>
+              <p>Jika kamu mengisi botol besar dengan 1 liter air bersih, berat air di dalamnya hampir tepat <strong>1 kilogram (1.000 gram)</strong>!</p>
+            </div>
+            <div class="fact-card">
+              <span class="fact-emoji">🏪</span>
+              <h4>Kenapa Warung Madura Pakai "Ons"?</h4>
+              <p>Di Indonesia, 1 ons sama dengan <strong>1 hektogram (100 gram)</strong>. Kata "ons" mudah diucapkan cepat saat pembeli ingin belanja bumbu dapur sedikit saja.</p>
+            </div>
+            <div class="fact-card">
+              <span class="fact-emoji">🐋</span>
+              <h4>Paus Biru di Samudra</h4>
+              <p>Paus biru adalah hewan terberat di bumi! Beratnya bisa mencapai <strong>150.000 kilogram</strong> — sama dengan berat 3.000 karung beras besar!</p>
+            </div>
+            <div class="fact-card">
+              <span class="fact-emoji">🪶</span>
+              <h4>Besi 1 kg vs Kapas 1 kg</h4>
+              <p>Mana yang lebih berat: 1 kg besi atau 1 kg kapas? Jawabannya <strong>SAMA BERAT!</strong> Keduanya sama-sama 1 kg, hanya saja kapas terlihat lebih besar volumenya.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="materi-complete-bar">
+          <div>
+            <h3 style="color:#065f46;">Sudah paham semua materi pengukuran berat?</h3>
+            <p style="color:#047857; font-size:0.95rem;">Klik tombol di samping untuk klaim <strong>+50 XP</strong>, <strong>+30 Koin Harta</strong>, dan Lencana <strong>Bos Pintar</strong>!</p>
+          </div>
+          <button class="btn-game btn-success" id="btn-complete-materi" onclick="completeMateri()">
+            ✅ Tandai Selesai Membaca
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PANDUAN & CARA MAIN ==================== -->
+    <section id="view-panduan" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>🧭 Panduan & Cara Main</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-game btn-tts" onclick="toggleSpeak(this, 'Selamat datang di panduan bermain! Pertama, tulis namamu di bagian atas. Kedua, pelajari materi dan coba timbangan. Ketiga, selesaikan misi untuk mengumpulkan XP, naik level, koin harta, dan lencana. Ayo coba tombol uji coba di bawah!')">
+              🔈 Bacakan Panduan
+            </button>
+            <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🗺️ Cara Menggunakan 6 Kartu Misi</h3>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <h4>1️⃣ Tulis Nama Bos di Atas</h4>
+            <p>Ketik namamu di kotak <strong>"Bos:"</strong> pada papan atas agar progres, koin, dan lencanamu tersimpan otomatis di perangkat ini.</p>
+          </div>
+          <div class="guide-item">
+            <h4>2️⃣ Pakai Tombol Suara & Narasi</h4>
+            <p>Klik tombol <strong>🔈 Bacakan</strong> jika ingin mendengarkan materi dibacakan dengan suara Bahasa Indonesia. Klik <strong>🔊 Suara</strong> di atas untuk mematikan efek bunyi.</p>
+          </div>
+          <div class="guide-item">
+            <h4>3️⃣ Kumpulkan XP & Naik Level</h4>
+            <p>Setiap menyelesaikan bacaan, aktivitas, atau soal, kamu mendapat <strong>XP</strong>. Setiap <strong>100 XP</strong>, Level Bos Warungmu akan naik!</p>
+          </div>
+          <div class="guide-item">
+            <h4>4️⃣ Raih Koin & Lencana Harta</h4>
+            <p>Jawaban yang benar dan misi yang tuntas memberimu <strong>🪙 Koin Virtual</strong> dan <strong>🏅 Lencana Spesial</strong> yang tersimpan di Ruang Koleksi.</p>
+          </div>
+        </div>
+
+        <div class="trial-arena">
+          <h3 style="color:var(--ocean-deep); margin-bottom:8px;">🧪 Uji Coba Interaksi Cepat!</h3>
+          <p style="margin-bottom:16px; color:var(--text-muted);">
+            Pelanggan pertama datang dan bertanya: <strong>"Bos, 1 kilogram beras itu sama dengan berapa gram ya?"</strong><br/>
+            Ayo klik tombol jawaban di bawah untuk mengetes efek suara, animasi XP, dan koin!
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            <button class="btn-game btn-secondary" onclick="runTrialAnswer(false)">A. 100 gram</button>
+            <button class="btn-game btn-gold" onclick="runTrialAnswer(true)">B. 1.000 gram</button>
+            <button class="btn-game btn-secondary" onclick="runTrialAnswer(false)">C. 10 gram</button>
+          </div>
+          <div class="trial-feedback" id="trial-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ARENA AKTIVITAS LKPD ==================== -->
+    <section id="view-aktivitas" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>⚖️ Arena Aktivitas LKPD — Warung Madura</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-game btn-tts" id="tts-lkpd-btn" onclick="speakCurrentLkpdMission()">🔈 Bacakan Instruksi</button>
+            <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <div class="lkpd-progress-bar">
+          <div>
+            <strong style="color:var(--ocean-deep); font-size:1.05rem;">📋 Progres 4 Misi LKPD Pengukuran Berat:</strong>
+            <span id="lkpd-progress-text" style="font-weight:900; color:#0284c7; margin-left:6px;">0 / 4 Misi Selesai</span>
+          </div>
+          <span class="status-badge status-belum" id="lkpd-all-badge">Belum Tuntas</span>
+        </div>
+
+        <div class="lkpd-tabs" role="tablist">
+          <button class="lkpd-tab-btn active" id="tab-btn-m1" onclick="openLkpdMission('m1', this)">
+            <span>📦 Misi 1: Sortir Satuan</span>
+            <span id="m1-check">⬜</span>
+          </button>
+          <button class="lkpd-tab-btn" id="tab-btn-m2" onclick="openLkpdMission('m2', this)">
+            <span>🎚️ Misi 2: Lab Slider</span>
+            <span id="m2-check">⬜</span>
+          </button>
+          <button class="lkpd-tab-btn" id="tab-btn-m3" onclick="openLkpdMission('m3', this)">
+            <span>🃏 Misi 3: Cocokkan Kartu</span>
+            <span id="m3-check">⬜</span>
+          </button>
+          <button class="lkpd-tab-btn" id="tab-btn-m4" onclick="openLkpdMission('m4', this)">
+            <span>🌾 Misi 4: Tuang Beras</span>
+            <span id="m4-check">⬜</span>
+          </button>
+        </div>
+
+        <!-- MISI 1 -->
+        <div id="lkpd-m1" class="lkpd-mission-panel active">
+          <div class="story-box">
+            <strong>📦 Misi 1 — Seret atau Ketuk: Pilih Satuan Berat yang Tepat!</strong><br/>
+            Stok barang baru tiba di Warung Madura! <strong>Seret (drag)</strong> atau <strong>ketuk kartu lalu ketuk keranjang</strong> untuk mengelompokkan benda ke satuan paling tepat (<strong>Kilogram</strong>, <strong>Ons</strong>, atau <strong>Gram</strong>).
+          </div>
+
+          <div class="dnd-source-tray" id="dnd-source-tray" data-zone="tray"></div>
+
+          <div class="dnd-zones-grid">
+            <div class="dnd-zone" data-zone="kg" onclick="handleZoneTap('kg')">
+              <div class="dnd-zone-header">
+                <strong>📦 Keranjang Kilogram (kg)</strong>
+                <span>Benda berat (misal karung / buah banyak)</span>
+              </div>
+              <div class="dnd-zone-items" id="dnd-zone-kg"></div>
+            </div>
+            <div class="dnd-zone" data-zone="ons" onclick="handleZoneTap('ons')">
+              <div class="dnd-zone-header">
+                <strong>🥣 Keranjang Ons (hg)</strong>
+                <span>Benda sedang / bumbu warung (100g–500g)</span>
+              </div>
+              <div class="dnd-zone-items" id="dnd-zone-ons"></div>
+            </div>
+            <div class="dnd-zone" data-zone="g" onclick="handleZoneTap('g')">
+              <div class="dnd-zone-header">
+                <strong>🧂 Keranjang Gram (g)</strong>
+                <span>Benda sangat ringan / kemasan kecil</span>
+              </div>
+              <div class="dnd-zone-items" id="dnd-zone-g"></div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-game btn-success" onclick="checkMission1()">✅ Cek Jawaban</button>
+            <button class="btn-game btn-secondary" onclick="resetMission1()">🔄 Reset Misi 1</button>
+          </div>
+          <div class="mission-feedback" id="m1-feedback"></div>
+        </div>
+
+        <!-- MISI 2 -->
+        <div id="lkpd-m2" class="lkpd-mission-panel">
+          <div class="story-box">
+            <strong>🎚️ Misi 2 — Simulasi Lab Slider: Racik Pesanan Pelanggan!</strong><br/>
+            Kapten Nelayan memesan bahan makanan dengan berat total <strong>tepat sesuai target</strong>! Geser 3 slider barang di bawah ini dan perhatikan <strong>jarum timbangan SVG</strong> serta <strong>perhitungan konversi otomatis</strong> di layar.
+          </div>
+
+          <div class="lab-target-badge">
+            <span id="lab-order-title">🎯 Pesanan 1/2: Ibu Sinta minta TEPAT 1.500 gram (1,5 kg)!</span>
+            <span id="lab-order-status" style="background:#fbbf24; color:#1e293b; padding:4px 12px; border-radius:999px; font-size:0.88rem;">Belum Pas</span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-visual-box">
+              <svg viewBox="0 0 320 260" style="width:100%; max-width:300px; height:auto;">
+                <path d="M50,60 L270,60 L242,84 L78,84 Z" fill="#f59e0b" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="148" y="84" width="24" height="22" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+                <rect x="65" y="104" width="190" height="136" rx="24" fill="#0284c7" stroke="#023e6b" stroke-width="5"/>
+                <rect x="48" y="232" width="224" height="16" rx="8" fill="#023e6b"/>
+                <circle cx="160" cy="172" r="54" fill="#ffffff" stroke="#fbbf24" stroke-width="6"/>
+                <text x="160" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="#023e6b">0 / 3 kg</text>
+                <text x="200" y="176" text-anchor="middle" font-size="10" font-weight="900" fill="#023e6b">750g</text>
+                <text x="160" y="218" text-anchor="middle" font-size="10" font-weight="900" fill="#023e6b">1,5 kg</text>
+                <text x="120" y="176" text-anchor="middle" font-size="10" font-weight="900" fill="#023e6b">2,25kg</text>
+                <g id="lab-svg-needle" transform="rotate(0 160 172)" style="transition: transform 0.25s ease-out;">
+                  <line x1="160" y1="172" x2="160" y2="128" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                  <polygon points="160,122 154,134 166,134" fill="#ef4444"/>
+                </g>
+                <circle cx="160" cy="172" r="8" fill="#023e6b"/>
+                <text id="lab-pan-visual" x="160" y="48" text-anchor="middle" font-size="26">🧺</text>
+              </svg>
+
+              <div class="scale-readout-grid">
+                <div class="readout-box">
+                  <span>Total Gram</span>
+                  <strong id="lab-out-g">0 g</strong>
+                </div>
+                <div class="readout-box">
+                  <span>Total Ons</span>
+                  <strong id="lab-out-ons">0 ons</strong>
+                </div>
+                <div class="readout-box">
+                  <span>Total Kg</span>
+                  <strong id="lab-out-kg">0 kg</strong>
+                </div>
+              </div>
+              <p id="lab-formula-live" style="margin-top:10px; font-weight:800; color:var(--ocean-deep); font-size:0.92rem;">
+                0 g + 0 g + 0 g = 0 g
+              </p>
+            </div>
+
+            <div class="lab-controls-box">
+              <div class="slider-group">
+                <div class="slider-group-head">
+                  <span>🌾 Beras (1 kg = 1.000 g)</span>
+                  <span id="val-slider-kg" style="color:#0284c7;">0 kg</span>
+                </div>
+                <input type="range" id="slider-kg" min="0" max="2" step="1" value="0" oninput="updateLabSim()" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-group-head">
+                  <span>🍬 Gula (1 ons = 100 g)</span>
+                  <span id="val-slider-ons" style="color:#d97706;">0 ons</span>
+                </div>
+                <input type="range" id="slider-ons" min="0" max="8" step="1" value="0" oninput="updateLabSim()" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-group-head">
+                  <span>🧂 Merica (kelipatan 50 g)</span>
+                  <span id="val-slider-g" style="color:#0d9488;">0 g</span>
+                </div>
+                <input type="range" id="slider-g" min="0" max="200" step="50" value="0" oninput="updateLabSim()" />
+              </div>
+              <div class="action-row" style="margin-top:14px;">
+                <button class="btn-game btn-success" style="flex:1;" onclick="checkMission2()">✅ Cek Jawaban</button>
+                <button class="btn-game btn-secondary" onclick="resetMission2()">🔄 Reset</button>
+              </div>
+            </div>
+          </div>
+          <div class="mission-feedback" id="m2-feedback"></div>
+        </div>
+
+        <!-- MISI 3 -->
+        <div id="lkpd-m3" class="lkpd-mission-panel">
+          <div class="story-box">
+            <strong>🃏 Misi 3 — Cocokkan Kartu Satuan Setara (Skor Kombo!):</strong><br/>
+            Temukan <strong>6 pasangan kartu</strong> yang memiliki berat <strong>SAMA</strong> (contoh: <code>1 kg</code> cocok dengan <code>1.000 g</code>). Cocokkan berturut-turut tanpa salah untuk membangun <strong>Kombo Koin</strong>!
+          </div>
+
+          <div class="match-stats-bar">
+            <span>✅ Pasangan Cocok: <strong id="match-found-count">0 / 6</strong></span>
+            <span>🔥 Kombo Saat Ini: <strong id="match-combo-count">0x</strong></span>
+            <span>🏆 Skor Misi: <strong id="match-score-count">0</strong></span>
+          </div>
+
+          <div class="match-grid" id="match-grid"></div>
+
+          <div class="action-row">
+            <button class="btn-game btn-success" onclick="checkMission3()">✅ Cek Status Misi</button>
+            <button class="btn-game btn-secondary" onclick="resetMission3()">🔄 Acak & Reset Kartu</button>
+          </div>
+          <div class="mission-feedback" id="m3-feedback"></div>
+        </div>
+
+        <!-- MISI 4 -->
+        <div id="lkpd-m4" class="lkpd-mission-panel">
+          <div class="story-box">
+            <strong>🌾 Misi 4 — Tap & Hold: Tuang Beras Pas Takaran!</strong><br/>
+            Tekan dan <strong>TAHAN</strong> tombol kuning di bawah untuk menuang beras ke dalam karung. <strong>LEPASKAN</strong> tepat ketika indikator berada di dalam <strong>zona hijau target</strong>! Selesaikan 2 pesanan pelanggan berturut-turut.
+          </div>
+
+          <div class="hold-arena">
+            <div style="font-size:1.1rem; font-weight:900; color:var(--ocean-deep); margin-bottom:6px;" id="hold-order-text">
+              🎯 Pesanan 1/2: Tuang Beras tepat 1.000 gram (1 kg)! (Zona Hijau: 920 g – 1.080 g)
+            </div>
+
+            <svg viewBox="0 0 180 150" style="width:150px; height:125px; margin:6px auto; display:block;">
+              <rect id="hold-rice-stream" x="85" y="0" width="10" height="55" fill="#fef3c7" opacity="0"/>
+              <path d="M45,45 Q35,135 55,140 L125,140 Q145,135 135,45 Z" fill="#d97706" stroke="#78350f" stroke-width="4"/>
+              <path d="M50,45 Q90,32 130,45" fill="none" stroke="#78350f" stroke-width="4"/>
+              <clipPath id="sack-clip">
+                <path d="M48,48 Q38,132 56,137 L124,137 Q142,132 132,48 Z"/>
+              </clipPath>
+              <rect id="hold-sack-fill" x="35" y="140" width="110" height="0" fill="#fef9c3" clip-path="url(#sack-clip)"/>
+              <text x="90" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#78350f">BERAS</text>
+            </svg>
+
+            <div class="hold-readout" id="hold-current-g">0 g</div>
+
+            <div class="hold-meter-wrap">
+              <div class="hold-meter-track">
+                <div class="hold-target-zone" id="hold-target-zone" style="left:46%; width:8%;"></div>
+                <div class="hold-meter-fill" id="hold-meter-fill"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; color:var(--text-muted); margin-top:4px;">
+                <span>0 g</span>
+                <span>500 g</span>
+                <span>1.000 g (1 kg)</span>
+                <span>1.500 g</span>
+                <span>2.000 g</span>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <button class="btn-game btn-hold-pour" id="btn-hold-pour" type="button">
+                👇 TAHAN UNTUK MENUANG BERAS
+              </button>
+            </div>
+
+            <div class="action-row" style="justify-content:center;">
+              <button class="btn-game btn-success" onclick="checkMission4()">✅ Cek Takaran</button>
+              <button class="btn-game btn-secondary" onclick="resetMission4Round()">🔄 Kosongkan Karung</button>
+            </div>
+          </div>
+          <div class="mission-feedback" id="m4-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LATIHAN SOAL ADAPTIF (TAHAP 3 PENUH) ==================== -->
+    <section id="view-latihan" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>🎯 Latihan Soal Adaptif (5 Soal Bertingkat)</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-game btn-tts" onclick="speakCurrentLatihan()">🔈 Bacakan Soal</button>
+            <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <div class="quiz-top-bar">
+          <span>📝 Soal <strong id="latihan-num">1</strong> dari 5</span>
+          <span class="diff-badge diff-mudah" id="latihan-diff">Mudah</span>
+          <span>⭐ Benar: <strong id="latihan-correct-count">0</strong></span>
+        </div>
+
+        <div id="latihan-body">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ASESMEN SUMATIF MODEL AKM (TAHAP 3 PENUH) ==================== -->
+    <section id="view-asesmen" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>🏆 Asesmen Sumatif Model AKM</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+            <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <!-- Timer Opsional -->
+        <div class="timer-bar no-print">
+          <div>
+            <strong>⏱️ Timer Opsional (10 Menit):</strong>
+            <span class="timer-display" id="akm-timer-display">10:00</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="icon-btn" id="btn-akm-timer" onclick="toggleAkmTimer()">▶️ Mulai Timer</button>
+            <button class="icon-btn home-btn" onclick="resetAkmExam()">🔄 Ulangi Asesmen</button>
+          </div>
+        </div>
+
+        <!-- Stimulus Tabel AKM -->
+        <div class="stimulus-box no-print" id="akm-stimulus-area">
+          <h3 style="color:var(--ocean-deep); margin-bottom:6px;">📜 Stimulus Data: Daftar Kemasan Barang Warung Madura Pulau Harta</h3>
+          <p>Perhatikan tabel berat kemasan barang yang dijual di Warung Madura Pulau Harta berikut untuk menjawab soal nomor 1 sampai 5!</p>
+          <table class="stimulus-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Barang</th>
+                <th>Berat per 1 Bungkus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>🌾 Beras Pulen</td><td><strong>1 kg</strong> (1.000 gram)</td></tr>
+              <tr><td>2</td><td>🍬 Gula Pasir</td><td><strong>500 gram</strong> (5 ons)</td></tr>
+              <tr><td>3</td><td>🥚 Telur Ayam</td><td><strong>250 gram</strong></td></tr>
+              <tr><td>4</td><td>🥟 Tepung Terigu</td><td><strong>2 ons</strong> (200 gram)</td></tr>
+              <tr><td>5</td><td>☕ Kopi Bubuk</td><td><strong>100 gram</strong> (1 ons)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Daftar 5 Soal AKM -->
+        <form id="akm-form" class="no-print" onsubmit="event.preventDefault(); submitAkmExam();">
+          <!-- Soal 1: Pilihan Ganda -->
+          <div class="akm-item">
+            <span class="akm-type-tag">Soal 1 • Pilihan Ganda (TP 1: Konversi & Penjumlahan)</span>
+            <p class="quiz-question-text">1. Pak Nelayan membeli <strong>1 bungkus Beras Pulen</strong> dan <strong>2 bungkus Gula Pasir</strong>. Berapa total berat belanjaan Pak Nelayan dalam satuan <strong>gram</strong>?</p>
+            <div class="akm-radio-list">
+              <label class="akm-choice-label"><input type="radio" name="akm_q1" value="A"> A. 1.500 gram</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q1" value="B"> B. 2.000 gram</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q1" value="C"> C. 2.500 gram</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q1" value="D"> D. 3.000 gram</label>
+            </div>
+          </div>
+
+          <!-- Soal 2: PG Kompleks -->
+          <div class="akm-item">
+            <span class="akm-type-tag" style="background:#0d9488;">Soal 2 • Pilihan Ganda Kompleks — Pilih SEMUA pernyataan yang BENAR! (TP 1 & TP 2)</span>
+            <p class="quiz-question-text">2. Berdasarkan tabel kemasan barang di atas, berilah tanda centang (✓) pada <strong>3 pernyataan yang BENAR</strong>!</p>
+            <div class="akm-check-list">
+              <label class="akm-choice-label"><input type="checkbox" name="akm_q2" value="1"> 5 bungkus Tepung Terigu beratnya sama dengan 1 kg.</label>
+              <label class="akm-choice-label"><input type="checkbox" name="akm_q2" value="2"> 2 bungkus Telur Ayam beratnya sama dengan 5 ons.</label>
+              <label class="akm-choice-label"><input type="checkbox" name="akm_q2" value="3"> 4 bungkus Kopi Bubuk beratnya sama dengan 1 kg.</label>
+              <label class="akm-choice-label"><input type="checkbox" name="akm_q2" value="4"> 1 bungkus Beras Pulen lebih ringan daripada 3 bungkus Gula Pasir.</label>
+            </div>
+          </div>
+
+          <!-- Soal 3: Menjodohkan -->
+          <div class="akm-item">
+            <span class="akm-type-tag" style="background:#d97706;">Soal 3 • Menjodohkan (TP 1: Kesetaraan Satuan Berat)</span>
+            <p class="quiz-question-text">3. Jodohkan daftar belanja di sebelah kiri dengan total berat setaranya di sebelah kanan!</p>
+            <div class="akm-match-row">
+              <strong>A. 3 bungkus Beras Pulen</strong>
+              <span>➡️</span>
+              <select class="akm-select" id="akm_q3_a">
+                <option value="">-- Pilih Berat Setara --</option>
+                <option value="600g">600 gram</option>
+                <option value="1kg">1 kilogram (10 ons)</option>
+                <option value="3000g">3.000 gram</option>
+              </select>
+            </div>
+            <div class="akm-match-row">
+              <strong>B. 1 bungkus Gula Pasir + 5 bungkus Kopi Bubuk</strong>
+              <span>➡️</span>
+              <select class="akm-select" id="akm_q3_b">
+                <option value="">-- Pilih Berat Setara --</option>
+                <option value="600g">600 gram</option>
+                <option value="1kg">1 kilogram (10 ons)</option>
+                <option value="3000g">3.000 gram</option>
+              </select>
+            </div>
+            <div class="akm-match-row">
+              <strong>C. 3 bungkus Tepung Terigu</strong>
+              <span>➡️</span>
+              <select class="akm-select" id="akm_q3_c">
+                <option value="">-- Pilih Berat Setara --</option>
+                <option value="600g">600 gram</option>
+                <option value="1kg">1 kilogram (10 ons)</option>
+                <option value="3000g">3.000 gram</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Soal 4: Isian Singkat / Angka -->
+          <div class="akm-item">
+            <span class="akm-type-tag" style="background:#0284c7;">Soal 4 • Isian Singkat Angka (TP 2: Operasi Hitung Berat)</span>
+            <p class="quiz-question-text">4. Ibu Rina membeli <strong>4 bungkus Telur Ayam</strong> dan <strong>2 bungkus Tepung Terigu</strong>. Berapa <strong>ons</strong> total berat seluruh belanjaan Ibu Rina? (Tulis angkanya saja)</p>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+              <input type="number" class="akm-input-num" id="akm_q4" placeholder="Contoh: 12" />
+              <strong style="font-size:1.1rem; color:var(--ocean-deep);">ons</strong>
+            </div>
+          </div>
+
+          <!-- Soal 5: Pilihan Ganda HOTS -->
+          <div class="akm-item">
+            <span class="akm-type-tag" style="background:#ef4444;">Soal 5 • Pilihan Ganda HOTS (TP 3: Pemecahan Masalah)</span>
+            <p class="quiz-question-text">5. Perahu kecil milik Kak Dani hanya mampu membawa muatan maksimal <strong>3 kg</strong>. Di dalam perahu sudah ada <strong>2 bungkus Beras Pulen</strong> dan <strong>1 bungkus Gula Pasir</strong>. Berapa bungkus <strong>Kopi Bubuk</strong> paling banyak yang masih boleh ditambahkan agar tidak melebihi batas muatan?</p>
+            <div class="akm-radio-list">
+              <label class="akm-choice-label"><input type="radio" name="akm_q5" value="A"> A. 3 bungkus Kopi Bubuk</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q5" value="B"> B. 5 bungkus Kopi Bubuk</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q5" value="C"> C. 8 bungkus Kopi Bubuk</label>
+              <label class="akm-choice-label"><input type="radio" name="akm_q5" value="D"> D. 10 bungkus Kopi Bubuk</label>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-game btn-success" style="flex:1;">✅ Kumpulkan & Nilai Asesmen AKM</button>
+          </div>
+        </form>
+
+        <!-- Hasil Penilaian, Ringkasan TP & Sertifikat Digital -->
+        <div id="akm-result-area" style="display:none;">
+          <div class="story-box" style="background:#ecfdf5; border-color:#10b981;">
+            <h3 style="color:#065f46; margin-bottom:6px;">🎉 Hasil Asesmen Sumatif AKM</h3>
+            <p style="font-size:1.25rem;">Skor Akhir: <strong id="akm-final-score" style="font-size:1.8rem; color:#047857;">0</strong> / 100 — <strong id="akm-predikat">-</strong></p>
+          </div>
+
+          <h3 style="color:var(--ocean-deep); margin:16px 0 10px;">📊 Ringkasan Ketercapaian Tujuan Pembelajaran (TP)</h3>
+          <table class="stimulus-table" id="akm-tp-table">
+            <thead>
+              <tr>
+                <th>Tujuan Pembelajaran (TP)</th>
+                <th>Status Ketercapaian</th>
+              </tr>
+            </thead>
+            <tbody id="akm-tp-tbody"></tbody>
+          </table>
+
+          <!-- Sertifikat Digital Kelulusan -->
+          <div class="certificate-box" id="digital-certificate">
+            <div style="font-size:2.4rem; margin-bottom:4px;">🏆🏝️⚖️</div>
+            <h3>Sertifikat Kelulusan Digital</h3>
+            <p style="font-weight:700; color:var(--text-muted);">Diberikan kepada Bos Warung Madura Pulau Harta:</p>
+            <div class="cert-name" id="cert-student-name">Bos Cilik</div>
+            <p style="max-width:600px; margin:8px auto; font-size:1.02rem;">
+              Telah menyelesaikan <strong>Asesmen Sumatif AKM Matematika SD Kelas 3</strong> materi <strong>Pengukuran Berat (kg, ons, gram)</strong> dengan hasil:
+            </p>
+            <p style="font-size:1.4rem; font-weight:900; color:var(--ocean-deep); margin:8px 0;">
+              Nilai: <span id="cert-score">100</span> / 100 (<span id="cert-predikat">Sangat Baik</span>)
+            </p>
+            <div class="cert-meta">
+              <span>📅 Tanggal: <span id="cert-date">-</span></span>
+              <span>⚓ Kapten Pulau Harta (Guru Kelas 3)</span>
+            </div>
+          </div>
+
+          <div class="action-row no-print">
+            <button class="btn-game btn-primary" onclick="window.print()">🖨️ Cetak Sertifikat & Hasil</button>
+            <button class="btn-game btn-gold" onclick="downloadCsvRekap()">📥 Unduh Rekap CSV</button>
+            <button class="btn-game btn-secondary" onclick="resetAkmExam()">🔄 Kerjakan Ulang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: RUANG KOLEKSI & PAPAN PERINGKAT (TAHAP 3 PENUH) ==================== -->
+    <section id="view-koleksi" class="view-section">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>💎 Ruang Koleksi & Papan Peringkat</h2>
+          <button class="btn-game btn-secondary" onclick="navigateTo('view-home')">⬅️ Kembali ke Peta</button>
+        </div>
+
+        <h3 style="color:var(--ocean-deep); margin-bottom:10px;">📊 Ringkasan Progres Belajar</h3>
+        <div class="summary-stats-grid">
+          <div class="summary-stat-card">
+            <span>Level Bos</span>
+            <strong id="col-level">Lv. 1</strong>
+          </div>
+          <div class="summary-stat-card">
+            <span>Total XP</span>
+            <strong id="col-xp">0 XP</strong>
+          </div>
+          <div class="summary-stat-card">
+            <span>Koin Harta</span>
+            <strong id="col-coins">0 🪙</strong>
+          </div>
+          <div class="summary-stat-card">
+            <span>Misi Selesai</span>
+            <strong id="col-missions">0 / 6</strong>
+          </div>
+          <div class="summary-stat-card">
+            <span>Skor AKM Terbaik</span>
+            <strong id="col-best-akm">-</strong>
+          </div>
+        </div>
+
+        <h3 style="color:var(--ocean-deep); margin-bottom:10px;">🏅 Galeri Lencana Harta Karun</h3>
+        <div class="badge-gallery" id="badge-gallery-grid">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="color:var(--ocean-deep);">🏆 Papan Peringkat Skor Lokal (Perangkat Ini)</h3>
+          <button class="icon-btn" style="background:#ef4444; box-shadow:0 3px 0 #b91c1c;" onclick="clearLeaderboard()">🗑️ Reset Peringkat</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Bos</th>
+                <th>Skor AKM</th>
+                <th>Level</th>
+                <th>Koin</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <tr><td colspan="6" style="text-align:center; color:#64748b;">Belum ada skor asesmen tersimpan. Selesaikan Asesmen AKM untuk masuk peringkat!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA 100% OFFLINE (TAHAP 1 + TAHAP 2 + TAHAP 3)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. STATE GLOBAL, LOCALSTORAGE & AUDIO WEB API
+       ======================================================================== */
+    const STORAGE_KEY = 'warung_madura_berat_v3';
+    const LEADERBOARD_KEY = 'warung_madura_leaderboard_v3';
+
+    let appState = {
+      playerName: 'Cilik',
+      xp: 0,
+      coins: 0,
+      muted: false,
+      completed: {
+        materi: false,
+        panduan: false,
+        aktivitas: false,
+        latihan: false,
+        asesmen: false,
+        koleksi: false
+      },
+      lkpdDone: { m1: false, m2: false, m3: false, m4: false },
+      bestAkmScore: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            completed: { ...appState.completed, ...(parsed.completed || {}) },
+            lkpdDone: { ...appState.lkpdDone, ...(parsed.lkpdDone || {}) }
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    let audioCtx = null;
+    function playTone(freq, duration = 0.14, type = 'sine', vol = 0.15) {
+      if (appState.muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12, 'triangle', 0.18);
+      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.18), 100);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.2), 200);
+    }
+
+    function playErrorSound() {
+      playTone(220, 0.18, 'sawtooth', 0.12);
+      setTimeout(() => playTone(180, 0.22, 'sawtooth', 0.12), 140);
+    }
+
+    function playClickSound() {
+      playTone(440, 0.06, 'sine', 0.08);
+    }
+
+    function toggleMute() {
+      appState.muted = !appState.muted;
+      const btn = document.getElementById('btn-mute');
+      if (appState.muted) {
+        btn.classList.add('muted');
+        btn.textContent = '🔇 Diam';
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      } else {
+        btn.classList.remove('muted');
+        btn.textContent = '🔊 Suara';
+        playClickSound();
+      }
+      saveState();
+    }
+
+    /* Text-to-Speech (Bahasa Indonesia) */
+    let activeTtsBtn = null;
+    function toggleSpeak(btn, text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser ini belum mendukung fitur baca suara.');
+        return;
+      }
+      if (window.speechSynthesis.speaking && activeTtsBtn === btn) {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('speaking');
+        activeTtsBtn = null;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (activeTtsBtn) activeTtsBtn.classList.remove('speaking');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.95;
+      btn.classList.add('speaking');
+      activeTtsBtn = btn;
+      utter.onend = () => {
+        btn.classList.remove('speaking');
+        activeTtsBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* Toast & Reward */
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className = 'toast';
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.3s';
+        setTimeout(() => div.remove(), 320);
+      }, 2800);
+    }
+
+    function addReward(xpAmt, coinAmt, message) {
+      const oldLv = Math.floor(appState.xp / 100) + 1;
+      appState.xp += xpAmt;
+      appState.coins += coinAmt;
+      const newLv = Math.floor(appState.xp / 100) + 1;
+      saveState();
+      updateHudUI();
+      if (message) showToast(message);
+      if (newLv > oldLv) {
+        setTimeout(() => showToast(`🎉 NAIK LEVEL! Sekarang kamu Level ${newLv}!`), 600);
+      }
+    }
+
+    function updateHudUI() {
+      const level = Math.floor(appState.xp / 100) + 1;
+      const xpInLevel = appState.xp % 100;
+      document.getElementById('hud-level').textContent = level;
+      document.getElementById('hud-xp-text').textContent = `${xpInLevel} / 100`;
+      document.getElementById('hud-xp-fill').style.width = `${xpInLevel}%`;
+      document.getElementById('hud-coins').textContent = appState.coins;
+      document.getElementById('hero-player-name').textContent = appState.playerName || 'Cilik';
+      document.getElementById('player-name-input').value = appState.playerName || '';
+
+      const doneCount = Object.values(appState.completed).filter(Boolean).length;
+      document.getElementById('hud-progress').textContent = `${doneCount}/6`;
+
+      const mapStatus = [
+        ['materi', 'badge-status-materi'],
+        ['panduan', 'badge-status-panduan'],
+        ['aktivitas', 'badge-status-aktivitas'],
+        ['latihan', 'badge-status-latihan'],
+        ['asesmen', 'badge-status-asesmen'],
+        ['koleksi', 'badge-status-koleksi']
+      ];
+      mapStatus.forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (appState.completed[key]) {
+          el.textContent = 'Selesai ✓';
+          el.className = 'status-badge status-selesai';
+        }
+      });
+
+      if (appState.completed.materi) {
+        const btnM = document.getElementById('btn-complete-materi');
+        if (btnM) {
+          btnM.textContent = '✅ Materi Sudah Selesai';
+          btnM.disabled = true;
+        }
+      }
+      updateLkpdProgressUI();
+    }
+
+    /* Navigasi SPA */
+    function navigateTo(viewId) {
+      playClickSound();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewId === 'view-koleksi') {
+        if (!appState.completed.koleksi) {
+          appState.completed.koleksi = true;
+          saveState();
+          updateHudUI();
+        }
+        renderKoleksiView();
+      }
+    }
+
+    /* ========================================================================
+       2. ANIMASI LATAR GELEMBUNG SAMUDRA (CANVAS)
+       ======================================================================== */
+    function initOceanCanvas() {
+      const canvas = document.getElementById('ocean-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let bubbles = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      for (let i = 0; i < 24; i++) {
+        bubbles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 4 + Math.random() * 12,
+          speed: 0.4 + Math.random() * 0.9,
+          alpha: 0.08 + Math.random() * 0.16
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bubbles.forEach(b => {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${b.alpha})`;
+          ctx.fill();
+          b.y -= b.speed;
+          if (b.y < -20) {
+            b.y = canvas.height + 20;
+            b.x = Math.random() * canvas.width;
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* ========================================================================
+       3. FITUR TAHAP 1: MATERI AJAR, TIMBANGAN SVG, TANGGA & PANDUAN
+       ======================================================================== */
+    let currentMateriTabId = 'tab-konsep';
+    function openMateriTab(tabId, btn) {
+      playClickSound();
+      currentMateriTabId = tabId;
+      document.querySelectorAll('#view-materi .tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('#view-materi .tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function speakCurrentMateriTab() {
+      const el = document.getElementById(currentMateriTabId);
+      const btn = document.getElementById('tts-materi-btn');
+      if (el) toggleSpeak(btn, el.innerText.replace(/\s+/g, ' ').trim());
+    }
+
+    let scaleItems = [];
+    function addScaleItem(name, emoji, grams) {
+      const currentTotal = scaleItems.reduce((s, i) => s + i.grams, 0);
+      if (currentTotal + grams > 2000) {
+        playErrorSound();
+        showToast('⚠️ Piring timbangan penuh! Maksimal 2.000 gram (2 kg).');
+        return;
+      }
+      playClickSound();
+      scaleItems.push({ name, emoji, grams });
+      renderScaleUI();
+    }
+
+    function removeScaleItem(idx) {
+      playClickSound();
+      scaleItems.splice(idx, 1);
+      renderScaleUI();
+    }
+
+    function clearScale() {
+      playClickSound();
+      scaleItems = [];
+      renderScaleUI();
+    }
+
+    function renderScaleUI() {
+      const totalG = scaleItems.reduce((s, i) => s + i.grams, 0);
+      const totalOns = +(totalG / 100).toFixed(2);
+      const totalKg = +(totalG / 1000).toFixed(3);
+      const deg = (totalG / 2000) * 360;
+      document.getElementById('scale-needle').setAttribute('transform', `rotate(${deg} 160 178)`);
+      document.getElementById('scale-pan-emojis').textContent = scaleItems.slice(-5).map(i => i.emoji).join(' ');
+      document.getElementById('readout-g').textContent = `${totalG.toLocaleString('id-ID')} g`;
+      document.getElementById('readout-ons').textContent = `${totalOns} ons`;
+      document.getElementById('readout-kg').textContent = `${totalKg} kg`;
+
+      const listEl = document.getElementById('pan-items-list');
+      if (scaleItems.length === 0) {
+        listEl.innerHTML = '<span style="color:#64748b; font-size:0.9rem; font-weight:700;">Piring masih kosong. Pilih barang di kanan!</span>';
+        document.getElementById('scale-explain-text').textContent = 'Taruh barang untuk melihat hubungan gram, ons, dan kilogram!';
+      } else {
+        listEl.innerHTML = scaleItems.map((it, idx) =>
+          `<button class="pan-chip" onclick="removeScaleItem(${idx})" title="Klik untuk turunkan">${it.emoji} ${it.name} (${it.grams}g) ✕</button>`
+        ).join('');
+        document.getElementById('scale-explain-text').textContent =
+          `Total ${totalG.toLocaleString('id-ID')} gram = ${totalOns} ons = ${totalKg} kilogram!`;
+      }
+    }
+
+    const ladderTexts = {
+      kg: '📌 Kilogram (kg) adalah tangga tertinggi di sini. Turun 1 langkah ke ons (hg) dikali 10 (1 kg = 10 ons). Turun 3 langkah ke gram (g) dikali 1.000 (1 kg = 1.000 g).',
+      hg: '📌 Hektogram (hg) disebut juga ONS. 1 ons = 100 gram. Jika naik 1 langkah ke kg, dibagi 10 (10 ons = 1 kg).',
+      dag: '📌 Dekagram (dag) berada di antara ons dan gram. 1 dag = 10 gram, dan 10 dag = 1 ons.',
+      g: '📌 Gram (g) adalah tangga terbawah di sini, cocok untuk benda ringan. Naik 2 langkah ke ons dibagi 100 (100 g = 1 ons). Naik 3 langkah ke kg dibagi 1.000 (1.000 g = 1 kg).'
+    };
+
+    function selectLadder(unit, btn) {
+      playClickSound();
+      document.querySelectorAll('.ladder-step').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('ladder-info').textContent = ladderTexts[unit] || '';
+    }
+
+    let currentStepGuide = 1;
+    function nextStepGuide() {
+      playClickSound();
+      if (currentStepGuide < 4) {
+        currentStepGuide++;
+        const el = document.querySelector(`#step-guide-container [data-step="${currentStepGuide}"]`);
+        if (el) {
+          el.style.display = 'flex';
+          el.classList.add('revealed');
+        }
+        if (currentStepGuide === 4) playSuccessSound();
+      } else {
+        showToast('✅ Semua langkah pembahasan sudah terbuka!');
+      }
+    }
+
+    function resetStepGuide() {
+      playClickSound();
+      currentStepGuide = 1;
+      document.querySelectorAll('#step-guide-container .step-box').forEach((el, idx) => {
+        if (idx === 0) {
+          el.style.display = 'flex';
+          el.classList.add('revealed');
+        } else {
+          el.style.display = 'none';
+          el.classList.remove('revealed');
+        }
+      });
+    }
+
+    function completeMateri() {
+      if (appState.completed.materi) return;
+      appState.completed.materi = true;
+      playSuccessSound();
+      addReward(50, 30, '📘 Materi Selesai! +50 XP, +30 Koin & Lencana Bos Pintar!');
+    }
+
+    function runTrialAnswer(isCorrect) {
+      const fb = document.getElementById('trial-feedback');
+      if (isCorrect) {
+        playSuccessSound();
+        fb.style.color = '#047857';
+        fb.textContent = '🎉 Benar sekali! 1 kilogram = 1.000 gram. Kamu siap berpetualang!';
+        if (!appState.completed.panduan) {
+          appState.completed.panduan = true;
+          addReward(20, 15, '🧭 Panduan Selesai! +20 XP & +15 Koin!');
+        }
+      } else {
+        playErrorSound();
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Belum tepat, Bos! Ingat ya, 1 kilogram = 1.000 gram. Coba klik jawaban B!';
+      }
+    }
+
+    /* ========================================================================
+       4. FITUR TAHAP 2: ARENA AKTIVITAS LKPD (4 MISI INTERAKTIF)
+       ======================================================================== */
+    let currentLkpdMission = 'm1';
+    function openLkpdMission(mId, btn) {
+      playClickSound();
+      currentLkpdMission = mId;
+      document.querySelectorAll('.lkpd-mission-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lkpd-tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(`lkpd-${mId}`).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function speakCurrentLkpdMission() {
+      const el = document.querySelector(`#lkpd-${currentLkpdMission} .story-box`);
+      const btn = document.getElementById('tts-lkpd-btn');
+      if (el) toggleSpeak(btn, el.innerText.replace(/\s+/g, ' ').trim());
+    }
+
+    function markLkpdMissionDone(mKey, xp, coins, title) {
+      if (!appState.lkpdDone[mKey]) {
+        appState.lkpdDone[mKey] = true;
+        addReward(xp, coins, `🏆 ${title} Selesai! +${xp} XP & +${coins} Koin!`);
+      }
+      const allDone = Object.values(appState.lkpdDone).every(Boolean);
+      if (allDone && !appState.completed.aktivitas) {
+        appState.completed.aktivitas = true;
+        saveState();
+        updateHudUI();
+        setTimeout(() => showToast('⚖️ SEMUA MISI LKPD TUNTAS! Lencana Juragan Timbangan terbuka!'), 700);
+      } else {
+        saveState();
+        updateLkpdProgressUI();
+      }
+    }
+
+    function updateLkpdProgressUI() {
+      const doneCount = Object.values(appState.lkpdDone).filter(Boolean).length;
+      const progText = document.getElementById('lkpd-progress-text');
+      const allBadge = document.getElementById('lkpd-all-badge');
+      if (progText) progText.textContent = `${doneCount} / 4 Misi Selesai`;
+      if (allBadge) {
+        if (doneCount === 4) {
+          allBadge.textContent = 'Tuntas ✓';
+          allBadge.className = 'status-badge status-selesai';
+        } else {
+          allBadge.textContent = 'Belum Tuntas';
+          allBadge.className = 'status-badge status-belum';
+        }
+      }
+      ['m1', 'm2', 'm3', 'm4'].forEach(k => {
+        const chk = document.getElementById(`${k}-check`);
+        const tab = document.getElementById(`tab-btn-${k}`);
+        if (chk) chk.textContent = appState.lkpdDone[k] ? '✅' : '⬜';
+        if (tab) tab.classList.toggle('done-tab', !!appState.lkpdDone[k]);
+      });
+    }
+
+    /* --- MISI 1: DRAG & DROP / TAP-TO-PLACE --- */
+    const m1ItemsData = [
+      { id: 'i1', label: '🌾 1 Karung Beras', ans: 'kg' },
+      { id: 'i2', label: '🍉 1 Buah Semangka Besar', ans: 'kg' },
+      { id: 'i3', label: '🌶️ Sebungkus Cabai Rawit', ans: 'ons' },
+      { id: 'i4', label: '🧄 3 Ons Bawang Merah', ans: 'ons' },
+      { id: 'i5', label: '🧂 1 Sachet Merica Bubuk', ans: 'g' },
+      { id: 'i6', label: '🍬 1 Permen Jahe', ans: 'g' }
+    ];
+    let m1Placements = {};
+    let m1SelectedCardId = null;
+
+    function initMission1() {
+      m1Placements = {};
+      m1ItemsData.forEach(it => m1Placements[it.id] = 'tray');
+      m1SelectedCardId = null;
+      renderMission1();
+    }
+
+    function renderMission1() {
+      const zones = {
+        tray: document.getElementById('dnd-source-tray'),
+        kg: document.getElementById('dnd-zone-kg'),
+        ons: document.getElementById('dnd-zone-ons'),
+        g: document.getElementById('dnd-zone-g')
+      };
+      Object.values(zones).forEach(z => { if (z) z.innerHTML = ''; });
+
+      m1ItemsData.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'dnd-card' + (m1SelectedCardId === it.id ? ' selected' : '');
+        card.textContent = it.label;
+        card.draggable = true;
+        card.onclick = (e) => {
+          e.stopPropagation();
+          playClickSound();
+          m1SelectedCardId = (m1SelectedCardId === it.id) ? null : it.id;
+          renderMission1();
+        };
+        card.ondragstart = (e) => {
+          e.dataTransfer.setData('text/plain', it.id);
+          m1SelectedCardId = it.id;
+        };
+        const targetZone = zones[m1Placements[it.id]] || zones.tray;
+        if (targetZone) targetZone.appendChild(card);
+      });
+
+      document.querySelectorAll('.dnd-zone, .dnd-source-tray').forEach(z => {
+        z.ondragover = (e) => { e.preventDefault(); z.classList.add('zone-hover'); };
+        z.ondragleave = () => z.classList.remove('zone-hover');
+        z.ondrop = (e) => {
+          e.preventDefault();
+          z.classList.remove('zone-hover');
+          const id = e.dataTransfer.getData('text/plain') || m1SelectedCardId;
+          const zoneKey = z.getAttribute('data-zone');
+          if (id && zoneKey) {
+            playClickSound();
+            m1Placements[id] = zoneKey;
+            m1SelectedCardId = null;
+            renderMission1();
+          }
+        };
+      });
+    }
+
+    function handleZoneTap(zoneKey) {
+      if (!m1SelectedCardId) return;
+      playClickSound();
+      m1Placements[m1SelectedCardId] = zoneKey;
+      m1SelectedCardId = null;
+      renderMission1();
+    }
+
+    function checkMission1() {
+      const fb = document.getElementById('m1-feedback');
+      const unplaced = m1ItemsData.filter(it => m1Placements[it.id] === 'tray');
+      if (unplaced.length > 0) {
+        playErrorSound();
+        fb.className = 'mission-feedback show fb-info';
+        fb.textContent = `ℹ️ Masih ada ${unplaced.length} barang di rak atas. Pindahkan semua barang ke keranjang dulu ya!`;
+        return;
+      }
+      let correct = 0;
+      m1ItemsData.forEach(it => { if (m1Placements[it.id] === it.ans) correct++; });
+      if (correct === m1ItemsData.length) {
+        playSuccessSound();
+        fb.className = 'mission-feedback show fb-ok';
+        fb.textContent = '🎉 Sempurna! Semua 6 barang sudah masuk ke keranjang satuan berat yang tepat!';
+        markLkpdMissionDone('m1', 40, 25, 'Misi 1 Sortir Satuan');
+      } else {
+        playErrorSound();
+        fb.className = 'mission-feedback show fb-err';
+        fb.textContent = `❌ Baru ${correct} dari 6 yang tepat. Ingat: benda berat = kg, bumbu sedang = ons, benda ringan = gram. Yuk perbaiki!`;
+      }
+    }
+
+    function resetMission1() {
+      playClickSound();
+      initMission1();
+      document.getElementById('m1-feedback').className = 'mission-feedback';
+    }
+
+    /* --- MISI 2: SIMULASI LAB SLIDER --- */
+    const m2Orders = [
+      { target: 1500, text: '🎯 Pesanan 1/2: Ibu Sinta minta TEPAT 1.500 gram (1,5 kg)!' },
+      { target: 2350, text: '🎯 Pesanan 2/2: Kapten Budi minta TEPAT 2.350 gram (2 kg + 3 ons + 50 g)!' }
+    ];
+    let m2OrderIdx = 0;
+
+    function updateLabSim() {
+      const kg = parseInt(document.getElementById('slider-kg').value, 10);
+      const ons = parseInt(document.getElementById('slider-ons').value, 10);
+      const g = parseInt(document.getElementById('slider-g').value, 10);
+      document.getElementById('val-slider-kg').textContent = `${kg} kg`;
+      document.getElementById('val-slider-ons').textContent = `${ons} ons`;
+      document.getElementById('val-slider-g').textContent = `${g} g`;
+
+      const totalG = kg * 1000 + ons * 100 + g;
+      const totalOns = +(totalG / 100).toFixed(2);
+      const totalKg = +(totalG / 1000).toFixed(3);
+      document.getElementById('lab-out-g').textContent = `${totalG.toLocaleString('id-ID')} g`;
+      document.getElementById('lab-out-ons').textContent = `${totalOns} ons`;
+      document.getElementById('lab-out-kg').textContent = `${totalKg} kg`;
+      document.getElementById('lab-formula-live').textContent = `${kg * 1000} g + ${ons * 100} g + ${g} g = ${totalG.toLocaleString('id-ID')} g`;
+
+      const deg = Math.min((totalG / 3000) * 360, 360);
+      document.getElementById('lab-svg-needle').setAttribute('transform', `rotate(${deg} 160 172)`);
+
+      const target = m2Orders[m2OrderIdx].target;
+      const statusEl = document.getElementById('lab-order-status');
+      if (totalG === target) {
+        statusEl.textContent = 'PAS! Klik Cek ✅';
+        statusEl.style.background = '#34d399';
+      } else if (totalG > target) {
+        statusEl.textContent = 'Kelebihan ⬆️';
+        statusEl.style.background = '#f87171';
+      } else {
+        statusEl.textContent = 'Masih Kurang ⬇️';
+        statusEl.style.background = '#fbbf24';
+      }
+    }
+
+    function checkMission2() {
+      const kg = parseInt(document.getElementById('slider-kg').value, 10);
+      const ons = parseInt(document.getElementById('slider-ons').value, 10);
+      const g = parseInt(document.getElementById('slider-g').value, 10);
+      const totalG = kg * 1000 + ons * 100 + g;
+      const target = m2Orders[m2OrderIdx].target;
+      const fb = document.getElementById('m2-feedback');
+
+      if (totalG === target) {
+        playSuccessSound();
+        if (m2OrderIdx === 0) {
+          m2OrderIdx = 1;
+          document.getElementById('lab-order-title').textContent = m2Orders[1].text;
+          fb.className = 'mission-feedback show fb-ok';
+          fb.textContent = '🎉 Pesanan 1 PAS! Sekarang lanjut ke Pesanan 2: 2.350 gram!';
+          document.getElementById('slider-kg').value = 0;
+          document.getElementById('slider-ons').value = 0;
+          document.getElementById('slider-g').value = 0;
+          updateLabSim();
+        } else {
+          fb.className = 'mission-feedback show fb-ok';
+          fb.textContent = '🏆 Hebat! Kedua pesanan pelanggan sudah pas takarannya!';
+          markLkpdMissionDone('m2', 40, 25, 'Misi 2 Lab Slider');
+        }
+      } else {
+        playErrorSound();
+        fb.className = 'mission-feedback show fb-err';
+        fb.textContent = `❌ Total saat ini ${totalG.toLocaleString('id-ID')} g, targetnya ${target.toLocaleString('id-ID')} g. Geser slider lagi ya!`;
+      }
+    }
+
+    function resetMission2() {
+      playClickSound();
+      m2OrderIdx = 0;
+      document.getElementById('lab-order-title').textContent = m2Orders[0].text;
+      document.getElementById('slider-kg').value = 0;
+      document.getElementById('slider-ons').value = 0;
+      document.getElementById('slider-g').value = 0;
+      document.getElementById('m2-feedback').className = 'mission-feedback';
+      updateLabSim();
+    }
+
+    /* --- MISI 3: MENCOCOKKAN KARTU (MATCH & KOMBO) --- */
+    const m3Pairs = [
+      { pair: 1, text: '1 kg' }, { pair: 1, text: '1.000 g' },
+      { pair: 2, text: '2 kg' }, { pair: 2, text: '20 ons' },
+      { pair: 3, text: '5 ons' }, { pair: 3, text: '500 g' },
+      { pair: 4, text: '1 ons' }, { pair: 4, text: '100 g' },
+      { pair: 5, text: '3 kg' }, { pair: 5, text: '3.000 g' },
+      { pair: 6, text: '4 ons' }, { pair: 6, text: '400 g' }
+    ];
+    let m3Deck = [];
+    let m3SelectedIdx = null;
+    let m3Found = 0;
+    let m3Combo = 0;
+    let m3Score = 0;
+
+    function resetMission3() {
+      playClickSound();
+      m3Deck = m3Pairs.map((item, idx) => ({ ...item, id: idx, matched: false }))
+        .sort(() => Math.random() - 0.5);
+      m3SelectedIdx = null;
+      m3Found = 0;
+      m3Combo = 0;
+      m3Score = 0;
+      document.getElementById('m3-feedback').className = 'mission-feedback';
+      renderMission3();
+    }
+
+    function renderMission3() {
+      document.getElementById('match-found-count').textContent = `${m3Found} / 6`;
+      document.getElementById('match-combo-count').textContent = `${m3Combo}x`;
+      document.getElementById('match-score-count').textContent = m3Score;
+      const grid = document.getElementById('match-grid');
+      grid.innerHTML = '';
+      m3Deck.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'match-card' + (card.matched ? ' matched' : '') + (m3SelectedIdx === idx ? ' selected' : '');
+        btn.textContent = card.text;
+        btn.disabled = card.matched;
+        btn.onclick = () => handleMatchCardClick(idx, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleMatchCardClick(idx, btnEl) {
+      if (m3Deck[idx].matched) return;
+      playClickSound();
+      if (m3SelectedIdx === null) {
+        m3SelectedIdx = idx;
+        renderMission3();
+      } else if (m3SelectedIdx === idx) {
+        m3SelectedIdx = null;
+        renderMission3();
+      } else {
+        const first = m3Deck[m3SelectedIdx];
+        const second = m3Deck[idx];
+        if (first.pair === second.pair) {
+          playSuccessSound();
+          first.matched = true;
+          second.matched = true;
+          m3Found++;
+          m3Combo++;
+          m3Score += 10 * m3Combo;
+          m3SelectedIdx = null;
+          renderMission3();
+          if (m3Found === 6) {
+            const fb = document.getElementById('m3-feedback');
+            fb.className = 'mission-feedback show fb-ok';
+            fb.textContent = `🎉 Luar biasa! Semua 6 pasangan cocok dengan Skor Kombo ${m3Score}!`;
+            markLkpdMissionDone('m3', 40, 30, 'Misi 3 Cocokkan Kartu');
+          }
+        } else {
+          playErrorSound();
+          m3Combo = 0;
+          btnEl.classList.add('wrong-shake');
+          setTimeout(() => {
+            m3SelectedIdx = null;
+            renderMission3();
+          }, 360);
+        }
+      }
+    }
+
+    function checkMission3() {
+      const fb = document.getElementById('m3-feedback');
+      if (m3Found === 6) {
+        fb.className = 'mission-feedback show fb-ok';
+        fb.textContent = '✅ Misi 3 sudah selesai sempurna!';
+      } else {
+        fb.className = 'mission-feedback show fb-info';
+        fb.textContent = `ℹ️ Baru ${m3Found} dari 6 pasangan ditemukan. Teruskan mencocokkan kartu ya!`;
+      }
+    }
+
+    /* --- MISI 4: TAP & HOLD (TAHAN UNTUK MENUANG BERAS) --- */
+    const m4Rounds = [
+      { target: 1000, min: 920, max: 1080, text: '🎯 Pesanan 1/2: Tuang Beras tepat 1.000 gram (1 kg)! (Zona Hijau: 920 g – 1.080 g)' },
+      { target: 1500, min: 1420, max: 1580, text: '🎯 Pesanan 2/2: Tuang Beras tepat 1.500 gram (1,5 kg)! (Zona Hijau: 1.420 g – 1.580 g)' }
+    ];
+    let m4RoundIdx = 0;
+    let m4CurrentG = 0;
+    let m4PourInterval = null;
+
+    function initMission4UI() {
+      const r = m4Rounds[m4RoundIdx];
+      document.getElementById('hold-order-text').textContent = r.text;
+      const leftPct = (r.min / 2000) * 100;
+      const widthPct = ((r.max - r.min) / 2000) * 100;
+      const zone = document.getElementById('hold-target-zone');
+      zone.style.left = `${leftPct}%`;
+      zone.style.width = `${widthPct}%`;
+      updateHoldVisual();
+    }
+
+    function updateHoldVisual() {
+      document.getElementById('hold-current-g').textContent = `${Math.round(m4CurrentG)} g`;
+      const pct = Math.min((m4CurrentG / 2000) * 100, 100);
+      document.getElementById('hold-meter-fill').style.width = `${pct}%`;
+      const fillH = (pct / 100) * 92;
+      const rect = document.getElementById('hold-sack-fill');
+      rect.setAttribute('y', 140 - fillH);
+      rect.setAttribute('height', fillH);
+    }
+
+    function startPouring(e) {
+      if (e) e.preventDefault();
+      if (m4PourInterval) return;
+      const btn = document.getElementById('btn-hold-pour');
+      btn.classList.add('pouring');
+      btn.textContent = '🌾 SEDANG MENUANG... LEPASKAN SAAT PAS!';
+      document.getElementById('hold-rice-stream').setAttribute('opacity', '1');
+      m4PourInterval = setInterval(() => {
+        if (m4CurrentG < 2000) {
+          m4CurrentG += 18;
+          if (m4CurrentG > 2000) m4CurrentG = 2000;
+          updateHoldVisual();
+        } else {
+          stopPouring();
+        }
+      }, 30);
+    }
+
+    function stopPouring() {
+      if (!m4PourInterval) return;
+      clearInterval(m4PourInterval);
+      m4PourInterval = null;
+      const btn = document.getElementById('btn-hold-pour');
+      btn.classList.remove('pouring');
+      btn.textContent = '👇 TAHAN UNTUK MENUANG BERAS';
+      document.getElementById('hold-rice-stream').setAttribute('opacity', '0');
+      playClickSound();
+    }
+
+    function resetMission4Round() {
+      stopPouring();
+      m4CurrentG = 0;
+      updateHoldVisual();
+      document.getElementById('m4-feedback').className = 'mission-feedback';
+    }
+
+    function checkMission4() {
+      stopPouring();
+      const r = m4Rounds[m4RoundIdx];
+      const fb = document.getElementById('m4-feedback');
+      if (m4CurrentG >= r.min && m4CurrentG <= r.max) {
+        playSuccessSound();
+        if (m4RoundIdx === 0) {
+          m4RoundIdx = 1;
+          m4CurrentG = 0;
+          initMission4UI();
+          fb.className = 'mission-feedback show fb-ok';
+          fb.textContent = '🎉 Takaran Pesanan 1 PAS! Lanjut tuang 1.500 gram untuk Pesanan 2!';
+        } else {
+          fb.className = 'mission-feedback show fb-ok';
+          fb.textContent = '🏆 Keren! Kedua karung beras sudah terisi tepat sesuai takaran!';
+          markLkpdMissionDone('m4', 40, 30, 'Misi 4 Tuang Beras');
+        }
+      } else {
+        playErrorSound();
+        fb.className = 'mission-feedback show fb-err';
+        fb.textContent = `❌ Berat saat ini ${Math.round(m4CurrentG)} g. Target zona hijau adalah ${r.min} g – ${r.max} g. Klik Kosongkan Karung lalu coba lagi!`;
+      }
+    }
+
+    /* ========================================================================
+       5. FITUR TAHAP 3: LATIHAN SOAL ADAPTIF (5 SOAL BERTINGKAT)
+       ======================================================================== */
+    const latihanBank = [
+      {
+        level: 'Mudah',
+        diffClass: 'diff-mudah',
+        q: 'Ibu Sinta membeli 3 kg beras di Warung Madura. Berapa gram berat beras yang dibeli Ibu Sinta?',
+        options: ['30 gram', '300 gram', '3.000 gram', '30.000 gram'],
+        ans: 2,
+        steps: [
+          'Ingat hubungan satuan baku: 1 kg = 1.000 gram.',
+          'Karena ada 3 kg, maka kita kalikan: 3 × 1.000 gram.',
+          'Hasilnya adalah 3.000 gram.'
+        ]
+      },
+      {
+        level: 'Mudah',
+        diffClass: 'diff-mudah',
+        q: 'Kak Dani ingin menimbang 1 sachet merica bubuk yang sangat ringan. Satuan berat baku yang paling tepat digunakan adalah...',
+        options: ['Gram (g)', 'Kilogram (kg)', 'Ton', 'Kuintal'],
+        ans: 0,
+        steps: [
+          'Kilogram (kg), Kuintal, dan Ton dipakai untuk benda yang berat.',
+          'Merica bubuk dalam sachet adalah benda yang sangat ringan.',
+          'Jadi satuan berat baku yang paling tepat adalah Gram (g).'
+        ]
+      },
+      {
+        level: 'Sedang',
+        diffClass: 'diff-sedang',
+        q: 'Di keranjang belanja ada 2 kg tepung terigu dan 5 ons gula pasir. Berapa gram total berat belanjaan tersebut?',
+        options: ['2.050 gram', '2.500 gram', '7.000 gram', '250 gram'],
+        ans: 1,
+        steps: [
+          'Ubah 2 kg ke gram: 2 × 1.000 g = 2.000 gram.',
+          'Ubah 5 ons ke gram: 5 × 100 g = 500 gram.',
+          'Jumlahkan keduanya: 2.000 g + 500 g = 2.500 gram.'
+        ]
+      },
+      {
+        level: 'Sedang',
+        diffClass: 'diff-sedang',
+        q: 'Stok gula pasir di Warung Madura mula-mula 2.000 gram. Hari ini terjual sebanyak 6 ons. Berapa gram sisa gula pasir di warung?',
+        options: ['1.400 gram', '1.600 gram', '1.940 gram', '400 gram'],
+        ans: 0,
+        steps: [
+          'Ubah gula yang terjual (6 ons) ke gram: 6 × 100 g = 600 gram.',
+          'Kurangkan stok mula-mula dengan yang terjual: 2.000 g − 600 g.',
+          'Sisa gula pasir adalah 1.400 gram.'
+        ]
+      },
+      {
+        level: 'HOTS',
+        diffClass: 'diff-hots',
+        q: 'Bos Warung memiliki 4 kg beras. Beras tersebut akan dikemas ke dalam 6 kantong kecil masing-masing 500 gram, dan sisanya dimasukkan ke kantong 250 gram. Berapa banyak kantong 250 gram yang dibutuhkan?',
+        options: ['2 kantong', '4 kantong', '6 kantong', '8 kantong'],
+        ans: 1,
+        steps: [
+          'Ubah total beras 4 kg ke gram = 4.000 gram.',
+          'Hitung beras di 6 kantong kecil: 6 × 500 g = 3.000 gram.',
+          'Hitung sisa beras: 4.000 g − 3.000 g = 1.000 gram.',
+          'Bagi sisa beras ke kantong 250 g: 1.000 ÷ 250 = 4 kantong.'
+        ]
+      }
+    ];
+
+    let latihanIdx = 0;
+    let latihanCorrect = 0;
+    let latihanAnswered = false;
+
+    function renderLatihan() {
+      const body = document.getElementById('latihan-body');
+      if (latihanIdx >= latihanBank.length) {
+        const pct = Math.round((latihanCorrect / latihanBank.length) * 100);
+        body.innerHTML = `
+          <div class="story-box" style="background:#ecfdf5; border-color:#10b981; text-align:center;">
+            <h3 style="color:#065f46; font-size:1.5rem; margin-bottom:8px;">🎉 Latihan Adaptif Selesai!</h3>
+            <p style="font-size:1.15rem;">Kamu menjawab benar <strong>${latihanCorrect} dari 5 soal</strong> (Skor: <strong>${pct}</strong>)!</p>
+            <div style="margin-top:16px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <button class="btn-game btn-gold" onclick="resetLatihan()">🔄 Ulangi Latihan</button>
+              <button class="btn-game btn-success" onclick="navigateTo('view-asesmen')">🏆 Lanjut ke Asesmen AKM</button>
+            </div>
+          </div>`;
+        if (!appState.completed.latihan) {
+          appState.completed.latihan = true;
+          saveState();
+          updateHudUI();
+          showToast('🎯 Latihan Adaptif Tuntas! Lencana Ahli Konversi terbuka!');
+        }
+        return;
+      }
+
+      const item = latihanBank[latihanIdx];
+      latihanAnswered = false;
+      document.getElementById('latihan-num').textContent = latihanIdx + 1;
+      const diffEl = document.getElementById('latihan-diff');
+      diffEl.textContent = item.level;
+      diffEl.className = `diff-badge ${item.diffClass}`;
+      document.getElementById('latihan-correct-count').textContent = latihanCorrect;
+
+      body.innerHTML = `
+        <div class="quiz-card">
+          <p class="quiz-question-text">${latihanIdx + 1}. ${item.q}</p>
+          <div class="quiz-options">
+            ${item.options.map((opt, i) => `
+              <button class="quiz-opt-btn" id="lat-opt-${i}" onclick="answerLatihan(${i})">
+                ${String.fromCharCode(65 + i)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="latihan-feedback-area"></div>
+        </div>`;
+    }
+
+    function answerLatihan(choiceIdx) {
+      if (latihanAnswered) return;
+      latihanAnswered = true;
+      const item = latihanBank[latihanIdx];
+      const fbArea = document.getElementById('latihan-feedback-area');
+
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`lat-opt-${i}`);
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add('opt-correct');
+        else if (i === choiceIdx) btn.classList.add('opt-wrong');
+      });
+
+      if (choiceIdx === item.ans) {
+        latihanCorrect++;
+        document.getElementById('latihan-correct-count').textContent = latihanCorrect;
+        playSuccessSound();
+        addReward(25, 15, '✅ Benar! +25 XP & +15 Koin!');
+        fbArea.innerHTML = `
+          <div class="mission-feedback show fb-ok">
+            🎉 Jawabanmu TEPAT! Kamu mendapatkan +25 XP dan +15 Koin Harta!
+          </div>
+          <div class="action-row">
+            <button class="btn-game btn-primary" onclick="nextLatihan()">➡️ Soal Berikutnya</button>
+          </div>`;
+      } else {
+        playErrorSound();
+        fbArea.innerHTML = `
+          <div class="mission-feedback show fb-err">
+            ❌ Belum tepat, Bos! Jawaban yang benar adalah <strong>${String.fromCharCode(65 + item.ans)}. ${item.options[item.ans]}</strong>.
+          </div>
+          <div class="step-explain-box">
+            <h4>🪜 Pembahasan Langkah demi Langkah:</h4>
+            <ol>${item.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+          <div class="action-row">
+            <button class="btn-game btn-primary" onclick="nextLatihan()">➡️ Lanjut Soal Berikutnya</button>
+          </div>`;
+      }
+    }
+
+    function nextLatihan() {
+      playClickSound();
+      latihanIdx++;
+      renderLatihan();
+    }
+
+    function resetLatihan() {
+      playClickSound();
+      latihanIdx = 0;
+      latihanCorrect = 0;
+      renderLatihan();
+    }
+
+    function speakCurrentLatihan() {
+      if (latihanIdx < latihanBank.length) {
+        const item = latihanBank[latihanIdx];
+        toggleSpeak(document.querySelector('#view-latihan .btn-tts'), `Soal nomor ${latihanIdx + 1}. ${item.q}`);
+      }
+    }
+
+    /* ========================================================================
+       6. FITUR TAHAP 3: ASESMEN SUMATIF MODEL AKM (TIMER, TP, SERTIFIKAT, CSV)
+       ======================================================================== */
+    let akmTimerSeconds = 600;
+    let akmTimerInterval = null;
+    let lastAkmResult = null;
+
+    function toggleAkmTimer() {
+      const btn = document.getElementById('btn-akm-timer');
+      if (akmTimerInterval) {
+        clearInterval(akmTimerInterval);
+        akmTimerInterval = null;
+        btn.textContent = '▶️ Lanjut Timer';
+      } else {
+        playClickSound();
+        btn.textContent = '⏸️ Jeda Timer';
+        akmTimerInterval = setInterval(() => {
+          if (akmTimerSeconds > 0) {
+            akmTimerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(akmTimerInterval);
+            akmTimerInterval = null;
+            showToast('⏱️ Waktu habis! Asesmen dinilai otomatis.');
+            submitAkmExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(akmTimerSeconds / 60)).padStart(2, '0');
+      const s = String(akmTimerSeconds % 60).padStart(2, '0');
+      document.getElementById('akm-timer-display').textContent = `${m}:${s}`;
+    }
+
+    function submitAkmExam() {
+      if (akmTimerInterval) {
+        clearInterval(akmTimerInterval);
+        akmTimerInterval = null;
+        document.getElementById('btn-akm-timer').textContent = '▶️ Mulai Timer';
+      }
+
+      // Soal 1 (PG): 1 kg + 2x500g = 2.000g -> B
+      const q1El = document.querySelector('input[name="akm_q1"]:checked');
+      const q1Ok = q1El && q1El.value === 'B';
+
+      // Soal 2 (PG Kompleks): Benar adalah 1, 2, 4
+      const q2Checked = Array.from(document.querySelectorAll('input[name="akm_q2"]:checked')).map(el => el.value).sort().join(',');
+      const q2Ok = q2Checked === '1,2,4';
+
+      // Soal 3 (Menjodohkan): A=3000g, B=1kg, C=600g
+      const q3a = document.getElementById('akm_q3_a').value === '3000g';
+      const q3b = document.getElementById('akm_q3_b').value === '1kg';
+      const q3c = document.getElementById('akm_q3_c').value === '600g';
+      const q3Ok = q3a && q3b && q3c;
+
+      // Soal 4 (Isian Angka): 4x250g (10 ons) + 2x2 ons (4 ons) = 14 ons
+      const q4Val = parseInt(document.getElementById('akm_q4').value, 10);
+      const q4Ok = q4Val === 14;
+
+      // Soal 5 (PG HOTS): 3000g - (2000g + 500g) = 500g -> 5 bungkus kopi -> B
+      const q5El = document.querySelector('input[name="akm_q5"]:checked');
+      const q5Ok = q5El && q5El.value === 'B';
+
+      let score = 0;
+      if (q1Ok) score += 20;
+      if (q2Ok) score += 20;
+      if (q3Ok) score += 20;
+      if (q4Ok) score += 20;
+      if (q5Ok) score += 20;
+
+      const predikat = score >= 90 ? 'Sangat Baik (Istimewa)' :
+                       score >= 75 ? 'Baik (Tuntas)' :
+                       score >= 60 ? 'Cukup (Tuntas)' : 'Perlu Bimbingan';
+
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      lastAkmResult = { score, predikat, date: todayStr, q1Ok, q2Ok, q3Ok, q4Ok, q5Ok };
+
+      document.getElementById('akm-final-score').textContent = score;
+      document.getElementById('akm-predikat').textContent = predikat;
+
+      // Ringkasan Ketercapaian TP
+      const tp1Ok = q1Ok && q3Ok;
+      const tp2Ok = q2Ok && q4Ok;
+      const tp3Ok = q5Ok;
+      document.getElementById('akm-tp-tbody').innerHTML = `
+        <tr>
+          <td><strong>TP 1:</strong> Mengenal & mengonversi satuan berat baku (kg, ons, gram)</td>
+          <td>${tp1Ok ? '✅ Tercapai' : '⚠️ Perlu Pendampingan'}</td>
+        </tr>
+        <tr>
+          <td><strong>TP 2:</strong> Menghitung & membandingkan berat benda berbeda satuan</td>
+          <td>${tp2Ok ? '✅ Tercapai' : '⚠️ Perlu Pendampingan'}</td>
+        </tr>
+        <tr>
+          <td><strong>TP 3:</strong> Memecahkan masalah kontekstual pengukuran berat (HOTS)</td>
+          <td>${tp3Ok ? '✅ Tercapai' : '⚠️ Perlu Pendampingan'}</td>
+        </tr>`;
+
+      // Sertifikat Digital
+      document.getElementById('cert-student-name').textContent = appState.playerName || 'Bos Cilik';
+      document.getElementById('cert-score').textContent = score;
+      document.getElementById('cert-predikat').textContent = predikat;
+      document.getElementById('cert-date').textContent = todayStr;
+
+      document.getElementById('akm-form').style.display = 'none';
+      document.getElementById('akm-result-area').style.display = 'block';
+
+      if (appState.bestAkmScore === null || score > appState.bestAkmScore) {
+        appState.bestAkmScore = score;
+      }
+      if (!appState.completed.asesmen) {
+        appState.completed.asesmen = true;
+        addReward(100, 60, `🏆 Asesmen AKM Selesai! Skor ${score} (+100 XP & +60 Koin)`);
+      } else {
+        saveState();
+        updateHudUI();
+      }
+      saveToLeaderboard(appState.playerName || 'Bos Cilik', score, Math.floor(appState.xp / 100) + 1, appState.coins, todayStr);
+      playSuccessSound();
+    }
+
+    function resetAkmExam() {
+      playClickSound();
+      if (akmTimerInterval) {
+        clearInterval(akmTimerInterval);
+        akmTimerInterval = null;
+      }
+      akmTimerSeconds = 600;
+      updateTimerDisplay();
+      document.getElementById('btn-akm-timer').textContent = '▶️ Mulai Timer';
+      document.getElementById('akm-form').reset();
+      document.getElementById('akm-form').style.display = 'block';
+      document.getElementById('akm-result-area').style.display = 'none';
+    }
+
+    function downloadCsvRekap() {
+      if (!lastAkmResult) return;
+      const name = (appState.playerName || 'Bos Cilik').replace(/,/g, ' ');
+      const level = Math.floor(appState.xp / 100) + 1;
+      const rows = [
+        ['Nama Siswa', 'Tanggal', 'Skor AKM', 'Predikat', 'Level', 'Total XP', 'Total Koin', 'Materi', 'LKPD', 'Latihan'],
+        [
+          name,
+          lastAkmResult.date,
+          lastAkmResult.score,
+          lastAkmResult.predikat,
+          level,
+          appState.xp,
+          appState.coins,
+          appState.completed.materi ? 'Selesai' : 'Belum',
+          appState.completed.aktivitas ? 'Selesai' : 'Belum',
+          appState.completed.latihan ? 'Selesai' : 'Belum'
+        ]
+      ];
+      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(',')).join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `Rekap_AKM_Pengukuran_Berat_${name.replace(/\s+/g, '_')}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('📥 File Rekap CSV berhasil diunduh!');
+    }
+
+    /* ========================================================================
+       7. FITUR TAHAP 3: RUANG KOLEKSI LENCANA & PAPAN PERINGKAT LOCALSTORAGE
+       ======================================================================== */
+    function saveToLeaderboard(name, score, level, coins, date) {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
+      } catch (e) {}
+      list.push({ name, score, level, coins, date });
+      list.sort((a, b) => b.score - a.score || b.coins - a.coins);
+      list = list.slice(0, 15);
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function clearLeaderboard() {
+      if (!confirm('Hapus semua data papan peringkat di perangkat ini?')) return;
+      localStorage.removeItem(LEADERBOARD_KEY);
+      renderKoleksiView();
+      showToast('🗑️ Papan peringkat telah direset.');
+    }
+
+    function renderKoleksiView() {
+      const level = Math.floor(appState.xp / 100) + 1;
+      const doneCount = Object.values(appState.completed).filter(Boolean).length;
+      document.getElementById('col-level').textContent = `Lv. ${level}`;
+      document.getElementById('col-xp').textContent = `${appState.xp} XP`;
+      document.getElementById('col-coins').textContent = `${appState.coins} 🪙`;
+      document.getElementById('col-missions').textContent = `${doneCount} / 6`;
+      document.getElementById('col-best-akm').textContent = appState.bestAkmScore !== null ? `${appState.bestAkmScore} / 100` : '-';
+
+      const badges = [
+        { icon: '📘', title: 'Bos Pintar', desc: 'Selesai membaca Materi Ajar', unlocked: appState.completed.materi },
+        { icon: '🧭', title: 'Penjelajah Siap', desc: 'Tuntaskan Uji Coba Panduan', unlocked: appState.completed.panduan },
+        { icon: '⚖️', title: 'Juragan Timbangan', desc: 'Selesaikan 4 Misi LKPD', unlocked: appState.completed.aktivitas },
+        { icon: '🎯', title: 'Ahli Konversi', desc: 'Tuntaskan 5 Soal Latihan Adaptif', unlocked: appState.completed.latihan },
+        { icon: '🏆', title: 'Kapten AKM', desc: 'Raih Skor Asesmen AKM ≥ 70', unlocked: appState.bestAkmScore !== null && appState.bestAkmScore >= 70 },
+        { icon: '👑', title: 'Sultan Pulau Harta', desc: 'Kumpulkan minimal 150 Koin', unlocked: appState.coins >= 150 }
+      ];
+
+      document.getElementById('badge-gallery-grid').innerHTML = badges.map(b => `
+        <div class="badge-card ${b.unlocked ? 'unlocked' : ''}">
+          <span class="b-icon">${b.icon}</span>
+          <h4>${b.title}</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted);">${b.desc}</p>
+          <span class="status-badge ${b.unlocked ? 'status-selesai' : 'status-belum'}" style="display:inline-block; margin-top:8px;">
+            ${b.unlocked ? 'Terbuka ✓' : 'Terkunci 🔒'}
+          </span>
+        </div>
+      `).join('');
+
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
+      } catch (e) {}
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Belum ada skor asesmen tersimpan. Selesaikan Asesmen AKM untuk masuk peringkat!</td></tr>';
+      } else {
+        tbody.innerHTML = list.map((row, idx) => `
+          <tr>
+            <td><strong>${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}</strong></td>
+            <td><strong>${row.name}</strong></td>
+            <td><strong>${row.score}</strong></td>
+            <td>Lv. ${row.level}</td>
+            <td>${row.coins} 🪙</td>
+            <td>${row.date}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    /* ========================================================================
+       8. INISIALISASI SAAT HALAMAN DIMUAT
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initOceanCanvas();
+      updateHudUI();
+
+      // Input Nama Siswa
+      const nameInput = document.getElementById('player-name-input');
+      nameInput.addEventListener('input', (e) => {
+        appState.playerName = e.target.value.trim() || 'Cilik';
+        document.getElementById('hero-player-name').textContent = appState.playerName;
+        saveState();
+      });
+
+      // Inisialisasi LKPD Tahap 2
+      initMission1();
+      updateLabSim();
+      resetMission3();
+      initMission4UI();
+
+      const pourBtn = document.getElementById('btn-hold-pour');
+      if (pourBtn) {
+        pourBtn.addEventListener('pointerdown', startPouring);
+        window.addEventListener('pointerup', stopPouring);
+        window.addEventListener('pointercancel', stopPouring);
+      }
+
+      // Inisialisasi Latihan Adaptif Tahap 3
+      renderLatihan();
+    });
+  </script>
+
+<!-- Tombol Home Otomatis Rumah Media Pembelajaran Interaktif -->
+<style>
+  #rmpi-auto-home-bar{position:fixed;bottom:14px;left:14px;z-index:999999;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Nunito',system-ui,sans-serif;}
+  #rmpi-auto-home-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#ffffff!important;font-weight:800;font-size:13px;text-decoration:none!important;border:2.5px solid #ffffff;box-shadow:0 6px 16px rgba(15,23,42,0.28);cursor:pointer;transition:transform 0.15s;}
+  #rmpi-auto-home-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  #rmpi-auto-author-tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.95);color:#1e293b;font-weight:800;font-size:11.5px;border:2px solid #fde047;box-shadow:0 4px 12px rgba(15,23,42,0.16);}
+  @media print{#rmpi-auto-home-bar{display:none!important;}}
+</style>
+<div id="rmpi-auto-home-bar" class="no-print">
+  <a id="rmpi-auto-home-btn" href="../index.html" onclick="if(window.parent&&window.parent!==window){window.parent.postMessage({type:'RMPI_KEMBALI_HOME'},'*');return false;}">🏠 Beranda Media</a>
+  <span id="rmpi-auto-author-tag">✍️ Adinda Galih • SDN Asemrowo II Surabaya</span>
+</div>
+</body>
+</html>
